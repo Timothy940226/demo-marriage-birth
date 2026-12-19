@@ -22,7 +22,7 @@
     </nav>
     <div class="side-bottom">
       <div class="side-note">臺灣婚育研究<br><small>Marriage &amp; Fertility Geography</small></div>
-      <span class="version">雙指標整合版 · v0.7.0</span>
+      <span class="version">雙指標整合版 · v0.7.1</span>
     </div>
   </aside>
 
@@ -121,11 +121,11 @@
         <div class="overview-grid">
           <article class="card map-card">
             <div class="cardhead"><div><h2 id="overviewMapHeading">縣市總生育率空間分布</h2><p id="overviewMapDescription">點選縣市可查看 TFR 歷年趨勢；切換粗結婚率時，地圖仍保留作為縣市空間定位。</p></div><span class="tag" id="mapYearLabel">2025</span></div>
-            <div class="maparea"><svg id="mainMap" viewBox="0 0 500 535" role="img" aria-label="臺灣22縣市總生育率分布地圖"><g id="mainInsets"></g><g id="mainRegions"></g><g id="mainLabels"></g></svg><div id="mapTip" class="tooltip" hidden></div><div class="legend"><strong>縣市 TFR</strong><div id="legendBar"></div><div class="legend-scale"><span>0.4</span><span>1.1</span><span>1.9</span></div><small>名子女／婦女</small></div></div>
-            <div class="mapfooter">地圖固定呈現縣市層級 TFR（內政部統計資料）；縣市界線：內政部國土測繪中心 2025。CMR 原始資料為鄉鎮市區月資料，於本頁下方呈現，不以鄉鎮率簡單平均成縣市率。</div>
+            <div class="maparea"><svg id="mainMap" viewBox="0 0 500 535" role="img" aria-label="臺灣22縣市指標分布地圖"><g id="mainInsets"></g><g id="mainRegions"></g><g id="mainLabels"></g></svg><div id="mapTip" class="tooltip" hidden></div><div class="legend"><strong id="legendTitle">縣市 TFR</strong><div id="legendBar"></div><div class="legend-scale"><span id="legendMin">0.40</span><span id="legendMid">1.15</span><span id="legendMax">1.90</span></div><small id="legendUnit">名子女／婦女</small></div></div>
+            <div class="mapfooter" id="mapFooter">TFR 為縣市年度資料；行政界線：內政部國土測繪中心 2025。點選縣市可查看歷年變化。</div>
           </article>
           <div class="rightcol">
-            <article class="card trend-card"><div class="cardhead"><div><h2 id="trendTitle">縣市歷年趨勢</h2><p>縣市與全臺總生育率比較</p></div><span class="tag">2015–2025</span></div><div id="trendChart" class="chart"></div><div class="chart-legend"><span><i class="legend-dot county-dot"></i>選取縣市</span><span><i class="legend-dot national-dot"></i>全臺</span><span><i class="legend-dot covid-dot"></i>2020 年起</span></div></article>
+            <article class="card trend-card"><div class="cardhead"><div><h2 id="trendTitle">縣市歷年趨勢</h2><p id="trendSubtitle">縣市與全臺總生育率比較</p></div><span class="tag" id="trendPeriod">2015–2025</span></div><div id="trendChart" class="chart"></div><div class="chart-legend"><span><i class="legend-dot county-dot"></i><span id="trendLegendCounty">選取縣市</span></span><span><i class="legend-dot national-dot"></i><span id="trendLegendNational">全臺</span></span><span><i class="legend-dot covid-dot"></i>2020 年起</span></div></article>
             <article class="card rank-card"><div class="cardhead"><div><h2>縣市排名</h2><p id="rankingSubtitle">依當年度總生育率由高至低排列</p></div></div><div id="rankList" class="rank-list"></div></article>
           </div>
         </div>
@@ -193,7 +193,7 @@
           <p><strong>統計口徑：</strong>按出生發生日期統計。TFR 是依當年度各年齡別生育率推算的期間指標，表示假設一名女性一生都經歷該年度各年齡別生育率時，平均會生育的子女數；並非當年實際每位女性已生育的子女數。</p>
           <p><strong>TFR 資料範圍：</strong>2015–2025 年臺灣 22 縣市，共 242 筆縣市年度觀測值；全臺總計另列 11 筆，並非由縣市 TFR 簡單平均得到。</p>
           <p><strong>CMR 資料範圍：</strong>2016–2025 年 368 個鄉鎮市區，共 44,160 筆月粗結婚率觀測值。此資料以鄉鎮為空間單元，網站保留月資料，並提供年度平均月率作為描述性摘要。</p>
-          <p><strong>CMR 限制：</strong>年度平均月粗結婚率不等同標準年度粗結婚率；目前上傳檔未包含結婚對數及月中人口分母，因此不以鄉鎮比率簡單平均推算縣市 CMR。</p>
+          <p><strong>CMR 限制：</strong>年度平均月粗結婚率不等同標準年度粗結婚率；目前上傳檔未包含結婚對數及月中人口分母，因此空間總覽的縣市地圖僅以縣內鄉鎮年度平均月率的未加權平均作為描述性概況，不應解讀為縣市官方 CMR。下方鄉鎮圖表保留原始空間尺度。</p>
           <div class="actions"><button id="downloadJson" class="secondary">下載 TFR JSON</button><button id="downloadNational" class="secondary">下載全臺 TFR CSV</button><button id="downloadCounty" class="secondary">下載縣市 TFR CSV</button><button id="downloadCmrCsv" class="secondary">下載 CMR CSV</button><button id="downloadCmrJson" class="secondary">下載 CMR JSON</button></div>
         </article>
         <article class="card padded">
@@ -208,7 +208,7 @@
         </article>
       </section>
 
-      <footer><span>WENLAB Marriage &amp; Birth · 人口地理研究互動平台</span><span>雙指標整合版 v0.7.0 · TFR 2015–2025 / CMR 2016–2025</span></footer>
+      <footer><span>WENLAB Marriage &amp; Birth · 人口地理研究互動平台</span><span>互動地圖與滑桿版 v0.7.1 · TFR 2015–2025 / CMR 2016–2025</span></footer>
     </div>
   </main>
 </div>

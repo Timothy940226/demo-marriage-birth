@@ -81,6 +81,10 @@ const cmrYearValues = (code, year) => {
   return start < 0 ? [] : town.values.slice(start, start + 12);
 };
 const cmrYearMean = (code, year) => average(cmrYearValues(code, year));
+const cmrCountyYearMean = (county, year) => average(
+  CMR_TOWNSHIPS.filter(town => town.county === county).map(town => cmrYearMean(town.code, year))
+);
+const cmrTaiwanYearMean = (year) => average(CMR_TOWNSHIPS.map(town => cmrYearMean(town.code, year)));
 const average = (values) => {
   const valid=values.filter(Number.isFinite);
   return valid.length ? valid.reduce((s,v)=>s+v,0)/valid.length : null;
@@ -97,6 +101,12 @@ function colorMix(a,b,t){return "#"+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toStri
 function tfrColor(value){
   if(!Number.isFinite(value)) return "#dbe3dc";
   const t=clamp((value-.4)/(1.9-.4),0,1);
+  return colorMix([230,240,229],[14,104,83],t);
+}
+function cmrColor(value){
+  if(!Number.isFinite(value)) return "#dbe3dc";
+  // Fixed range across all years so the CMR choropleth remains temporally comparable.
+  const t=clamp((value-.25)/(.60-.25),0,1);
   return colorMix([230,240,229],[14,104,83],t);
 }
 function showToast(message){
@@ -281,7 +291,7 @@ function stopYearPlayback(){
   if(button) button.textContent="▶ 播放年度變化";
 }
 
-function drawCountyMap(svgId,insetId,regionId,labelId,year,selected,candidates=[],onSelect=null,tooltipId=null){
+function drawCountyMap(svgId,insetId,regionId,labelId,year,selected,candidates=[],onSelect=null,tooltipId=null,metric="tfr"){
   const svg=$(svgId),insets=$(insetId),regions=$(regionId),labels=$(labelId);
   if(!svg||!regions||!insets||!labels) return;
   insets.replaceChildren();regions.replaceChildren();labels.replaceChildren();
@@ -290,10 +300,13 @@ function drawCountyMap(svgId,insetId,regionId,labelId,year,selected,candidates=[
     append(insets,"text",{x:x+6,y:y+h-8,class:"insettext"},label);
   });
   const candidateSet=new Set(candidates);
+  const isCmr=metric==="cmr";
   MAP_FEATURES.forEach(feature=>{
-    const value=tfr(feature.name,year);
-    const path=append(regions,"path",{d:feature.path,class:"region"+(feature.name===selected?" selected":"")+(candidateSet.has(feature.name)?" candidate":""),tabindex:0,role:"button","aria-label":`${feature.name}，${year} 年總生育率 ${fmt(value)}`,"data-county":feature.name,fill:tfrColor(value)});
-    path.style.fill=tfrColor(value);
+    const value=isCmr?cmrCountyYearMean(feature.name,year):tfr(feature.name,year);
+    const label=isCmr?"縣內鄉鎮 CMR 未加權平均":"總生育率 TFR";
+    const color=isCmr?cmrColor(value):tfrColor(value);
+    const path=append(regions,"path",{d:feature.path,class:"region"+(feature.name===selected?" selected":"")+(candidateSet.has(feature.name)?" candidate":""),tabindex:0,role:"button","aria-label":`${feature.name}，${year} 年${label} ${fmt(value)}`,"data-county":feature.name,fill:color});
+    path.style.fill=color;
     if(onSelect){
       path.addEventListener("click",()=>onSelect(feature.name));
       path.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();onSelect(feature.name);}});
@@ -302,8 +315,10 @@ function drawCountyMap(svgId,insetId,regionId,labelId,year,selected,candidates=[
       const tip=$(tooltipId);
       path.addEventListener("pointermove",event=>{
         if(!tip)return;
-        const row=record(feature.name,year);
-        tip.textContent=`${feature.name}｜${year} 年 TFR：${fmt(value)}${row?.quality_flag?"｜有資料檢核提示":""}`;
+        const row=isCmr?null:record(feature.name,year);
+        tip.textContent=isCmr
+          ?`${feature.name}｜${year} 年縣內鄉鎮 CMR 未加權平均：${fmt(value)}‰／月`
+          :`${feature.name}｜${year} 年 TFR：${fmt(value)}${row?.quality_flag?"｜有資料檢核提示":""}`;
         tip.hidden=false;
         const bounds=svg.getBoundingClientRect();
         tip.style.left=`${clamp(event.clientX-bounds.left+10,4,bounds.width-205)}px`;
@@ -331,19 +346,29 @@ function chooseCounty(county){
 function renderOverview(){
   if(!DATA)return;
   const isCmr=$("overviewMetric").value==="cmr";
+  const year=isCmr?selectedCmrYear:selectedYear;
+  const metricLabel=isCmr?"粗結婚率 CMR":"總生育率 TFR";
   $("overviewCmrTownControl").hidden=!isCmr;
-  // The county-level TFR map and its trend/ranking stay visible in both modes.
-  // CMR is shown at its native township-month scale in the panel below.
   document.querySelector("#overview .overview-grid").hidden=false;
   $("cmrOverviewPanel").hidden=!isCmr;
-  $("overviewMapHeading").textContent="縣市總生育率空間分布";
+  $("overviewMapHeading").textContent=isCmr?"縣市鄉鎮粗結婚率空間概況":"縣市總生育率空間分布";
   $("overviewMapDescription").textContent=isCmr
-    ?"地圖保留縣市 TFR 作為空間定位；下方同步呈現所選縣市的鄉鎮 CMR 月資料。"
-    :"點選縣市可查看 TFR 歷年趨勢；切換粗結婚率時，地圖仍保留作為縣市空間定位。";
-  $("mapYearLabel").textContent=`TFR ${selectedYear}`;
-  drawCountyMap("mainMap","mainInsets","mainRegions","mainLabels",selectedYear,selectedCounty,[],chooseCounty,"mapTip");
-  renderTrendChart();
-  renderRanking();
+    ?"切換至粗結婚率後，地圖同步以各縣市所轄鄉鎮年度平均月粗結婚率的未加權平均呈現；點選縣市可查看鄉鎮明細。"
+    :"地圖呈現各縣市總生育率；點選縣市可查看歷年趨勢。";
+  $("mapYearLabel").textContent=`${isCmr?"CMR":"TFR"} ${year}`;
+  $("mainMap").setAttribute("aria-label",`臺灣22縣市${metricLabel}分布地圖`);
+  $("legendTitle").textContent=isCmr?"縣內鄉鎮 CMR 平均":"縣市 TFR";
+  $("legendMin").textContent=isCmr?"0.25":"0.40";
+  $("legendMid").textContent=isCmr?"0.43":"1.15";
+  $("legendMax").textContent=isCmr?"0.60":"1.90";
+  $("legendUnit").textContent=isCmr?"‰／月（未加權平均）":"名子女／婦女";
+  $("legendBar").style.background="linear-gradient(90deg,#e6f0e5,#0e6853)";
+  $("mapFooter").textContent=isCmr
+    ?"CMR 地圖以各縣市所轄鄉鎮的年度平均月粗結婚率取未加權平均，作為縣內鄉鎮率概況；不等同以結婚對數與人口分母計算的縣市官方 CMR。下方保留鄉鎮原始資料明細。行政界線：內政部國土測繪中心 2025。"
+    :"TFR 為縣市年度資料；行政界線：內政部國土測繪中心 2025。點選縣市可查看歷年變化。";
+  drawCountyMap("mainMap","mainInsets","mainRegions","mainLabels",year,selectedCounty,[],chooseCounty,"mapTip",isCmr?"cmr":"tfr");
+  renderTrendChart(isCmr);
+  renderRanking(isCmr);
   if(isCmr){
     renderCmrOverview();
     return;
@@ -375,22 +400,23 @@ function renderCmrOverview(){
   updateOverviewCmrTownOptions();
   const town=cmrTown(selectedOverviewCmrTownCode);
   if(!town)return;
-  const current=cmrYearMean(town.code,selectedCmrYear);
-  const baseline=cmrYearMean(town.code,2019);
-  const change=Number.isFinite(current)&&Number.isFinite(baseline)&&baseline!==0?(current-baseline)/baseline*100:null;
+  const countyMean=cmrCountyYearMean(selectedCounty,selectedCmrYear);
+  const countyBaseline=cmrCountyYearMean(selectedCounty,2019);
+  const nationalMean=cmrTaiwanYearMean(selectedCmrYear);
+  const change=Number.isFinite(countyMean)&&Number.isFinite(countyBaseline)&&countyBaseline!==0?(countyMean-countyBaseline)/countyBaseline*100:null;
   const monthValues=cmrYearValues(town.code,selectedCmrYear);
   const maxValue=Math.max(...monthValues),maxIndex=monthValues.indexOf(maxValue);
-  $("kpiMetricTitle").textContent="年度平均月粗結婚率";
-  $("kpiTfr").textContent=fmt(current);
-  $("kpiCounty").textContent=`${town.county}${town.town} · ${selectedCmrYear} 年（‰／月）`;
+  $("kpiMetricTitle").textContent="縣內鄉鎮 CMR 平均";
+  $("kpiTfr").textContent=fmt(countyMean);
+  $("kpiCounty").textContent=`${selectedCounty} · ${selectedCmrYear} 年（‰／月，鄉鎮未加權平均）`;
   $("kpiChangeTitle").textContent="相較 2019 年變化";
-  $("kpiChangeNote").textContent="同一鄉鎮年度平均月率的相對變化";
+  $("kpiChangeNote").textContent="同一縣市內鄉鎮年度平均月率的未加權平均";
   $("kpiChange").textContent=Number.isFinite(change)?`${change>0?"+":""}${change.toFixed(1)}%`:"—";
   $("kpiChange").style.color=Number.isFinite(change)?(change<0?"#ac563b":"#18725b"):"var(--ink)";
-  $("kpiThirdTitle").textContent="當年度最高月率";
-  $("kpiNational").textContent=fmt(maxValue);
-  $("kpiGap").textContent=`${selectedCmrYear} 年 ${maxIndex+1} 月`;
-  $("overviewCmrTitle").textContent=`${selectedCounty} · 鄉鎮粗結婚率`;
+  $("kpiThirdTitle").textContent="全臺鄉鎮 CMR 平均";
+  $("kpiNational").textContent=fmt(nationalMean);
+  $("kpiGap").textContent=Number.isFinite(countyMean)&&Number.isFinite(nationalMean)?`縣內平均較全臺 ${signed(countyMean-nationalMean)}‰／月`:"—";
+  $("overviewCmrTitle").textContent=`${selectedCounty} · 鄉鎮粗結婚率明細`;
   $("overviewCmrTrendTitle").textContent=`${town.town} · 2016–2025 年變化`;
   $("overviewCmrMonthTitle").textContent=`${town.town} · ${selectedCmrYear} 年月變化`;
   drawSimpleLineChart($("overviewCmrTrendChart"),CMR_YEARS,CMR_YEARS.map(y=>cmrYearMean(town.code,y)),{height:250,ariaLabel:`${town.county}${town.town}年度平均月粗結婚率`});
@@ -412,29 +438,45 @@ function renderCmrOverview(){
     box.append(button);
   });
 }
-function renderTrendChart(){
+
+function renderTrendChart(isCmr=false){
+  if(isCmr){
+    $("trendTitle").textContent=`${selectedCounty} · 鄉鎮 CMR 平均歷年趨勢`;
+    $("trendSubtitle").textContent="縣內鄉鎮年度平均月粗結婚率的未加權平均；全臺線為鄉鎮未加權平均";
+    $("trendPeriod").textContent="2016–2025";
+    $("trendLegendCounty").textContent="縣內鄉鎮平均";
+    $("trendLegendNational").textContent="全臺鄉鎮平均";
+    drawLineChart($("trendChart"),[
+      {name:selectedCounty,color:"#1d725d",values:CMR_YEARS.map(y=>cmrCountyYearMean(selectedCounty,y)),width:3},
+      {name:"全臺鄉鎮平均",color:"#d28a4b",values:CMR_YEARS.map(y=>cmrTaiwanYearMean(y)),width:2.3,dash:"6 5"}
+    ],{years:CMR_YEARS,min:.2,max:.65,height:245,shadeFrom:2020,unit:"‰／月"});
+    return;
+  }
   $("trendTitle").textContent=`${selectedCounty} · 歷年總生育率`;
+  $("trendSubtitle").textContent="縣市與全臺總生育率比較";
+  $("trendPeriod").textContent="2015–2025";
+  $("trendLegendCounty").textContent="選取縣市";
+  $("trendLegendNational").textContent="全臺";
   const series=[
     {name:selectedCounty,color:"#1d725d",values:YEARS.map(y=>tfr(selectedCounty,y)),width:3},
     {name:"全臺",color:"#d28a4b",values:YEARS.map(y=>nationalTfr(y)),width:2.3,dash:"6 5"}
   ];
-  drawLineChart($("trendChart"),series,{min:.4,max:1.9,height:245,shadeFrom:2020});
+  drawLineChart($("trendChart"),series,{years:YEARS,min:.4,max:1.9,height:245,shadeFrom:2020,unit:"名子女／婦女"});
 }
 function drawLineChart(container,series,options={}){
   container.replaceChildren();
+  const axisYears=options.years||YEARS;
   const W=760,H=options.height||280,L=55,R=22,T=20,B=42,min=options.min??.4,max=options.max??1.8;
-  const x=i=>L+i*(W-L-R)/Math.max(1,YEARS.length-1);
+  const x=i=>L+i*(W-L-R)/Math.max(1,axisYears.length-1);
   const y=v=>T+(max-v)*(H-T-B)/(max-min);
-  const svg=svgEl("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"總生育率時間序列圖"});
-  if(options.shadeFrom){const index=YEARS.indexOf(options.shadeFrom);if(index>=0){const sx=x(index)-((W-L-R)/Math.max(1,YEARS.length-1))/2;append(svg,"rect",{x:sx,y:T,width:W-R-sx,height:H-T-B,fill:"#eaf2eb"});}}
+  const svg=svgEl("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":`${options.unit||"人口指標"}時間序列圖`});
+  if(options.shadeFrom){const index=axisYears.indexOf(options.shadeFrom);if(index>=0){const sx=x(index)-((W-L-R)/Math.max(1,axisYears.length-1))/2;append(svg,"rect",{x:sx,y:T,width:W-R-sx,height:H-T-B,fill:"#eaf2eb"});}}
   for(let i=0;i<=4;i++){
     const value=min+(max-min)*i/4,yy=y(value);
     append(svg,"line",{x1:L,x2:W-R,y1:yy,y2:yy,class:"plot-grid"});
     append(svg,"text",{x:L-9,y:yy+4,"text-anchor":"end",class:"plot-text"},value.toFixed(2));
   }
-  YEARS.forEach((year,i)=>{
-    append(svg,"text",{x:x(i),y:H-15,"text-anchor":"middle",class:"plot-text"},String(year));
-  });
+  axisYears.forEach((year,i)=>append(svg,"text",{x:x(i),y:H-15,"text-anchor":"middle",class:"plot-text"},String(year)));
   series.forEach(s=>{
     const points=s.values.map((v,i)=>Number.isFinite(v)?`${x(i)},${y(v)}`:null).filter(Boolean);
     if(points.length>1){
@@ -443,23 +485,25 @@ function drawLineChart(container,series,options={}){
     }
     s.values.forEach((v,i)=>{
       if(!Number.isFinite(v))return;
-      const c=append(svg,"circle",{cx:x(i),cy:y(v),r:s.name===selectedCounty?4.3:3.2,fill:s.color,stroke:"#fff","stroke-width":1.2});
-      append(c,"title",{},`${s.name}｜${YEARS[i]}：${fmt(v)}`);
+      const c=append(svg,"circle",{cx:x(i),cy:y(v),r:3.8,fill:s.color,stroke:"#fff","stroke-width":1.2});
+      append(c,"title",{},`${s.name}｜${axisYears[i]}：${fmt(v)}`);
     });
   });
   container.append(svg);
 }
-function renderRanking(){
-  const rows=COUNTIES.map(county=>({county,value:tfr(county,selectedYear)})).filter(x=>Number.isFinite(x.value)).sort((a,b)=>b.value-a.value);
-  const max=Math.max(...rows.map(x=>x.value));
-  $("rankingSubtitle").textContent=`${selectedYear} 年 · 共 ${rows.length} 個縣市`;
+function renderRanking(isCmr=false){
+  const rows=COUNTIES.map(county=>({county,value:isCmr?cmrCountyYearMean(county,selectedCmrYear):tfr(county,selectedYear)})).filter(x=>Number.isFinite(x.value)).sort((a,b)=>b.value-a.value);
+  const max=Math.max(...rows.map(x=>x.value),.001);
+  $("rankingSubtitle").textContent=isCmr
+    ?`${selectedCmrYear} 年 · 依縣內鄉鎮 CMR 未加權平均排序`
+    :`${selectedYear} 年 · 共 ${rows.length} 個縣市`;
   const box=$("rankList");box.replaceChildren();
   rows.forEach((row,index)=>{
     const button=document.createElement("button");button.className="rank-row"+(row.county===selectedCounty?" active":"");
     const no=document.createElement("span");no.className="rank-no";no.textContent=String(index+1).padStart(2,"0");
     const name=document.createElement("span");name.className="rank-name";name.textContent=row.county;
     const track=document.createElement("span");track.className="bar-track";
-    const fill=document.createElement("span");fill.className="bar-fill";fill.style.width=`${Math.max(4,row.value/max*100)}%`;fill.style.background=tfrColor(row.value);track.append(fill);
+    const fill=document.createElement("span");fill.className="bar-fill";fill.style.width=`${Math.max(4,row.value/max*100)}%`;fill.style.background=isCmr?cmrColor(row.value):tfrColor(row.value);track.append(fill);
     const value=document.createElement("span");value.className="rank-value";value.textContent=fmt(row.value);
     button.append(no,name,track,value);button.addEventListener("click",()=>chooseCounty(row.county));box.append(button);
   });
@@ -1043,7 +1087,7 @@ function renderGame(){
   }else{
     const place=q.label||q.county;
     $("missionQuestion").textContent=`回到 ${q.cutoff} 年，你能預測 ${place} 接下來兩年的${q.metricLabel}嗎？`;
-    $("missionDescription").textContent=`只顯示截止年份以前的真實資料。請預測接下來兩年的數值（${q.unit}）；這是歷史回溯挑戰，不是預測未來。`;
+    $("missionDescription").textContent=`只顯示截止年份以前的真實資料。拖曳下方滑桿，預測接下來兩年的數值（${q.unit}）；這是歷史回溯挑戰，不是預測未來。`;
     renderForecastVisual(q);
   }
   if(game.locked) showGameResult(q);
@@ -1098,14 +1142,37 @@ function drawMiniSeries(candidate,startYear,endYear,metric="tfr"){
 function renderForecastVisual(q){
   const svg=drawForecastChart(q);$("missionVisual").append(svg);
   const form=document.createElement("div");form.className="forecast-form";
+  const sliderMax=q.metric==="cmr"?1.2:2.0;
+  const lastValue=q.history.at(-1).value;
+  if(game.guess1===null)game.guess1=lastValue;
+  if(game.guess2===null)game.guess2=lastValue;
   [q.actual[0].year,q.actual[1].year].forEach((year,index)=>{
-    const label=document.createElement("label");label.textContent=`${year} 年預測值（${q.unit}）`;
-    const input=document.createElement("input");input.type="number";input.step="0.001";input.min="0";input.max="3";input.placeholder=q.metric==="cmr"?"例如 0.420":"例如 0.850";input.id=index===0?"guess1":"guess2";input.value=game.locked?(index===0?game.guess1:game.guess2)??"":"";input.disabled=game.locked;
-    label.append(input);form.append(label);
+    const valueId=index===0?"guess1":"guess2";
+    const outputId=index===0?"guessValue1":"guessValue2";
+    const group=document.createElement("div");group.className="forecast-control";
+    const heading=document.createElement("div");heading.className="forecast-control-head";
+    const label=document.createElement("label");label.htmlFor=valueId;label.textContent=`${year} 年預測值`;
+    const output=document.createElement("output");output.id=outputId;output.className="forecast-value";output.textContent=fmt(index===0?game.guess1:game.guess2);
+    heading.append(label,output);
+    const slider=document.createElement("input");slider.type="range";slider.className="forecast-slider";slider.id=valueId;slider.min="0";slider.max=String(sliderMax);slider.step="0.001";slider.value=String(index===0?game.guess1:game.guess2);slider.disabled=game.locked;
+    slider.setAttribute("aria-label",`${year} 年${q.metricLabel}預測值`);
+    slider.addEventListener("input",()=>{
+      const next=Number(slider.value);
+      if(index===0)game.guess1=next;else game.guess2=next;
+      output.textContent=fmt(next);
+    });
+    const scale=document.createElement("div");scale.className="forecast-scale";
+    const min=document.createElement("span");min.textContent="0";
+    const max=document.createElement("span");max.textContent=`${sliderMax.toFixed(1)} ${q.unit}`;
+    scale.append(min,max);
+    group.append(heading,slider,scale);form.append(group);
   });
-  const submit=document.createElement("button");submit.className="forecast-submit";submit.id="submitForecast";submit.textContent=game.locked?"已提交預測":"提交兩年預測";submit.disabled=game.locked;submit.addEventListener("click",submitForecast);form.append(submit);
+  const submit=document.createElement("button");submit.className="forecast-submit";submit.id="submitForecast";submit.textContent=game.locked?"已提交預測":"確認預測";submit.disabled=game.locked;submit.addEventListener("click",submitForecast);form.append(submit);
+  const note=document.createElement("p");note.className="forecast-slider-note";note.textContent=`拖曳滑桿調整兩個年份的估計值，數值單位為 ${q.unit}。滑桿起始位置以最近一期觀測值作為參考。`;
+  form.append(note);
   $("missionVisual").append(form);
 }
+
 function drawForecastChart(q){
   const W=540,H=175,L=38,R=12,T=12,B=28;
   const hist=q.history,allYears=[...hist.map(x=>x.year),...q.actual.map(x=>x.year)];
@@ -1130,7 +1197,7 @@ function submitGameChoice(choiceKey){
 function submitForecast(){
   if(game.locked||game.q?.type!=="forecast")return;
   const first=Number($("guess1").value),second=Number($("guess2").value);
-  if($("guess1").value===""||$("guess2").value===""||![first,second].every(Number.isFinite)||first<0||second<0){showToast("請輸入兩個非負數值後再提交");return;}
+  if(![first,second].every(Number.isFinite)){showToast("請先使用滑桿選擇兩個預測值");return;}
   game.guess1=first;game.guess2=second;
   const actual=game.q.actual.map(x=>x.value),guesses=[first,second];
   const playerError=average(actual.map((value,i)=>Math.abs(guesses[i]-value)/Math.max(Math.abs(value),0.01)));
@@ -1153,6 +1220,7 @@ function submitForecast(){
   game.forecastResult={playerError,baselineError,score,rawScore,actual,guesses};
   finishGameQuestion(score>=60,game.q.county,score);
 }
+
 function finishGameQuestion(correct,county,customScore=null){
   game.locked=true;
   game.history.push(Boolean(correct));

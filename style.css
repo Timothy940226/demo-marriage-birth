@@ -53,3 +53,17 @@ footer{margin-top:19px;padding:12px 0;font-size:11px;color:var(--muted);display:
 #impactMetric{max-width:230px}
 @media(max-width:1000px){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.compare-controls{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.controls{grid-template-columns:1fr}.compare-controls{grid-template-columns:1fr}#impactMetric{max-width:100%}}
+
+/* v0.7.1: metric-responsive choropleth and forecast sliders */
+.forecast-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.forecast-control{min-width:0;padding:11px 12px;background:#1a3b33;border:1px solid #446859;border-radius:9px}
+.forecast-control-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.forecast-control label{display:block;margin:0;color:#d8e7dc;font-size:12px;font-weight:700}
+.forecast-value{color:#f2d08b;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.forecast-slider{display:block;width:100%;margin:0;accent-color:#e7c27e;cursor:grab}
+.forecast-slider:active{cursor:grabbing}
+.forecast-slider:disabled{cursor:default;opacity:.65}
+.forecast-scale{display:flex;justify-content:space-between;margin-top:5px;color:#a9c5b5;font-size:10px}
+.forecast-slider-note{grid-column:1/-1;margin:0;color:#b9d0c2;font-size:11px;line-height:1.5}
+.forecast-submit{grid-column:1/-1;justify-self:start}
+@media(max-width:680px){.forecast-form{grid-template-columns:1fr}.forecast-slider-note,.forecast-submit{grid-column:1}}
