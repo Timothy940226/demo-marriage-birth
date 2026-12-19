@@ -47,7 +47,7 @@
           <div class="hero-copy">
             <div class="mission-eyebrow"><span class="signal"></span> WENLAB / FIELD EXPLORER</div>
             <h2>在時間與地圖之間<br><em>尋找人口的線索。</em></h2>
-            <p>這次不再使用合成示範值。每一道任務都取自臺灣22縣市的官方總生育率統計。</p>
+            <p>本網站的探索任務皆以內政部公布的臺灣22縣市總生育率年度統計為依據。</p>
             <div class="hero-foot"><span id="gameDataLabel">2015–2025｜22縣市｜242筆觀測值</span><button class="quiet-btn" id="gotoResearch">進入研究模式</button></div>
           </div>
           <div class="passport">
@@ -160,10 +160,10 @@
       <!-- DATA AND METHODS -->
       <section id="data" class="tab" hidden>
         <article class="card padded">
-          <div class="cardhead"><div><h2>資料範圍與統計口徑</h2><p>本版已將原先合成示範資料替換為官方縣市總生育率。</p></div><span class="tag">242 筆觀測</span></div>
+          <div class="cardhead"><div><h2>資料範圍與統計口徑</h2><p>本版彙整2015–2025年官方縣市總生育率，提供可追溯的年度觀測資料。</p></div><span class="tag">242 筆觀測</span></div>
           <div class="data-summary" id="dataSummary"></div>
           <p><strong>指標：</strong>總生育率（Total Fertility Rate, TFR），以名子女／婦女表示。原始官方表格以千分率（‰）呈現，本網站將原始值除以 1,000，例如 695‰ 顯示為 0.695。</p>
-          <p><strong>統計口徑：</strong>按出生發生日期統計。TFR 是將當年度各年齡別生育率合成的假設世代指標，不代表當年實際每位女性已生育的子女數。</p>
+          <p><strong>統計口徑：</strong>按出生發生日期統計。TFR 是依當年度各年齡別生育率推算的期間指標，表示假設一名女性一生都經歷該年度各年齡別生育率時，平均會生育的子女數；並非當年實際每位女性已生育的子女數。</p>
           <p><strong>資料範圍：</strong>2015–2025 年臺灣 22 縣市，共 242 筆縣市年度觀測值；全臺總計另列 11 筆，並非由縣市 TFR 簡單平均得到。</p>
           <div class="actions"><button id="downloadJson" class="secondary">下載 JSON</button><button id="downloadNational" class="secondary">下載全臺 CSV</button><button id="downloadCounty" class="secondary">下載縣市 CSV</button></div>
         </article>
