@@ -134,7 +134,6 @@ async function init(){
     renderOverview();
     renderCompare();
     renderImpact();
-    renderCmrTab();
     drawCountyMap("mainMap","mainInsets","mainRegions","mainLabels",selectedYear,selectedCounty,[],chooseCounty,"mapTip");
     passport=loadPassport();
     renderPassport();
@@ -157,10 +156,6 @@ function setupControls(){
   fillSelect($("countySelect"),COUNTIES,selectedCounty);
   fillSelect($("compareYear"),YEARS,selectedYear);
   fillSelect($("compareCmrCounty"),COUNTIES,compareCmrCounty);
-  fillSelect($("cmrCountySelect"),COUNTIES,selectedCmrCounty);
-  fillSelect($("cmrYearSelect"),CMR_YEARS,selectedCmrYear);
-  updateCmrTownOptions();
-
   const initialOverviewTown=CMR_TOWNSHIPS.find(t=>t.county===selectedCounty);
   selectedOverviewCmrTownCode=initialOverviewTown?.code??CMR_TOWNSHIPS[0]?.code??null;
   const initialCompareTowns=CMR_TOWNSHIPS.filter(t=>t.county===compareCmrCounty).slice(0,4);
@@ -211,19 +206,6 @@ function setupControls(){
   $("townChecks").addEventListener("change",onCompareCheckChange);
   $("impactMetric").addEventListener("change",renderImpact);
 
-  $("cmrCountySelect").addEventListener("change",e=>{
-    selectedCmrCounty=e.target.value;
-    updateCmrTownOptions();
-    renderCmrTab();
-  });
-  $("cmrTownSelect").addEventListener("change",e=>{
-    selectedCmrTownCode=e.target.value;
-    renderCmrTab();
-  });
-  $("cmrYearSelect").addEventListener("change",e=>{
-    selectedCmrYear=Number(e.target.value);
-    renderCmrTab();
-  });
   configureCompareMode();
 }
 function updateOverviewCmrTownOptions(){
@@ -274,7 +256,6 @@ function switchTab(tab){
     if(button.dataset.tab===tab) $("crumb").textContent=button.textContent.trim();
   });
   if(tab==="overview") renderOverview();
-  if(tab==="cmr") renderCmrTab();
   if(tab==="compare") renderCompare();
   if(tab==="impact") renderImpact();
   if(tab==="data") renderDataTab();
@@ -351,8 +332,18 @@ function renderOverview(){
   if(!DATA)return;
   const isCmr=$("overviewMetric").value==="cmr";
   $("overviewCmrTownControl").hidden=!isCmr;
-  document.querySelector("#overview .overview-grid").hidden=isCmr;
+  // The county-level TFR map and its trend/ranking stay visible in both modes.
+  // CMR is shown at its native township-month scale in the panel below.
+  document.querySelector("#overview .overview-grid").hidden=false;
   $("cmrOverviewPanel").hidden=!isCmr;
+  $("overviewMapHeading").textContent="縣市總生育率空間分布";
+  $("overviewMapDescription").textContent=isCmr
+    ?"地圖保留縣市 TFR 作為空間定位；下方同步呈現所選縣市的鄉鎮 CMR 月資料。"
+    :"點選縣市可查看 TFR 歷年趨勢；切換粗結婚率時，地圖仍保留作為縣市空間定位。";
+  $("mapYearLabel").textContent=`TFR ${selectedYear}`;
+  drawCountyMap("mainMap","mainInsets","mainRegions","mainLabels",selectedYear,selectedCounty,[],chooseCounty,"mapTip");
+  renderTrendChart();
+  renderRanking();
   if(isCmr){
     renderCmrOverview();
     return;
@@ -374,10 +365,6 @@ function renderOverview(){
   $("kpiChange").style.color=Number.isFinite(change)?(change<0?"#ac563b":"#18725b"):"var(--ink)";
   $("kpiNational").textContent=fmt(national);
   $("kpiGap").textContent=Number.isFinite(selected)&&Number.isFinite(national)?`縣市較全臺 ${signed(selected-national)} 名子女／婦女`:"—";
-  $("mapYearLabel").textContent=`${selectedYear}`;
-  drawCountyMap("mainMap","mainInsets","mainRegions","mainLabels",selectedYear,selected,[],chooseCounty,"mapTip");
-  renderTrendChart();
-  renderRanking();
 }
 function renderCmrOverview(){
   selectedCmrCounty=selectedCounty;
@@ -594,7 +581,7 @@ function renderCompareTable(){
       const tr=document.createElement("tr");
       const rank=document.createElement("td");rank.textContent=String(index+1);
       const name=document.createElement("td");const button=document.createElement("button");button.className="countylink";button.textContent=row.town.town;
-      button.addEventListener("click",()=>{selectedCmrCounty=compareCmrCounty;selectedCmrTownCode=row.town.code;selectedCmrYear=year;switchTab("cmr");});name.append(button);
+      button.addEventListener("click",()=>{selectedCounty=compareCmrCounty;selectedCmrCounty=compareCmrCounty;selectedOverviewCmrTownCode=row.town.code;selectedCmrYear=year;$("overviewMetric").value="cmr";switchTab("overview");});name.append(button);
       const value=document.createElement("td");value.textContent=fmt(row.value);
       const delta=document.createElement("td");delta.textContent=Number.isFinite(row.value)&&Number.isFinite(row.previous)?signed(row.value-row.previous):"—";
       tr.append(rank,name,value,delta);tbody.append(tr);
@@ -703,14 +690,16 @@ function renderCmrImpact(){
   append(svg,"text",{x:(L+W-R)/2,y:H-15,"text-anchor":"middle",class:"axis-title"},"疫情前期間平均月率（2016–2019）");
   append(svg,"text",{x:17,y:(T+H-B)/2,transform:`rotate(-90 17 ${(T+H-B)/2})`,"text-anchor":"middle",class:"axis-title"},"疫情後期間平均月率（2020–2025）");
   rows.forEach(row=>{
-    const selected=String(row.town.code)===String(selectedCmrTownCode);
+    const selected=String(row.town.code)===String(selectedOverviewCmrTownCode);
     const circle=append(svg,"circle",{cx:x(row.pre),cy:y(row.post),r:selected?8:4.8,fill:row.delta>=0?"#25836b":"#c77855",opacity:.82,class:"impact-point",tabindex:0,role:"button","aria-label":`${row.town.county}${row.town.town}，疫情前 ${fmt(row.pre)}，疫情後 ${fmt(row.post)}`});
     append(circle,"title",{},`${row.town.county}${row.town.town}\n2016–2019：${fmt(row.pre)}‰／月\n2020–2025：${fmt(row.post)}‰／月\n差值：${signed(row.delta)}‰／月`);
     const selectTown=()=>{
+      selectedCounty=row.town.county;
       selectedCmrCounty=row.town.county;
-      selectedCmrTownCode=row.town.code;
+      selectedOverviewCmrTownCode=row.town.code;
       selectedCmrYear=2025;
-      switchTab("cmr");
+      $("overviewMetric").value="cmr";
+      switchTab("overview");
     };
     circle.addEventListener("click",selectTown);
     circle.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectTown();}});
@@ -723,7 +712,7 @@ function renderCmrImpact(){
       const td=document.createElement("td");
       if(index===1){
         const button=document.createElement("button");button.className="countylink";button.textContent=value;
-        button.addEventListener("click",()=>{selectedCmrCounty=row.town.county;selectedCmrTownCode=row.town.code;selectedCmrYear=2025;switchTab("cmr");});
+        button.addEventListener("click",()=>{selectedCounty=row.town.county;selectedCmrCounty=row.town.county;selectedOverviewCmrTownCode=row.town.code;selectedCmrYear=2025;$("overviewMetric").value="cmr";switchTab("overview");});
         td.append(button);
       }else td.textContent=value;
       if(index===4)td.style.color=row.delta<0?"#ac563b":"#18725b";
@@ -733,20 +722,6 @@ function renderCmrImpact(){
   });
 }
 
-function updateCmrTownOptions(){
-  const select=$("cmrTownSelect");
-  if(!select||!CMR_TOWNSHIPS.length)return;
-  const rows=CMR_TOWNSHIPS.filter(town=>town.county===selectedCmrCounty).sort((a,b)=>a.town.localeCompare(b.town,"zh-Hant"));
-  select.replaceChildren();
-  rows.forEach(town=>{
-    const option=document.createElement("option");
-    option.value=town.code;
-    option.textContent=town.town;
-    select.append(option);
-  });
-  if(!rows.some(town=>town.code===selectedCmrTownCode)) selectedCmrTownCode=rows[0]?.code??null;
-  select.value=selectedCmrTownCode??"";
-}
 function drawSimpleLineChart(container,labels,values,options={}){
   if(!container)return;
   container.replaceChildren();
@@ -779,60 +754,6 @@ function drawSimpleLineChart(container,labels,values,options={}){
   });
   container.append(svg);
 }
-function renderCmrTab(){
-  if(!CMR_DATA||!selectedCmrTownCode)return;
-  if($("cmrCountySelect").value!==selectedCmrCounty){
-    $("cmrCountySelect").value=selectedCmrCounty;
-    updateCmrTownOptions();
-  }
-  $("cmrTownSelect").value=selectedCmrTownCode;
-  $("cmrYearSelect").value=String(selectedCmrYear);
-  const town=cmrTown(selectedCmrTownCode);
-  if(!town)return;
-  const yearValues=cmrYearValues(town.code,selectedCmrYear);
-  const monthLabels=Array.from({length:12},(_,i)=>`${i+1}月`);
-  const monthMean=average(yearValues);
-  const peak=Math.max(...yearValues),low=Math.min(...yearValues);
-  const peakIndex=yearValues.indexOf(peak),lowIndex=yearValues.indexOf(low);
-  $("cmrAnnualMean").textContent=fmt(monthMean,3);
-  $("cmrTownLabel").textContent=`${town.county}${town.town} · ${selectedCmrYear} 年平均月粗結婚率（‰）`;
-  $("cmrPeak").textContent=fmt(peak,3);
-  $("cmrPeakMonth").textContent=`${selectedCmrYear} 年 ${peakIndex+1} 月`;
-  $("cmrLow").textContent=fmt(low,3);
-  $("cmrLowMonth").textContent=`${selectedCmrYear} 年 ${lowIndex+1} 月`;
-  $("cmrMonthTitle").textContent=`${town.county}${town.town} · ${selectedCmrYear} 年月粗結婚率`;
-  $("cmrYearTag").textContent=String(selectedCmrYear);
-  drawSimpleLineChart($("cmrMonthChart"),monthLabels,yearValues,{height:270,ariaLabel:`${town.county}${town.town} ${selectedCmrYear}年月粗結婚率`});
-  const annualMeans=CMR_YEARS.map(year=>cmrYearMean(town.code,year));
-  drawSimpleLineChart($("cmrTrendChart"),CMR_YEARS,annualMeans,{height:270,ariaLabel:`${town.county}${town.town}年度平均月粗結婚率趨勢`});
-  $("cmrRankingTitle").textContent=`${town.county} · ${selectedCmrYear} 年鄉鎮平均月粗結婚率排名`;
-  const ranking=CMR_TOWNSHIPS.filter(item=>item.county===selectedCmrCounty)
-    .map(item=>({town:item,mean:cmrYearMean(item.code,selectedCmrYear)}))
-    .filter(row=>Number.isFinite(row.mean))
-    .sort((a,b)=>b.mean-a.mean);
-  const rankingBox=$("cmrTownRanking");rankingBox.replaceChildren();
-  const maxMean=Math.max(...ranking.map(row=>row.mean),.001);
-  ranking.forEach((row,index)=>{
-    const button=document.createElement("button");
-    button.className="cmr-rank-row"+(row.town.code===selectedCmrTownCode?" active":"");
-    const rank=document.createElement("span");rank.className="cmr-rank-no";rank.textContent=String(index+1).padStart(2,"0");
-    const name=document.createElement("span");name.className="cmr-rank-name";name.textContent=row.town.town;
-    const track=document.createElement("span");track.className="bar-track";
-    const fill=document.createElement("span");fill.className="bar-fill";fill.style.width=`${Math.max(3,row.mean/maxMean*100)}%`;fill.style.background="#477a9d";track.append(fill);
-    const value=document.createElement("span");value.className="rank-value";value.textContent=fmt(row.mean,3);
-    button.append(rank,name,track,value);
-    button.addEventListener("click",()=>{selectedCmrTownCode=row.town.code;renderCmrTab();});
-    rankingBox.append(button);
-  });
-  const tbody=$("cmrMonthTable");tbody.replaceChildren();
-  yearValues.forEach((value,index)=>{
-    const tr=document.createElement("tr");
-    const monthCell=document.createElement("td");monthCell.textContent=`${selectedCmrYear}-${String(index+1).padStart(2,"0")}`;
-    const valueCell=document.createElement("td");valueCell.textContent=fmt(value,6);
-    tr.append(monthCell,valueCell);tbody.append(tr);
-  });
-}
-
 function renderDataTab(){
   if(!DATA)return;
   const summary=$("dataSummary");summary.replaceChildren();
@@ -934,11 +855,12 @@ function setupGameEvents(){
   $("inspectResult").addEventListener("click",()=>{
     if(!game.q)return;
     if(game.q.metric==="cmr"){
+      selectedCounty=game.q.county;
       selectedCmrCounty=game.q.county;
-      selectedCmrTownCode=game.q.townCode??game.q.correct;
+      selectedOverviewCmrTownCode=game.q.townCode??game.q.correct;
       selectedCmrYear=game.q.year??game.q.y1??game.q.cutoff??2025;
-      switchTab("cmr");
-      renderCmrTab();
+      $("overviewMetric").value="cmr";
+      switchTab("overview");
       return;
     }
     const county=game.q.correct||game.q.county;
@@ -974,9 +896,6 @@ function newGameQuestion(){
       {mode:"forecast",metric:"tfr"}
     ];
     ({mode,metric}=schedule[game.round%schedule.length]);
-  }else if(game.mode==="cmr"){
-    mode=game.round%2===0?"duel":"forecast";
-    metric="cmr";
   }else if(game.mode==="duel"||game.mode==="forecast"){
     mode=game.mode;
     // Alternate TFR and CMR on consecutive rounds so the selected game mode covers both indicators.
@@ -1273,7 +1192,7 @@ function showGameResult(q){
 function renderGameEnd(){
   const correct=game.history.filter(Boolean).length;
   $("endTitle").textContent=correct===5?"完美探索！":correct>=3?"優秀的空間觀察員":"每一輪都是新線索";
-  $("endMessage").textContent=`你完成了${game.mode==="mixed"?"混合探險":game.mode==="map"?"地圖尋寶":game.mode==="duel"?"時空對決":game.mode==="cmr"?"粗結婚率專題":"歷史預測"}。題目使用真實 TFR 縣市資料或 CMR 鄉鎮月資料。`;
+  $("endMessage").textContent=`你完成了${game.mode==="mixed"?"混合探險":game.mode==="map"?"地圖尋寶":game.mode==="duel"?"時空對決":"歷史預測"}。題目使用真實 TFR 縣市資料或 CMR 鄉鎮月資料。`;
   $("endScore").textContent=String(game.score);
   $("endCorrect").textContent=`${correct} / ${game.totalRounds}`;
   $("endStreak").textContent=String(game.bestStreak);

@@ -16,14 +16,13 @@
     <nav aria-label="主要導覽">
       <button class="nav active" data-tab="adventure"><span>✦</span>探索任務</button>
       <button class="nav" data-tab="overview"><span>◫</span>空間總覽</button>
-      <button class="nav" data-tab="cmr"><span>⌁</span>粗結婚率</button>
       <button class="nav" data-tab="compare"><span>⌁</span>地區比較</button>
       <button class="nav" data-tab="impact"><span>◉</span>疫情前後</button>
       <button class="nav" data-tab="data"><span>▤</span>資料與方法</button>
     </nav>
     <div class="side-bottom">
       <div class="side-note">臺灣婚育研究<br><small>Marriage &amp; Fertility Geography</small></div>
-      <span class="version">雙指標真實資料版 · v0.6.1</span>
+      <span class="version">雙指標整合版 · v0.7.0</span>
     </div>
   </aside>
 
@@ -32,7 +31,7 @@
       <div class="crumb">WENLAB / <span id="crumb">探索任務</span></div>
       <div class="top-actions">
         <span class="data-chip"><i></i>官方統計資料</span>
-        <button id="downloadCsv" class="secondary">下載資料 CSV</button>
+        <button id="downloadCsv" class="secondary">下載 TFR CSV</button>
       </div>
     </header>
 
@@ -65,7 +64,6 @@
           <button class="mode-card" data-mode="map"><span class="mode-icon">◉</span><span><b>地圖尋寶</b><small>辨識年度高低值</small></span></button>
           <button class="mode-card" data-mode="duel"><span class="mode-icon">↗</span><span><b>時空對決</b><small>比較區域變化幅度</small></span></button>
           <button class="mode-card" data-mode="forecast"><span class="mode-icon">⌁</span><span><b>歷史預測</b><small>預測已發生的隱藏年份</small></span></button>
-          <button class="mode-card" data-mode="cmr"><span class="mode-icon">◎</span><span><b>粗結婚率專題</b><small>探索鄉鎮月資料與年度變化</small></span></button>
         </div>
 
         <section class="game-board" aria-label="人口地理任務">
@@ -122,9 +120,9 @@
         </div>
         <div class="overview-grid">
           <article class="card map-card">
-            <div class="cardhead"><div><h2>總生育率空間分布</h2><p>點選縣市可查看該地區的歷年趨勢。</p></div><span class="tag" id="mapYearLabel">2025</span></div>
-            <div class="maparea"><svg id="mainMap" viewBox="0 0 500 535" role="img" aria-label="臺灣22縣市總生育率分布地圖"><g id="mainInsets"></g><g id="mainRegions"></g><g id="mainLabels"></g></svg><div id="mapTip" class="tooltip" hidden></div><div class="legend"><strong>總生育率</strong><div id="legendBar"></div><div class="legend-scale"><span>0.4</span><span>1.1</span><span>1.9</span></div><small>名子女／婦女</small></div></div>
-            <div class="mapfooter">TFR：內政部戶政司及內政統計出版品；縣市界線：內政部國土測繪中心 2025；固定色階（0.4–1.9）便於跨年度比較。</div>
+            <div class="cardhead"><div><h2 id="overviewMapHeading">縣市總生育率空間分布</h2><p id="overviewMapDescription">點選縣市可查看 TFR 歷年趨勢；切換粗結婚率時，地圖仍保留作為縣市空間定位。</p></div><span class="tag" id="mapYearLabel">2025</span></div>
+            <div class="maparea"><svg id="mainMap" viewBox="0 0 500 535" role="img" aria-label="臺灣22縣市總生育率分布地圖"><g id="mainInsets"></g><g id="mainRegions"></g><g id="mainLabels"></g></svg><div id="mapTip" class="tooltip" hidden></div><div class="legend"><strong>縣市 TFR</strong><div id="legendBar"></div><div class="legend-scale"><span>0.4</span><span>1.1</span><span>1.9</span></div><small>名子女／婦女</small></div></div>
+            <div class="mapfooter">地圖固定呈現縣市層級 TFR（內政部統計資料）；縣市界線：內政部國土測繪中心 2025。CMR 原始資料為鄉鎮市區月資料，於本頁下方呈現，不以鄉鎮率簡單平均成縣市率。</div>
           </article>
           <div class="rightcol">
             <article class="card trend-card"><div class="cardhead"><div><h2 id="trendTitle">縣市歷年趨勢</h2><p>縣市與全臺總生育率比較</p></div><span class="tag">2015–2025</span></div><div id="trendChart" class="chart"></div><div class="chart-legend"><span><i class="legend-dot county-dot"></i>選取縣市</span><span><i class="legend-dot national-dot"></i>全臺</span><span><i class="legend-dot covid-dot"></i>2020 年起</span></div></article>
@@ -150,48 +148,6 @@
           </article>
           <div class="notice">CMR 此處呈現鄉鎮層級原始月粗結婚率及其年度月率平均，不推算縣市整體粗結婚率。若要計算縣市年度 CMR，仍須有全年結婚對數與相同期間人口分母。</div>
         </section>
-      </section>
-
-      <!-- TOWNSHIP MONTHLY CRUDE MARRIAGE RATE -->
-      <section id="cmr" class="tab" hidden>
-        <div class="section-head cmr-head">
-          <div><p class="eyebrow">CRUDE MARRIAGE RATE · TOWNSHIP MONTHLY DATA</p><h2>鄉鎮市區粗結婚率</h2><p>以368個鄉鎮市區的月資料，觀察結婚率的季節變化與長期差異。資料檔：township_monthly_CMR_TOWNCODE(3).csv。</p></div>
-          <span class="tag">2016–2025｜44,160筆</span>
-        </div>
-        <div class="cmr-controls card">
-          <div><label for="cmrCountySelect">縣市</label><select id="cmrCountySelect"></select></div>
-          <div><label for="cmrTownSelect">鄉鎮市區</label><select id="cmrTownSelect"></select></div>
-          <div><label for="cmrYearSelect">觀測年份</label><select id="cmrYearSelect"></select></div>
-        </div>
-        <div class="kpis cmr-kpis">
-          <div class="card kpi"><span>年度平均月粗結婚率</span><div class="kpi-value" id="cmrAnnualMean">—</div><div id="cmrTownLabel">—</div></div>
-          <div class="card kpi"><span>最高月份</span><div class="kpi-value" id="cmrPeak">—</div><div id="cmrPeakMonth">—</div></div>
-          <div class="card kpi"><span>最低月份</span><div class="kpi-value" id="cmrLow">—</div><div id="cmrLowMonth">—</div></div>
-        </div>
-        <div class="cmr-grid">
-          <article class="card padded">
-            <div class="cardhead"><div><h2 id="cmrMonthTitle">月粗結婚率</h2><p>依選取鄉鎮與年份呈現12個月的變化。</p></div><span class="tag" id="cmrYearTag">2025</span></div>
-            <div id="cmrMonthChart" class="big-chart"></div>
-            <div class="chart-legend"><span><i class="legend-dot county-dot"></i>月粗結婚率（‰）</span></div>
-          </article>
-          <article class="card padded">
-            <div class="cardhead"><div><h2>長期變化</h2><p>各年度12個月月粗結婚率的算術平均。</p></div><span class="tag">2016–2025</span></div>
-            <div id="cmrTrendChart" class="big-chart"></div>
-          </article>
-        </div>
-        <article class="card padded">
-          <div class="cardhead"><div><h2 id="cmrRankingTitle">同縣市鄉鎮比較</h2><p>依年度平均月粗結婚率由高至低排列；點選可切換鄉鎮。</p></div></div>
-          <div id="cmrTownRanking" class="cmr-ranking"></div>
-        </article>
-        <article class="card padded">
-          <div class="cardhead"><div><h2>月份資料明細</h2><p>保留原始月資料，不以縣市簡單平均取代。</p></div>
-            <div class="actions"><button id="downloadCmrCsv" class="secondary">下載 CMR CSV</button><button id="downloadCmrJson" class="secondary">下載 CMR JSON</button></div>
-          </div>
-          <div class="tablewrap"><table><thead><tr><th>月份</th><th>月粗結婚率（‰）</th></tr></thead><tbody id="cmrMonthTable"></tbody></table></div>
-        </article>
-        <div class="notice">
-          <strong>統計口徑提醒：</strong>本資料為鄉鎮市區月粗結婚率。此頁的「年度平均月粗結婚率」是12個月原始月率的算術平均，並非標準年度粗結婚率。若要計算縣市年度粗結婚率，應使用全年結婚對數與相同期間的年中人口數計算，不能直接平均各鄉鎮比率。本檔沒有提供月人口分母或結婚對數，因此本版不自行推算縣市 CMR。
-        </div>
       </section>
 
       <!-- COMPARISON -->
@@ -238,10 +194,10 @@
           <p><strong>TFR 資料範圍：</strong>2015–2025 年臺灣 22 縣市，共 242 筆縣市年度觀測值；全臺總計另列 11 筆，並非由縣市 TFR 簡單平均得到。</p>
           <p><strong>CMR 資料範圍：</strong>2016–2025 年 368 個鄉鎮市區，共 44,160 筆月粗結婚率觀測值。此資料以鄉鎮為空間單元，網站保留月資料，並提供年度平均月率作為描述性摘要。</p>
           <p><strong>CMR 限制：</strong>年度平均月粗結婚率不等同標準年度粗結婚率；目前上傳檔未包含結婚對數及月中人口分母，因此不以鄉鎮比率簡單平均推算縣市 CMR。</p>
-          <div class="actions"><button id="downloadJson" class="secondary">下載 TFR JSON</button><button id="downloadNational" class="secondary">下載全臺 TFR CSV</button><button id="downloadCounty" class="secondary">下載縣市 TFR CSV</button></div>
+          <div class="actions"><button id="downloadJson" class="secondary">下載 TFR JSON</button><button id="downloadNational" class="secondary">下載全臺 TFR CSV</button><button id="downloadCounty" class="secondary">下載縣市 TFR CSV</button><button id="downloadCmrCsv" class="secondary">下載 CMR CSV</button><button id="downloadCmrJson" class="secondary">下載 CMR JSON</button></div>
         </article>
         <article class="card padded">
-          <div class="cardhead"><div><h2>TFR 官方資料來源</h2><p>總生育率各年度依內政部統計出版品彙整；CMR 另列於鄉鎮月資料頁。</p></div></div>
+          <div class="cardhead"><div><h2>TFR 官方資料來源</h2><p>總生育率各年度依內政部統計出版品彙整；CMR 鄉鎮月資料則整合於空間總覽、地區比較與疫情前後分析。</p></div></div>
           <div id="sourceList" class="source-list"></div>
           <p class="muted small">另可由<a href="https://data.gov.tw/dataset/173962" target="_blank" rel="noopener">政府資料開放平臺：育齡婦女一般生育率、年齡別生育率及總生育率</a>查詢近年 TFR 資料。粗結婚率定義可參考<a href="https://www.moi.gov.tw/News_toggle3.aspx?PageSize=30&_CSN=1641&n=8369&page=17&sms=9015" target="_blank" rel="noopener">內政部統計名詞與計算說明</a>。</p>
         </article>
@@ -252,7 +208,7 @@
         </article>
       </section>
 
-      <footer><span>WENLAB Marriage &amp; Birth · 人口地理研究互動平台</span><span>雙指標真實資料版 v0.6.1 · TFR 2015–2025 / CMR 2016–2025</span></footer>
+      <footer><span>WENLAB Marriage &amp; Birth · 人口地理研究互動平台</span><span>雙指標整合版 v0.7.0 · TFR 2015–2025 / CMR 2016–2025</span></footer>
     </div>
   </main>
 </div>
