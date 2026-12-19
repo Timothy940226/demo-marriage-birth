@@ -1,100 +1,723 @@
 "use strict";
-const $=id=>document.getElementById(id);
-const NS="http://www.w3.org/2000/svg";
-const names=["臺北市","新北市","基隆市","桃園市","新竹市","新竹縣","苗栗縣","臺中市","彰化縣","南投縣","雲林縣","嘉義市","嘉義縣","臺南市","高雄市","屏東縣","宜蘭縣","花蓮縣","臺東縣","澎湖縣","金門縣","連江縣"];
-const metadata={tfr:{name:"總生育率",unit:"每位女性平均子女數",digits:2},marriage_rate:{name:"粗結婚率",unit:"‰",digits:2},shock:{name:"生育率偏差",unit:"觀測 TFR − 預測 TFR",digits:2}};
-const state={metric:"tfr",county:"臺北市",year:2021,tab:"overview",compareMetric:"tfr",selected:new Set(["臺北市","新竹縣","雲林縣"]),sort:"tfr",desc:true,demo:true};
-const round=(n,d=3)=>Number(n.toFixed(d));
-const synthetic=()=>names.flatMap((county,i)=>Array.from({length:11},(_,j)=>{
- const year=2015+j, local=((i*17+9)%23)/24, base=0.92+local*.53;
- const pred=base-.025*j+Math.sin(j*.7+i)*.026;
- const effect=year>=2020?(-.18+.37*((i*7)%23)/22)*Math.min(1,(year-2019)/2)+.022*Math.max(0,year-2022):0;
- const tfr=round(Math.max(.35,pred+effect+.025*Math.sin(j*1.7+i*2)));
- const marriage_rate=round(5.1+local*1.9-.11*j+(year>=2020?-1.0+2.05*((i*11)%23)/22+.1*(year-2020):0)+.22*Math.sin(j+i*.6),2);
- return {county,year,tfr,marriage_rate,predicted_tfr:null};
-}));
-let townshipNational=[],townshipRaw=null,predictionMethods=new Map(),data=synthetic(), idx=new Map(), yearList=[], geography=[], regions={}, interval=null, tableYear=2021;
-function setIndex(){idx=new Map(data.map(d=>[d.county+"|"+d.year,d]));yearList=[...new Set(data.map(d=>d.year))].sort((a,b)=>a-b)}
-function rec(c,y){return idx.get(c+"|"+y)}
-function val(r,m){if(!r)return null;if(m==="shock")return Number.isFinite(r.predicted_tfr)&&Number.isFinite(r.tfr)?r.tfr-r.predicted_tfr:null;return r[m]}
-function format(v,m=state.metric,signed=false){return Number.isFinite(v)?(signed&&v>0?"+":"")+v.toFixed(metadata[m].digits):"—"}
-function mean(a){let b=a.filter(Number.isFinite);return b.length?b.reduce((s,v)=>s+v,0)/b.length:null}
-function svgEl(tag,attrs={},text){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;return e}
-function add(p,t,a,txt){const e=svgEl(t,a,txt);p.append(e);return e}
-function selectOptions(el,items,selected){el.replaceChildren(...items.map(t=>{const o=document.createElement("option");o.value=t;o.textContent=t;return o}));el.value=selected}
-function getDomain(m){const all=data.map(d=>val(d,m)).filter(Number.isFinite);if(!all.length)return m==="shock"?[-.2,.2]:[0,1];if(m==="shock"){let top=Math.max(.1,...all.map(Math.abs));return [-Math.ceil(top*10)/10,Math.ceil(top*10)/10]}return [Math.floor(Math.min(...all)*10)/10,Math.ceil(Math.max(...all)*10)/10+0.01]}
-function mix(a,b,t){return "#"+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,"0")).join("")}
-function color(v,m){if(!Number.isFinite(v))return "#dbe3dc";let [lo,hi]=getDomain(m), t=Math.max(0,Math.min(1,(v-lo)/(hi-lo||1)));if(m==="shock")return t<.5?mix([178,76,54],[247,242,222],t*2):mix([247,242,222],[24,111,89],(t-.5)*2);return mix([224,238,223],[14,104,83],t)}
-function chooseCounty(c){state.county=c;$("county").value=c;switchTab("overview");renderOverview()}
-function switchTab(t){if(t!=="overview"&&interval){clearInterval(interval);interval=null;$("play").textContent="▶";$("play").setAttribute("aria-label","播放年份")}state.tab=t;for(const s of document.querySelectorAll(".tab"))s.hidden=s.id!==t;for(const b of document.querySelectorAll(".nav")){b.classList.toggle("active",b.dataset.tab===t);if(b.dataset.tab===t)$("crumb").textContent=b.textContent.trim().replace(/^[^\u4e00-\u9fff]+/,"")}if(t==="overview")renderOverview();if(t==="compare"){renderChecks();renderCompare();renderTable()}if(t==="impact")renderImpact();window.scrollTo({top:0,behavior:"auto"})}
-function drawMap(){
- const r=$("regions"),labels=$("maplabels"),ins=$("insets");r.replaceChildren();labels.replaceChildren();ins.replaceChildren();
- for(const [x,y,w,h,l] of [[12,203,145,105,"連江分圖"],[12,310,145,110,"澎湖分圖"],[12,422,145,95,"金門分圖"]]){add(ins,"rect",{x,y,width:w,height:h,rx:7,class:"insetbox"});add(ins,"text",{x:x+6,y:y+h-8,class:"insettext"},l)}
- geography.forEach(f=>{const g=add(r,"path",{d:f.path,class:"region",tabindex:0,role:"button","aria-label":f.name,"data-name":f.name});regions[f.name]=g;const tip=evt=>{const item=rec(f.name,state.year);$("mapTip").textContent=f.name+" · "+format(val(item,state.metric))+(state.metric==="marriage_rate"?"‰":"");$("mapTip").hidden=false;const bounds=$("map").getBoundingClientRect();$("mapTip").style.left=Math.max(3,Math.min(bounds.width-150,evt.clientX-bounds.left+10))+"px";$("mapTip").style.top=Math.max(3,Math.min(bounds.height-48,evt.clientY-bounds.top-36))+"px"};g.addEventListener("pointermove",tip);g.addEventListener("pointerleave",()=>$("mapTip").hidden=true);g.addEventListener("click",()=>{chooseCounty(f.name);$("mapTip").hidden=true});g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();chooseCounty(f.name)}})});
- const points=[["新北",121.68,24.92],["桃園",121.21,24.95],["新竹",121.08,24.69],["苗栗",120.94,24.42],["臺中",121.01,24.18],["彰化",120.45,23.99],["南投",120.96,23.77],["雲林",120.37,23.72],["嘉義",120.69,23.44],["臺南",120.30,23.15],["高雄",120.61,22.99],["屏東",120.73,22.35],["宜蘭",121.62,24.55],["花蓮",121.42,23.68],["臺東",121.01,22.83]];
- points.forEach(([label,lon,lat])=>add(labels,"text",{x:190+(lon-119.96)*130,y:16+(25.4-lat)*143,"text-anchor":"middle",class:"svglabel"},label));
- add(labels,"text",{x:465,y:27,"text-anchor":"middle",class:"insettext"},"N");add(labels,"path",{d:"M465 34 L460 47 L465 44 L470 47Z",fill:"#6b8174"});
- refreshMap();
+
+const $ = (id) => document.getElementById(id);
+const SVG_NS = "http://www.w3.org/2000/svg";
+const LETTERS = ["A", "B", "C", "D"];
+const COLORS = ["#1d725d", "#d28a4b", "#6485a3", "#9a78a8"];
+const COUNTY_LABELS = [
+  ["新北",121.68,24.92],["桃園",121.21,24.95],["新竹",121.08,24.69],
+  ["苗栗",120.94,24.42],["臺中",121.01,24.18],["彰化",120.45,23.99],
+  ["南投",120.96,23.77],["雲林",120.37,23.72],["嘉義",120.69,23.44],
+  ["臺南",120.30,23.15],["高雄",120.61,22.99],["屏東",120.73,22.35],
+  ["宜蘭",121.62,24.55],["花蓮",121.42,23.68],["臺東",121.01,22.83]
+];
+const INSETS = [[12,203,145,105,"連江分圖"],[12,310,145,110,"澎湖分圖"],[12,422,145,95,"金門分圖"]];
+const COUNTY_COORDS = {
+  "臺北市":[121.56,25.06],"新北市":[121.64,24.95],"基隆市":[121.74,25.14],"桃園市":[121.23,24.96],
+  "新竹市":[120.96,24.80],"新竹縣":[121.09,24.66],"苗栗縣":[120.91,24.40],"臺中市":[120.91,24.19],
+  "彰化縣":[120.43,23.99],"南投縣":[120.95,23.77],"雲林縣":[120.40,23.71],"嘉義市":[120.45,23.48],
+  "嘉義縣":[120.66,23.44],"臺南市":[120.30,23.16],"高雄市":[120.62,23.02],"屏東縣":[120.74,22.39],
+  "宜蘭縣":[121.63,24.58],"花蓮縣":[121.39,23.67],"臺東縣":[121.02,22.80]
+};
+const INSET_COORDS = {"連江縣":[61,245],"澎湖縣":[104,355],"金門縣":[64,450]};
+const LEVELS = [
+  {min:0,name:"新手調查員"},{min:300,name:"地方觀察員"},{min:800,name:"空間分析師"},
+  {min:1600,name:"資深地理學家"},{min:3000,name:"人口地理探險家"}
+];
+const STORAGE_KEY = "wenlab-realdata-passport-v05";
+
+let DATA = null;
+let MAP_FEATURES = [];
+let COUNTIES = [];
+let YEARS = [];
+let RECORDS = new Map();
+let NATIONAL = new Map();
+let selectedTab = "adventure";
+let selectedCounty = "臺北市";
+let selectedYear = 2025;
+let compareCounties = new Set(["臺北市","新竹市","雲林縣","臺東縣"]);
+let playTimer = null;
+let passport = {xp:0,unlocked:[]};
+let toastTimer = null;
+
+const game = {
+  mode:"mixed", round:0, totalRounds:5, score:0, streak:0, bestStreak:0,
+  history:[], q:null, hint:false, locked:false, choice:null, earned:0, guess1:null, guess2:null, used:new Set()
+};
+
+const fmt = (v, digits=3) => Number.isFinite(v) ? v.toFixed(digits) : "—";
+const signed = (v, digits=3) => Number.isFinite(v) ? `${v>0?"+":""}${v.toFixed(digits)}` : "—";
+const clamp = (v,lo,hi) => Math.max(lo,Math.min(hi,v));
+const randomItem = (items) => items[Math.floor(Math.random()*items.length)];
+const shuffled = (items) => {
+  const out=[...items];
+  for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}
+  return out;
+};
+const record = (county,year) => RECORDS.get(`${county}|${year}`) || null;
+const tfr = (county,year) => record(county,year)?.tfr ?? null;
+const nationalTfr = (year) => NATIONAL.get(year)?.tfr ?? null;
+const average = (values) => {
+  const valid=values.filter(Number.isFinite);
+  return valid.length ? valid.reduce((s,v)=>s+v,0)/valid.length : null;
+};
+
+function svgEl(tag, attrs={}, text) {
+  const node=document.createElementNS(SVG_NS,tag);
+  for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,String(value));
+  if(text!==undefined) node.textContent=text;
+  return node;
 }
-function refreshMap(){for(const name of names){let p=regions[name];if(!p)continue;let n=val(rec(name,state.year),state.metric);p.style.fill=color(n,state.metric);p.classList.toggle("selected",name===state.county);p.setAttribute("aria-label",name+" "+format(n))}const [lo,hi]=getDomain(state.metric);$("legend-title").textContent=metadata[state.metric].name;$("legendbar").style.background=state.metric==="shock"?"linear-gradient(90deg,#b24c36,#f7f2de,#186f59)":"linear-gradient(90deg,#e0eedf,#0e6853)";$("legendvals").innerHTML="";for(const v of [lo,(lo+hi)/2,hi]){let s=document.createElement("span");s.textContent=v.toFixed(1);$("legendvals").append(s)}$("mapYear").textContent=state.year}
-function refreshControls(){
- $("year").min=0;$("year").max=Math.max(0,yearList.length-1);$("year").step=1;$("year").value=yearList.indexOf(state.year);$("minYear").textContent=yearList[0]??"—";$("maxYear").textContent=yearList.at(-1)??"—";$("yearLabel").textContent=state.year;$("county").value=state.county;
+function append(parent,tag,attrs={},text){const node=svgEl(tag,attrs,text);parent.append(node);return node;}
+function colorMix(a,b,t){return "#"+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,"0")).join("");}
+function tfrColor(value){
+  if(!Number.isFinite(value)) return "#dbe3dc";
+  const t=clamp((value-.4)/(1.9-.4),0,1);
+  return colorMix([230,240,229],[14,104,83],t);
 }
+function showToast(message){
+  clearTimeout(toastTimer);
+  $("gameToast").textContent=message;
+  $("gameToast").hidden=false;
+  toastTimer=setTimeout(()=>{$("gameToast").hidden=true;},2400);
+}
+
+async function init(){
+  try{
+    const [dataResponse,mapResponse]=await Promise.all([fetch("./data/tfr.json"),fetch("./map.json")]);
+    if(!dataResponse.ok) throw new Error("找不到 data/tfr.json");
+    if(!mapResponse.ok) throw new Error("找不到 map.json");
+    DATA=await dataResponse.json();
+    MAP_FEATURES=await mapResponse.json();
+    COUNTIES=DATA.meta.counties;
+    YEARS=DATA.meta.years;
+    DATA.countyData.forEach(row=>RECORDS.set(`${row.county}|${row.year}`,row));
+    DATA.national.forEach(row=>NATIONAL.set(row.year,row));
+    if(DATA.countyData.length!==242 || COUNTIES.length!==22) throw new Error("資料筆數或縣市數與預期不符");
+    setupControls();
+    setupNavigation();
+    setupDownloads();
+    renderDataTab();
+    renderOverview();
+    renderCompare();
+    renderImpact();
+    drawCountyMap("mainMap","mainInsets","mainRegions","mainLabels",selectedYear,selectedCounty,[],chooseCounty,"mapTip");
+    passport=loadPassport();
+    renderPassport();
+    startGame("mixed");
+    $("dataStatus").textContent="官方統計資料 · 2015–2025";
+  }catch(error){
+    console.error(error);
+    $("dataStatus").textContent="資料載入失敗";
+    $("dataStatus").style.background="#fff0ed";
+    $("dataStatus").style.color="#a34030";
+    const note=document.createElement("div");
+    note.className="notice";
+    note.textContent=`網站資料載入失敗：${error.message}。請使用本機伺服器或 GitHub Pages 開啟，不要直接以 file:// 開啟。`;
+    document.querySelector(".workspace").prepend(note);
+  }
+}
+
+function setupControls(){
+  fillSelect($("overviewYear"),YEARS,selectedYear);
+  fillSelect($("countySelect"),COUNTIES,selectedCounty);
+  fillSelect($("compareYear"),YEARS,selectedYear);
+  $("overviewYear").addEventListener("change",e=>{selectedYear=Number(e.target.value);renderOverview();});
+  $("countySelect").addEventListener("change",e=>{selectedCounty=e.target.value;renderOverview();});
+  $("compareYear").addEventListener("change",renderCompareTable);
+  $("playYears").addEventListener("click",toggleYearPlayback);
+  $("countyChecks").addEventListener("change",onCompareCheckChange);
+}
+function fillSelect(select,values,selected){
+  select.replaceChildren();
+  values.forEach(value=>{const option=document.createElement("option");option.value=value;option.textContent=value;select.append(option);});
+  select.value=String(selected);
+}
+function setupNavigation(){
+  document.querySelectorAll(".nav[data-tab]").forEach(button=>button.addEventListener("click",()=>switchTab(button.dataset.tab)));
+  $("brandHome").addEventListener("click",e=>{e.preventDefault();switchTab("adventure");});
+  $("gotoResearch").addEventListener("click",()=>switchTab("overview"));
+  $("openData").addEventListener("click",()=>switchTab("data"));
+  $("moreCompare")?.addEventListener("click",()=>switchTab("compare"));
+}
+function switchTab(tab){
+  stopYearPlayback();
+  selectedTab=tab;
+  document.querySelectorAll(".tab").forEach(section=>section.hidden=section.id!==tab);
+  document.querySelectorAll(".nav[data-tab]").forEach(button=>{
+    button.classList.toggle("active",button.dataset.tab===tab);
+    if(button.dataset.tab===tab) $("crumb").textContent=button.textContent.trim();
+  });
+  if(tab==="overview") renderOverview();
+  if(tab==="compare") renderCompare();
+  if(tab==="impact") renderImpact();
+  if(tab==="data") renderDataTab();
+  window.scrollTo({top:0,behavior:"auto"});
+}
+function toggleYearPlayback(){
+  if(playTimer){stopYearPlayback();return;}
+  $("playYears").textContent="Ⅱ 暫停播放";
+  playTimer=setInterval(()=>{
+    const i=YEARS.indexOf(selectedYear);
+    selectedYear=YEARS[(i+1)%YEARS.length];
+    $("overviewYear").value=String(selectedYear);
+    renderOverview();
+  },1100);
+}
+function stopYearPlayback(){
+  if(playTimer){clearInterval(playTimer);playTimer=null;}
+  const button=$("playYears");
+  if(button) button.textContent="▶ 播放年度變化";
+}
+
+function drawCountyMap(svgId,insetId,regionId,labelId,year,selected,candidates=[],onSelect=null,tooltipId=null){
+  const svg=$(svgId),insets=$(insetId),regions=$(regionId),labels=$(labelId);
+  if(!svg||!regions||!insets||!labels) return;
+  insets.replaceChildren();regions.replaceChildren();labels.replaceChildren();
+  INSETS.forEach(([x,y,w,h,label])=>{
+    append(insets,"rect",{x,y,width:w,height:h,rx:7,class:"insetbox"});
+    append(insets,"text",{x:x+6,y:y+h-8,class:"insettext"},label);
+  });
+  const candidateSet=new Set(candidates);
+  MAP_FEATURES.forEach(feature=>{
+    const value=tfr(feature.name,year);
+    const path=append(regions,"path",{d:feature.path,class:"region"+(feature.name===selected?" selected":"")+(candidateSet.has(feature.name)?" candidate":""),tabindex:0,role:"button","aria-label":`${feature.name}，${year} 年總生育率 ${fmt(value)}`,"data-county":feature.name,fill:tfrColor(value)});
+    path.style.fill=tfrColor(value);
+    if(onSelect){
+      path.addEventListener("click",()=>onSelect(feature.name));
+      path.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();onSelect(feature.name);}});
+    }
+    if(tooltipId){
+      const tip=$(tooltipId);
+      path.addEventListener("pointermove",event=>{
+        if(!tip)return;
+        const row=record(feature.name,year);
+        tip.textContent=`${feature.name}｜${year} 年 TFR：${fmt(value)}${row?.quality_flag?"｜有資料檢核提示":""}`;
+        tip.hidden=false;
+        const bounds=svg.getBoundingClientRect();
+        tip.style.left=`${clamp(event.clientX-bounds.left+10,4,bounds.width-205)}px`;
+        tip.style.top=`${clamp(event.clientY-bounds.top-38,4,bounds.height-55)}px`;
+      });
+      path.addEventListener("pointerleave",()=>{if(tip)tip.hidden=true;});
+    }
+  });
+  COUNTY_LABELS.forEach(([label,lon,lat])=>append(labels,"text",{x:190+(lon-119.96)*130,y:16+(25.4-lat)*143,"text-anchor":"middle",class:"svglabel"},label));
+  append(labels,"text",{x:465,y:27,"text-anchor":"middle",class:"insettext"},"N");
+  append(labels,"path",{d:"M465 34 L460 47 L465 44 L470 47Z",fill:"#6b8174"});
+}
+
 function renderOverview(){
- refreshControls();const m=state.metric,v=val(rec(state.county,state.year),m),base=val(rec(state.county,2019),m),total=townshipNational.find(r=>r.year===state.year),av=val(total,m);
- $("kpiLabel").textContent=metadata[m].name;$("kpiValue").textContent=format(v)+(m==="marriage_rate"&&Number.isFinite(v)?"‰":"");$("kpiCounty").textContent=state.county+" · "+state.year;
- let change=Number.isFinite(v)&&Number.isFinite(base)&&base!==0&&m!=="shock"?100*(v-base)/base:null;
- $("kpiChange").textContent=Number.isFinite(change)?(change>0?"+":"")+change.toFixed(1)+"%":"—";
- $("kpiChange").style.color=Number.isFinite(change)?change<0?"#ac563b":"#18725b":"var(--ink)";
- $("kpiMean").textContent=format(av)+(m==="marriage_rate"&&Number.isFinite(av)?"‰":"");$("kpiCoverage").textContent=total?total.townCount+" 鄉鎮市區 · "+total.countyCount+"/22 縣市（完整性未驗證）":"需匯入鄉鎮市區原始分子與分母";
- $("trendTitle").textContent=state.county+" · 歷年趨勢";$("trendSubtitle").textContent=metadata[m].name+"（"+metadata[m].unit+"）";const pm=predictionMethods.get(state.county);$("predlegend").hidden=m!=="tfr"||!yearList.some(y=>Number.isFinite(rec(state.county,y)?.predicted_tfr));$("predlegend").lastChild.textContent=pm==="external"?"匯入預測值":"線性外推（示意）";$("predictionMethod").textContent=pm==="external"?"使用 CSV 內提供的 predicted_tfr，模型建置方式需由資料提供者說明；本站不重新估計。":pm==="linear"?"以 2015–2019 年的年度總生育率（至少 3 筆）做普通最小平方法線性迴歸，將趨勢外推至 2020 年起。橘色虛線是趨勢外推示意，不是正式研究模型，也不代表疫情因果效應。":"目前無足夠且可比較的疫情前資料；需至少 3 個 2015–2019 年年度觀測值，或匯入預測值。";refreshMap();
- const series=[{name:state.demo?"觀測示意":"觀測",color:"#20725c",values:yearList.map(y=>val(rec(state.county,y),m))}];
- if(m==="tfr")series.push({name:pm==="external"?"匯入預測值":"線性外推（示意）",color:"#d78b4d",dash:true,values:yearList.map(y=>rec(state.county,y)?.predicted_tfr??null)});
- renderLine($("trend"),series,m,430,218,state.year);
- $("rankingSubtitle").textContent=state.year+" · "+metadata[m].name+"（依高至低）";
- let ranked=names.map(c=>[c,val(rec(c,state.year),m)]).filter(d=>Number.isFinite(d[1])).sort((a,b)=>b[1]-a[1]);$("ranks").replaceChildren();let shown=ranked.slice(0,6);if(ranked.length&&!shown.some(a=>a[0]===state.county)){let item=ranked.find(a=>a[0]===state.county);if(item)shown=[...shown.slice(0,5),item]}
- const [lo,hi]=getDomain(m);
- for(let [c,n] of shown){let b=document.createElement("button");b.className="rankrow"+(c===state.county?" active":"");let name=document.createElement("span");name.className="rankname";name.textContent=c;let track=document.createElement("span");track.className="bartrack";let bar=document.createElement("span");bar.className="barfill";bar.style.width=Math.max(4,Math.min(100,(n-lo)/(hi-lo||1)*100))+"%";bar.style.background=color(n,m);track.append(bar);let num=document.createElement("span");num.className="rankval";num.textContent=format(n,m);b.append(name,track,num);b.onclick=()=>chooseCounty(c);$("ranks").append(b)}
- if(!shown.length)$("ranks").innerHTML='<p class="muted">該年份沒有此指標資料。</p>';
+  if(!DATA) return;
+  $("overviewYear").value=String(selectedYear);
+  $("countySelect").value=selectedCounty;
+  const selected=tfr(selectedCounty,selectedYear);
+  const baseline=tfr(selectedCounty,2019);
+  const national=nationalTfr(selectedYear);
+  const change=Number.isFinite(selected)&&Number.isFinite(baseline)&&baseline!==0?(selected-baseline)/baseline*100:null;
+  $("kpiTfr").textContent=fmt(selected);
+  $("kpiCounty").textContent=`${selectedCounty} · ${selectedYear} 年（名子女／婦女）`;
+  $("kpiChange").textContent=Number.isFinite(change)?`${change>0?"+":""}${change.toFixed(1)}%`:"—";
+  $("kpiChange").style.color=Number.isFinite(change)?(change<0?"#ac563b":"#18725b"):"var(--ink)";
+  $("kpiNational").textContent=fmt(national);
+  $("kpiGap").textContent=Number.isFinite(selected)&&Number.isFinite(national)?`縣市較全臺 ${signed(selected-national)} 名子女／婦女`:"—";
+  $("mapYearLabel").textContent=`${selectedYear}`;
+  drawCountyMap("mainMap","mainInsets","mainRegions","mainLabels",selectedYear,selected,[],chooseCounty,"mapTip");
+  renderTrendChart();
+  renderRanking();
 }
-function niceDomain(values,m){let finite=values.filter(Number.isFinite);if(!finite.length)return [0,1];let min=Math.min(...finite),max=Math.max(...finite);if(m==="shock"){min=Math.min(0,min);max=Math.max(0,max)}let span=max-min||Math.max(.1,max*.2);let raw=span/4,base=Math.pow(10,Math.floor(Math.log10(raw))),s=raw/base;let step=(s<=1?1:s<=2?2:s<=5?5:10)*base;return [Math.floor((min-span*.04)/step)*step,Math.ceil((max+span*.04)/step)*step]}
-function renderLine(container,series,m,W,H,selected){
- container.replaceChildren();let all=series.flatMap(s=>s.values).filter(Number.isFinite);if(!all.length){container.innerHTML='<div class="empty">此指標目前無可繪製的資料。</div>';return}
- let svg=svgEl("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":metadata[m].name+"年度趨勢圖"});container.append(svg);const p={l:45,r:20,t:yearList.at(-1)>=2020?31:18,b:29},x=y=>p.l+(y-yearList[0])/(yearList.at(-1)-yearList[0]||1)*(W-p.l-p.r),[lo,hi]=niceDomain(all,m),y=v=>H-p.b-(v-lo)/(hi-lo||1)*(H-p.t-p.b);
- if(yearList.at(-1)>=2020){const start=x(Math.max(yearList[0],2020));add(svg,"rect",{x:start,y:p.t,width:W-p.r-start,height:H-p.b-p.t,fill:"#dcece0"});add(svg,"line",{x1:start,x2:start,y1:p.t,y2:H-p.b,stroke:"#698a73","stroke-width":"1.4","stroke-dasharray":"4 3"});add(svg,"text",{x:W-p.r,y:19,"text-anchor":"end",class:"periodLabel"},"疫情期間及其後（2020 年起）")}
- for(let i=0;i<=4;i++){let v=lo+(hi-lo)*i/4, yy=y(v);add(svg,"line",{x1:p.l,x2:W-p.r,y1:yy,y2:yy,class:"plotGrid"});add(svg,"text",{x:p.l-8,y:yy+4,"text-anchor":"end",class:"plotText"},v.toFixed(m==="marriage_rate"?1:2))}
- let stride=Math.max(1,Math.ceil(yearList.length/(W>600?12:7)));yearList.forEach((yr,i)=>{if(i%stride===0||i===yearList.length-1)add(svg,"text",{x:x(yr),y:H-8,"text-anchor":"middle",class:"plotText"},yr)});
- if(Number.isFinite(selected)){add(svg,"line",{x1:x(selected),x2:x(selected),y1:p.t,y2:H-p.b,stroke:"#668c79","stroke-width":"1.5","stroke-dasharray":"3 3"})}
- series.forEach(s=>{let path="",prior=false;yearList.forEach((yr,i)=>{let v=s.values[i];if(!Number.isFinite(v)){prior=false;return}path+=(prior?"L":"M")+x(yr)+" "+y(v)+" ";prior=true});add(svg,"path",{d:path,stroke:s.color,class:"plotLine","stroke-dasharray":s.dash?"6 5":""});
- yearList.forEach((yr,i)=>{let v=s.values[i];if(!Number.isFinite(v))return;const c=add(svg,"circle",{cx:x(yr),cy:y(v),r:yr===selected?4:2.7,fill:s.color,stroke:"white","stroke-width":1,class:"plotPoint",tabindex:0,role:"button","aria-label":s.name+" "+yr+" "+format(v,m)});add(c,"title",{},s.name+" · "+yr+"："+format(v,m));const click=()=>{state.year=yr;if(state.tab==="overview")renderOverview();else{tableYear=yr;$("tableYear").value=yr;renderTable()}};c.onclick=click;c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();click()}}})})
+function chooseCounty(county){
+  if(!COUNTIES.includes(county)) return;
+  selectedCounty=county;
+  $("countySelect").value=county;
+  if(selectedTab!=="overview") switchTab("overview");
+  else renderOverview();
 }
-const lineColors=["#20725c","#d78b4d","#4973a4","#9667a7"];
-function renderChecks(){$("countyChecks").replaceChildren();for(const c of names){const lab=document.createElement("label"),inp=document.createElement("input");inp.type="checkbox";inp.checked=state.selected.has(c);inp.disabled=!inp.checked&&state.selected.size>=4;inp.onchange=()=>{if(inp.checked)state.selected.add(c);else state.selected.delete(c);renderChecks();renderCompare()};lab.append(inp,document.createTextNode(c));$("countyChecks").append(lab)}}
-function renderCompare(){const m=state.compareMetric;const ser=[...state.selected].map((c,i)=>({name:c,color:lineColors[i],values:yearList.map(y=>val(rec(c,y),m))}));renderLine($("comparePlot"),ser,m,780,300,null);$("compareLegend").replaceChildren();ser.forEach(s=>{let sp=document.createElement("span"),dot=document.createElement("i");dot.className="dot";dot.style.background=s.color;sp.append(dot,document.createTextNode(s.name));$("compareLegend").append(sp)});if(yearList.at(-1)>=2020){let sp=document.createElement("span"),dot=document.createElement("i");dot.className="dot epidemic";sp.append(dot,document.createTextNode("疫情期間及其後（2020 年起）"));$("compareLegend").append(sp)}}
-function renderTable(){const rs=names.map(c=>rec(c,tableYear)||{county:c,year:tableYear,tfr:null,marriage_rate:null,predicted_tfr:null});rs.sort((a,b)=>{if(state.sort==="county")return a.county.localeCompare(b.county,"zh-Hant")*(state.desc?-1:1);let av=state.sort==="predicted_tfr"?a.predicted_tfr:val(a,state.sort),bv=state.sort==="predicted_tfr"?b.predicted_tfr:val(b,state.sort);if(!Number.isFinite(av))return Number.isFinite(bv)?1:0;if(!Number.isFinite(bv))return -1;return (av-bv)*(state.desc?-1:1)});$("tableTitle").textContent=tableYear+" 年縣市明細";$("tableBody").replaceChildren();for(const r of rs){const tr=document.createElement("tr");let td=document.createElement("td"),b=document.createElement("button");b.textContent=r.county;b.className="countylink";b.onclick=()=>{state.year=tableYear;chooseCounty(r.county)};td.append(b);tr.append(td);for(const m of ["tfr","marriage_rate","predicted_tfr","shock"]){td=document.createElement("td");td.textContent=m==="predicted_tfr"?format(r.predicted_tfr,"tfr"):format(val(r,m),m,m==="shock");tr.append(td)}$("tableBody").append(tr)}}
-function renderImpact(){let values=names.map(c=>{let pre=data.filter(r=>r.county===c&&r.year>=2015&&r.year<=2019),post=data.filter(r=>r.county===c&&r.year>=2020);if(!pre.length||!post.length)return null;const a=mean(pre.map(r=>r.marriage_rate)),b=mean(post.map(r=>r.marriage_rate)),d=mean(pre.map(r=>r.tfr)),e=mean(post.map(r=>r.tfr));if(![a,b,d,e].every(Number.isFinite))return null;return {county:c,x:b-a,y:e-d}}).filter(Boolean);
- const cont=$("scatterPlot");cont.replaceChildren();if(!values.length){cont.innerHTML='<div class="empty">需要同時有疫情前後的資料才可比較。</div>';return}
- let W=770,H=370,p={l:65,r:25,t:20,b:55},[xmin,xmax]=niceDomain([...values.map(d=>d.x),0],"shock"),[ymin,ymax]=niceDomain([...values.map(d=>d.y),0],"shock"),x=v=>p.l+(v-xmin)/(xmax-xmin)*(W-p.l-p.r),y=v=>H-p.b-(v-ymin)/(ymax-ymin)*(H-p.t-p.b);
- let svg=svgEl("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"疫情前後婚育差異散點圖"});cont.append(svg);
- for(let i=0;i<=4;i++){let vx=xmin+(xmax-xmin)*i/4,vy=ymin+(ymax-ymin)*i/4;add(svg,"line",{x1:x(vx),x2:x(vx),y1:p.t,y2:H-p.b,class:"plotGrid"});add(svg,"text",{x:x(vx),y:H-p.b+19,"text-anchor":"middle",class:"plotText"},vx.toFixed(2));add(svg,"line",{x1:p.l,x2:W-p.r,y1:y(vy),y2:y(vy),class:"plotGrid"});add(svg,"text",{x:p.l-7,y:y(vy)+4,"text-anchor":"end",class:"plotText"},vy.toFixed(2))}
- add(svg,"line",{x1:x(0),x2:x(0),y1:p.t,y2:H-p.b,stroke:"#5b7e69","stroke-width":1.5,"stroke-dasharray":"4 4"});add(svg,"line",{x1:p.l,x2:W-p.r,y1:y(0),y2:y(0),stroke:"#5b7e69","stroke-width":1.5,"stroke-dasharray":"4 4"});
- add(svg,"text",{x:(p.l+W-p.r)/2,y:H-9,"text-anchor":"middle",class:"axisTitle"},"粗結婚率差異（‰）");add(svg,"text",{x:15,y:(H-p.b+p.t)/2,transform:"rotate(-90 15 "+(H-p.b+p.t)/2+")","text-anchor":"middle",class:"axisTitle"},"總生育率差異");
- values.forEach(d=>{let c=add(svg,"circle",{cx:x(d.x),cy:y(d.y),r:7,fill:d.y<0?"#c77855":"#25836b",opacity:.84,stroke:"#fff","stroke-width":"1.4",class:"plotPoint",tabindex:0,role:"button","aria-label":d.county+" 結婚率 "+d.x.toFixed(2)+" 生育率 "+d.y.toFixed(2)});add(c,"title",{},d.county+" · 結婚率 "+d.x.toFixed(2)+" · 生育率 "+d.y.toFixed(2));c.onclick=()=>chooseCounty(d.county);c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();chooseCounty(d.county)}};if(d.county===state.county)add(svg,"text",{x:x(d.x)+10,y:y(d.y)-9,class:"plotText"},d.county)})
+function renderTrendChart(){
+  $("trendTitle").textContent=`${selectedCounty} · 歷年總生育率`;
+  const series=[
+    {name:selectedCounty,color:"#1d725d",values:YEARS.map(y=>tfr(selectedCounty,y)),width:3},
+    {name:"全臺",color:"#d28a4b",values:YEARS.map(y=>nationalTfr(y)),width:2.3,dash:"6 5"}
+  ];
+  drawLineChart($("trendChart"),series,{min:.4,max:1.9,height:245,shadeFrom:2020});
 }
-function download(filename,text){let blob=new Blob(["\ufeff"+text],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-function dataCsv(rows){return "county,year,tfr,marriage_rate,predicted_tfr\n"+rows.map(r=>[r.county,r.year,r.tfr,r.marriage_rate,r.predicted_tfr??""].join(",")).join("\n")}
-function csvParse(text){let rows=[],row=[],field="",quoted=false;text=text.replace(/^\ufeff/,"");for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){field+='"';i++}else quoted=!quoted}else if(c===","&&!quoted){row.push(field.trim());field=""}else if((c==="\n"||c==="\r")&&!quoted){if(c==="\r"&&text[i+1]==="\n")i++;row.push(field.trim());if(row.some(Boolean))rows.push(row);row=[];field=""}else field+=c}if(quoted)throw Error("CSV 引號未成對。");row.push(field.trim());if(row.some(Boolean))rows.push(row);return rows}
-function parseData(txt){let rows=csvParse(txt);if(rows.length<2)throw Error("資料至少需包含一筆紀錄。");let head=rows.shift(),required=["county","year","tfr","marriage_rate"];if(required.some(c=>!head.includes(c)))throw Error("缺少必要欄位："+required.filter(c=>!head.includes(c)).join("、"));let seen=new Set();return rows.map((r,i)=>{let get=c=>r[head.indexOf(c)]??"",county=get("county").replace(/^台/,"臺"),yr=get("year"),year=Number(yr),t=get("tfr"),m=get("marriage_rate"),pred=get("predicted_tfr"),obj={county,year,tfr:Number(t),marriage_rate:Number(m),predicted_tfr:pred===""?null:Number(pred)};if(!names.includes(county)||!yr||!Number.isInteger(year)||year<1900||year>2100||!t||!m||!Number.isFinite(obj.tfr)||obj.tfr<0||!Number.isFinite(obj.marriage_rate)||obj.marriage_rate<0||(pred!==""&&(!Number.isFinite(obj.predicted_tfr)||obj.predicted_tfr<0)))throw Error("第 "+(i+2)+" 列有無效的縣市、年份或指標數值。");let key=county+"|"+year;if(seen.has(key))throw Error("第 "+(i+2)+" 列的縣市年份重複。");seen.add(key);return obj})}
-function parseTownshipData(txt){let rows=csvParse(txt);if(rows.length<2)throw Error("資料至少需包含一筆紀錄。");let head=rows.shift(),missing=TOWNSHIP_FIELDS.filter(c=>!head.includes(c));if(missing.length)throw Error("缺少鄉鎮欄位："+missing.join("、"));const seen=new Set();return rows.map((r,i)=>{const get=c=>r[head.indexOf(c)]??"",county=get("county").replace(/^台/,"臺"),township=get("township").replace(/^台/,"臺"),year=Number(get("year"));if(!names.includes(county)||!township||!get("year")||!Number.isInteger(year)||year<1900||year>2100)throw Error("第 "+(i+2)+" 列的縣市、鄉鎮或年份無效。");const obj={county,township,year};for(const c of TOWNSHIP_FIELDS.slice(3)){const v=get(c);if(v===""||!Number.isFinite(Number(v))||Number(v)<0)throw Error("第 "+(i+2)+" 列 "+c+" 需為非負數字（零也須填寫）。");obj[c]=Number(v)}const key=county+"|"+township+"|"+year;if(seen.has(key))throw Error("第 "+(i+2)+" 列鄉鎮年份重複。");seen.add(key);return obj})}
-function load(newData,demo){clearInterval(interval);interval=null;$("play").textContent="▶";const result=addPredictions(newData);data=result.rows;predictionMethods=result.methods;townshipNational=addPredictions(townshipNational).rows;state.demo=demo;setIndex();if(!yearList.includes(state.year))state.year=yearList.at(-1);if(!data.some(r=>r.county===state.county))state.county=data[0].county;tableYear=state.year;selectOptions($("tableYear"),yearList,tableYear);$("dataStatus").textContent=demo?"示範資料 · 非實證結果":"已匯入資料 · 未經驗證";$("dataStatus").style.background=demo?"#fff7e6":"#e9f4ee";$("dataStatus").style.color=demo?"#8a5f20":"#166b5b";document.querySelector(".plotlegend span:first-child").lastChild.textContent=demo?"觀測示意":"觀測";$("predlegend").lastChild.textContent=demo?"預測示意":"模型預測";refreshControls();renderOverview();if(state.tab==="compare"){renderCompare();renderTable()}if(state.tab==="impact")renderImpact()}
-document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));document.querySelector(".brand").onclick=e=>{e.preventDefault();switchTab("overview")};
-$("metric").onchange=e=>{state.metric=e.target.value;renderOverview()};
-$("county").onchange=e=>{state.county=e.target.value;renderOverview()};
-$("year").oninput=e=>{state.year=yearList[+e.target.value];renderOverview()};
-$("play").onclick=()=>{if(interval){clearInterval(interval);interval=null;$("play").textContent="▶";$("play").setAttribute("aria-label","播放年份");return}if(yearList.length<2)return;$("play").textContent="Ⅱ";$("play").setAttribute("aria-label","暫停播放");interval=setInterval(()=>{let i=yearList.indexOf(state.year);state.year=yearList[(i+1)%yearList.length];renderOverview()},1000)};
-$("moreCompare").onclick=()=>switchTab("compare");$("compareMetric").onchange=e=>{state.compareMetric=e.target.value;renderCompare()};$("tableYear").onchange=e=>{tableYear=+e.target.value;renderTable()};
-document.querySelectorAll("th[data-sort]").forEach(th=>th.onclick=()=>{const next=th.dataset.sort;if(state.sort===next)state.desc=!state.desc;else{state.sort=next;state.desc=true}renderTable()});
-$("export").onclick=()=>townshipRaw?download("wenlab_township_data.csv",TOWNSHIP_FIELDS.join(",")+"\n"+townshipRaw.map(r=>TOWNSHIP_FIELDS.map(k=>'"'+String(r[k]).replaceAll('"','""')+'"').join(",")).join("\n")):download(state.demo?"wenlab_synthetic_demo.csv":"wenlab_imported_data.csv",dataCsv(data));$("template").onclick=()=>download("wenlab_data_template.csv","county,year,tfr,marriage_rate,predicted_tfr\n臺北市,2019,,,\n臺北市,2020,,,\n");$("townshipTemplate").onclick=()=>download("wenlab_township_template.csv",TOWNSHIP_FIELDS.join(",")+"\n"+["臺北市","中正區","2019",...TOWNSHIP_FIELDS.slice(3).map(()=>"")].join(",")+"\n");$("reset").onclick=()=>{townshipRaw=null;townshipNational=[];load(synthetic(),true);$("file").value="";$("importMessage").textContent="已還原合成示範資料。"};
-$("file").onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{let txt=await file.text(),raw=csvParse(txt)[0]?.includes("township"),rows;if(raw){const parsed=parseTownshipData(txt),aggregated=aggregateTownships(parsed);townshipRaw=parsed;townshipNational=aggregated.nationalRows;rows=aggregated.countyRows}else{rows=parseData(txt);townshipRaw=null;townshipNational=[]}load(rows,false);$("importMessage").textContent=raw?"成功匯入 "+townshipRaw.length+" 筆鄉鎮市區年度資料；已重新加總各縣市及匯入範圍總率。請確認所有行政區與年齡組資料完整。":"成功匯入 "+rows.length+" 筆縣市年度紀錄，涵蓋 "+yearList[0]+"–"+yearList.at(-1)+" 年。未提供原始分子分母，故不計算全臺總率。";$("importMessage").style.color="#166b5b"}catch(err){$("importMessage").textContent="匯入失敗："+err.message;$("importMessage").style.color="#a34030"}};
-selectOptions($("county"),names,state.county);load(data,true);renderChecks();renderCompare();renderTable();
-fetch("./map.json").then(r=>{if(!r.ok)throw Error("map unavailable");return r.json()}).then(g=>{geography=g;drawMap()}).catch(()=>{$("map").style.display="none";$("mapTip").hidden=false;$("mapTip").textContent="地圖載入失敗，可用縣市選單探索。";$("mapTip").style.top="30px";$("mapTip").style.left="30px"});
+function drawLineChart(container,series,options={}){
+  container.replaceChildren();
+  const W=760,H=options.height||280,L=55,R=22,T=20,B=42,min=options.min??.4,max=options.max??1.8;
+  const x=i=>L+i*(W-L-R)/Math.max(1,YEARS.length-1);
+  const y=v=>T+(max-v)*(H-T-B)/(max-min);
+  const svg=svgEl("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"總生育率時間序列圖"});
+  if(options.shadeFrom){const index=YEARS.indexOf(options.shadeFrom);if(index>=0){const sx=x(index)-((W-L-R)/Math.max(1,YEARS.length-1))/2;append(svg,"rect",{x:sx,y:T,width:W-R-sx,height:H-T-B,fill:"#eaf2eb"});}}
+  for(let i=0;i<=4;i++){
+    const value=min+(max-min)*i/4,yy=y(value);
+    append(svg,"line",{x1:L,x2:W-R,y1:yy,y2:yy,class:"plot-grid"});
+    append(svg,"text",{x:L-9,y:yy+4,"text-anchor":"end",class:"plot-text"},value.toFixed(2));
+  }
+  YEARS.forEach((year,i)=>{
+    append(svg,"text",{x:x(i),y:H-15,"text-anchor":"middle",class:"plot-text"},String(year));
+  });
+  series.forEach(s=>{
+    const points=s.values.map((v,i)=>Number.isFinite(v)?`${x(i)},${y(v)}`:null).filter(Boolean);
+    if(points.length>1){
+      const path=append(svg,"polyline",{points:points.join(" "),fill:"none",stroke:s.color,"stroke-width":s.width||2.5,"stroke-linecap":"round","stroke-linejoin":"round"});
+      if(s.dash) path.setAttribute("stroke-dasharray",s.dash);
+    }
+    s.values.forEach((v,i)=>{
+      if(!Number.isFinite(v))return;
+      const c=append(svg,"circle",{cx:x(i),cy:y(v),r:s.name===selectedCounty?4.3:3.2,fill:s.color,stroke:"#fff","stroke-width":1.2});
+      append(c,"title",{},`${s.name}｜${YEARS[i]}：${fmt(v)}`);
+    });
+  });
+  container.append(svg);
+}
+function renderRanking(){
+  const rows=COUNTIES.map(county=>({county,value:tfr(county,selectedYear)})).filter(x=>Number.isFinite(x.value)).sort((a,b)=>b.value-a.value);
+  const max=Math.max(...rows.map(x=>x.value));
+  $("rankingSubtitle").textContent=`${selectedYear} 年 · 共 ${rows.length} 個縣市`;
+  const box=$("rankList");box.replaceChildren();
+  rows.forEach((row,index)=>{
+    const button=document.createElement("button");button.className="rank-row"+(row.county===selectedCounty?" active":"");
+    const no=document.createElement("span");no.className="rank-no";no.textContent=String(index+1).padStart(2,"0");
+    const name=document.createElement("span");name.className="rank-name";name.textContent=row.county;
+    const track=document.createElement("span");track.className="bar-track";
+    const fill=document.createElement("span");fill.className="bar-fill";fill.style.width=`${Math.max(4,row.value/max*100)}%`;fill.style.background=tfrColor(row.value);track.append(fill);
+    const value=document.createElement("span");value.className="rank-value";value.textContent=fmt(row.value);
+    button.append(no,name,track,value);button.addEventListener("click",()=>chooseCounty(row.county));box.append(button);
+  });
+}
+
+function onCompareCheckChange(event){
+  const input=event.target;
+  if(!input.matches("input[type=checkbox]"))return;
+  const county=input.value;
+  if(input.checked){
+    if(compareCounties.size>=4){input.checked=false;showToast("最多同時比較四個縣市");return;}
+    compareCounties.add(county);
+  }else compareCounties.delete(county);
+  renderCompare();
+}
+function renderCompare(){
+  if(!DATA)return;
+  const box=$("countyChecks");box.replaceChildren();
+  COUNTIES.forEach(county=>{
+    const label=document.createElement("label");
+    const input=document.createElement("input");input.type="checkbox";input.value=county;input.checked=compareCounties.has(county);
+    const text=document.createElement("span");text.textContent=county;
+    label.append(input,text);box.append(label);
+  });
+  const series=[...compareCounties].map((county,i)=>({name:county,color:COLORS[i%COLORS.length],values:YEARS.map(y=>tfr(county,y)),width:2.7}));
+  if(series.length) drawLineChart($("compareChart"),series,{min:.4,max:1.9,height:330,shadeFrom:2020});
+  else $("compareChart").innerHTML='<div class="empty">請至少選擇一個縣市。</div>';
+  const legend=$("compareLegend");legend.replaceChildren();
+  series.forEach(s=>{const span=document.createElement("span");const dot=document.createElement("i");dot.className="legend-dot";dot.style.background=s.color;span.append(dot,document.createTextNode(s.name));legend.append(span);});
+  renderCompareTable();
+}
+function renderCompareTable(){
+  if(!DATA)return;
+  const year=Number($("compareYear").value||selectedYear);
+  $("compareTableTitle").textContent=`${year} 年縣市總生育率排名`;
+  const rows=COUNTIES.map(county=>({county,value:tfr(county,year),previous:tfr(county,year-1)})).sort((a,b)=>(b.value??-Infinity)-(a.value??-Infinity));
+  const tbody=$("compareTable");tbody.replaceChildren();
+  rows.forEach((row,index)=>{
+    const tr=document.createElement("tr");
+    const rank=document.createElement("td");rank.textContent=String(index+1);
+    const countyCell=document.createElement("td");const button=document.createElement("button");button.className="countylink";button.textContent=row.county;button.addEventListener("click",()=>{selectedYear=year;$("overviewYear").value=String(year);chooseCounty(row.county);});countyCell.append(button);
+    const value=document.createElement("td");value.textContent=fmt(row.value);
+    const delta=document.createElement("td");delta.textContent=Number.isFinite(row.value)&&Number.isFinite(row.previous)?signed(row.value-row.previous):"—";
+    tr.append(rank,countyCell,value,delta);tbody.append(tr);
+  });
+}
+
+function periodMeans(county){
+  const pre=average(YEARS.filter(y=>y>=2015&&y<=2019).map(y=>tfr(county,y)));
+  const post=average(YEARS.filter(y=>y>=2020&&y<=2025).map(y=>tfr(county,y)));
+  return {county,pre,post,delta:Number.isFinite(pre)&&Number.isFinite(post)?post-pre:null};
+}
+function renderImpact(){
+  if(!DATA)return;
+  const rows=COUNTIES.map(periodMeans).filter(r=>Number.isFinite(r.pre)&&Number.isFinite(r.post));
+  const W=850,H=440,L=75,R=35,T=25,B=65,min=.4,max=1.9;
+  const x=v=>L+(v-min)/(max-min)*(W-L-R),y=v=>H-B-(v-min)/(max-min)*(H-T-B);
+  const svg=svgEl("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"疫情前後期間平均總生育率比較圖"});
+  for(let i=0;i<=4;i++){
+    const v=min+(max-min)*i/4;
+    append(svg,"line",{x1:x(v),x2:x(v),y1:T,y2:H-B,class:"plot-grid"});
+    append(svg,"line",{x1:L,x2:W-R,y1:y(v),y2:y(v),class:"plot-grid"});
+    append(svg,"text",{x:x(v),y:H-B+22,"text-anchor":"middle",class:"plot-text"},v.toFixed(2));
+    append(svg,"text",{x:L-10,y:y(v)+4,"text-anchor":"end",class:"plot-text"},v.toFixed(2));
+  }
+  append(svg,"line",{x1:x(min),y1:y(min),x2:x(max),y2:y(max),stroke:"#a5b9aa","stroke-width":1.8,"stroke-dasharray":"6 5"});
+  append(svg,"text",{x:(L+W-R)/2,y:H-15,"text-anchor":"middle",class:"axis-title"},"疫情前期間平均 TFR（2015–2019）");
+  append(svg,"text",{x:17,y:(T+H-B)/2,transform:`rotate(-90 17 ${(T+H-B)/2})`,"text-anchor":"middle",class:"axis-title"},"疫情後期間平均 TFR（2020–2025）");
+  rows.forEach(row=>{
+    const positive=row.delta>=0;
+    const circle=append(svg,"circle",{cx:x(row.pre),cy:y(row.post),r:row.county===selectedCounty?8:6.3,fill:positive?"#25836b":"#c77855",opacity:.9,class:"impact-point",tabindex:0,role:"button","aria-label":`${row.county}，疫情前 ${fmt(row.pre)}，疫情後 ${fmt(row.post)}`});
+    append(circle,"title",{},`${row.county}\n2015–2019：${fmt(row.pre)}\n2020–2025：${fmt(row.post)}\n差值：${signed(row.delta)}`);
+    circle.addEventListener("click",()=>chooseCounty(row.county));
+    circle.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();chooseCounty(row.county);}});
+    if(row.county===selectedCounty) append(svg,"text",{x:x(row.pre)+10,y:y(row.post)-10,class:"plot-text"},row.county);
+  });
+  $("impactPlot").replaceChildren(svg);
+  const tbody=$("impactTable");tbody.replaceChildren();
+  rows.sort((a,b)=>b.delta-a.delta).forEach(row=>{
+    const tr=document.createElement("tr");
+    const name=document.createElement("td");const button=document.createElement("button");button.className="countylink";button.textContent=row.county;button.addEventListener("click",()=>chooseCounty(row.county));name.append(button);
+    const pre=document.createElement("td");pre.textContent=fmt(row.pre);
+    const post=document.createElement("td");post.textContent=fmt(row.post);
+    const delta=document.createElement("td");delta.textContent=signed(row.delta);delta.style.color=row.delta<0?"#ac563b":"#18725b";
+    tr.append(name,pre,post,delta);tbody.append(tr);
+  });
+}
+
+function renderDataTab(){
+  if(!DATA)return;
+  const summary=$("dataSummary");summary.replaceChildren();
+  [["22","縣市"],["11 年","2015–2025"],["242","縣市年度觀測"],["11","全臺年度觀測"]].forEach(([value,label])=>{
+    const chip=document.createElement("div");chip.className="summary-chip";const strong=document.createElement("strong");strong.textContent=value;chip.append(strong,document.createTextNode(label));summary.append(chip);
+  });
+  const sourceBox=$("sourceList");sourceBox.replaceChildren();
+  DATA.sources.forEach(source=>{
+    const item=document.createElement("div");item.className="source-item";
+    const years=document.createElement("div");years.className="source-years";years.textContent=source.years;
+    const details=document.createElement("div");const title=document.createElement("strong");title.textContent=source.title;
+    const table=document.createElement("small");table.textContent=source.table;
+    const link=document.createElement("a");link.href=source.url;link.target="_blank";link.rel="noopener";link.textContent="開啟官方來源";
+    details.append(title,table,link);item.append(years,details);sourceBox.append(item);
+  });
+  const notes=$("qualityNotes");notes.replaceChildren();
+  DATA.qualityNotes.forEach(note=>{const div=document.createElement("div");div.className="quality-note";div.textContent=note;notes.append(div);});
+  const flagged=DATA.countyData.filter(row=>row.quality_flag);
+  const tbody=$("qualityTable");tbody.replaceChildren();
+  flagged.forEach(row=>{
+    const tr=document.createElement("tr");
+    [row.county,String(row.year),fmt(row.tfr),row.quality_flag].forEach(text=>{const td=document.createElement("td");td.textContent=text;tr.append(td);});tbody.append(tr);
+  });
+  if(!flagged.length){const tr=document.createElement("tr");const td=document.createElement("td");td.colSpan=4;td.textContent="目前沒有標記資料。";tr.append(td);tbody.append(tr);}
+}
+
+function setupDownloads(){
+  $("downloadCsv").addEventListener("click",downloadCountyCsv);
+  $("downloadCounty").addEventListener("click",downloadCountyCsv);
+  $("downloadNational").addEventListener("click",downloadNationalCsv);
+  $("downloadJson").addEventListener("click",()=>downloadText("wenlab_tfr_2015_2025.json",JSON.stringify(DATA,null,2),"application/json;charset=utf-8"));
+}
+function csvCell(value){const text=String(value??"");return `"${text.replaceAll('"','""')}"`;}
+function downloadText(filename,text,type="text/plain;charset=utf-8"){
+  const blob=new Blob(["\ufeff",text],{type});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function downloadCountyCsv(){
+  const columns=["county","year","tfr","tfr_permille","quality_flag","source_yearbook","source_table","source_url"];
+  const lines=[columns.join(","),...DATA.countyData.map(row=>columns.map(key=>csvCell(row[key])).join(","))];
+  downloadText("taiwan_county_tfr_2015_2025.csv",lines.join("\r\n"),"text/csv;charset=utf-8");
+}
+function downloadNationalCsv(){
+  const columns=["region","year","tfr","tfr_permille","source_yearbook","source_table","source_url"];
+  const lines=[columns.join(","),...DATA.national.map(row=>columns.map(key=>csvCell(key==="region"?"全臺":row[key])).join(","))];
+  downloadText("taiwan_national_tfr_2015_2025.csv",lines.join("\r\n"),"text/csv;charset=utf-8");
+}
+
+// Game mechanics: every answer is drawn from the loaded official observations.
+function loadPassport(){
+  try{
+    const value=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");
+    if(value&&Number.isFinite(value.xp)&&Array.isArray(value.unlocked)) return {xp:Math.max(0,Math.floor(value.xp)),unlocked:[...new Set(value.unlocked.filter(c=>COUNTIES.includes(c)))]};
+  }catch(error){console.warn("Passport storage unavailable",error);}
+  return {xp:0,unlocked:[]};
+}
+function savePassport(){
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(passport));}catch(error){console.warn("Could not save passport",error);}
+  renderPassport();
+}
+function renderPassport(){
+  const current=LEVELS.filter(level=>level.min<=passport.xp).at(-1)||LEVELS[0];
+  const next=LEVELS.find(level=>level.min>passport.xp);
+  $("levelLabel").textContent=current.name;
+  $("totalXP").textContent=passport.xp.toLocaleString();
+  $("unlockedCount").textContent=`${passport.unlocked.length} / ${COUNTIES.length}`;
+  $("xpBar").style.width=`${next?clamp((passport.xp-current.min)/(next.min-current.min)*100,0,100):100}%`;
+}
+function unlockCounty(county){
+  if(county&&!passport.unlocked.includes(county)){passport.unlocked.push(county);savePassport();showToast(`探索印章：${county}`);}
+}
+function openPassport(){
+  const grid=$("passportGrid");grid.replaceChildren();
+  COUNTIES.forEach(county=>{
+    const stamp=document.createElement("div");stamp.className="stamp"+(passport.unlocked.includes(county)?" unlocked":"");
+    const symbol=document.createElement("span");symbol.textContent=passport.unlocked.includes(county)?"✦":"◇";
+    stamp.append(symbol,document.createTextNode(county));grid.append(stamp);
+  });
+  $("passportDialog").showModal();
+}
+function setupGameEvents(){
+  document.querySelectorAll(".mode-card").forEach(button=>button.addEventListener("click",()=>startGame(button.dataset.mode)));
+  $("restartGame").addEventListener("click",()=>startGame(game.mode));
+  $("replayGame").addEventListener("click",()=>startGame(game.mode));
+  $("hintBtn").addEventListener("click",()=>{if(game.locked||game.hint||!game.q)return;game.hint=true;renderGame();});
+  $("nextRound").addEventListener("click",()=>{game.round++;if(game.round>=game.totalRounds){renderGame();return;}newGameQuestion();});
+  $("inspectResult").addEventListener("click",()=>{
+    if(!game.q)return;
+    const county=game.q.correct||game.q.county;
+    selectedCounty=county;
+    selectedYear=game.q.year??game.q.y1??game.q.cutoff??2025;
+    switchTab("overview");
+  });
+  $("passportOpen").addEventListener("click",openPassport);
+  $("passportClose").addEventListener("click",()=>$("passportDialog").close());
+  $("resetPassport").addEventListener("click",()=>{
+    if(!confirm("確定清除目前瀏覽器中的 XP 與探索印章？"))return;
+    passport={xp:0,unlocked:[]};savePassport();openPassport();showToast("探索進度已清除");
+  });
+}
+function startGame(mode="mixed"){
+  game.mode=mode;game.round=0;game.score=0;game.streak=0;game.bestStreak=0;game.history=[];game.used=new Set();
+  document.querySelectorAll(".mode-card").forEach(button=>button.classList.toggle("chosen",button.dataset.mode===mode));
+  setupGameEventsOnce();
+  newGameQuestion();
+}
+let gameEventsReady=false;
+function setupGameEventsOnce(){if(gameEventsReady)return;gameEventsReady=true;setupGameEvents();}
+function newGameQuestion(){
+  game.hint=false;game.locked=false;game.choice=null;game.earned=0;game.guess1=null;game.guess2=null;
+  const mode=game.mode==="mixed"?["map","duel","forecast","map","duel"][game.round%5]:game.mode;
+  let candidate=null;
+  for(let attempt=0;attempt<40;attempt++){
+    candidate=mode==="map"?makeMapQuestion():mode==="duel"?makeDuelQuestion():makeForecastQuestion();
+    if(!candidate||!game.used.has(candidate.key))break;
+  }
+  game.q=candidate||makeMapQuestion();
+  if(game.q?.key)game.used.add(game.q.key);
+  renderGame();
+}
+function makeMapQuestion(){
+  for(let attempt=0;attempt<80;attempt++){
+    const year=randomItem(YEARS);
+    const pool=shuffled(COUNTIES.map(county=>({county,value:tfr(county,year)})).filter(x=>Number.isFinite(x.value)));
+    const candidates=[];
+    for(const row of pool){if(!candidates.some(x=>x.value===row.value))candidates.push(row);if(candidates.length===4)break;}
+    if(candidates.length<4)continue;
+    const sorted=[...candidates].sort((a,b)=>b.value-a.value);
+    return {type:"map",year,candidates:shuffled(candidates),correct:sorted[0].county,high:sorted[0],low:sorted.at(-1),hint:`${sorted.at(-1).county} 在候選地區中最低，${year} 年 TFR 為 ${fmt(sorted.at(-1).value)}。`,key:`map-${year}-${candidates.map(x=>x.county).sort().join("|")}`};
+  }
+  return null;
+}
+function makeDuelQuestion(){
+  for(let attempt=0;attempt<120;attempt++){
+    const y0=randomItem(YEARS.slice(0,-3));
+    const later=YEARS.filter(y=>y>=y0+2&&y<=y0+6);
+    if(!later.length)continue;
+    const y1=randomItem(later);
+    const pool=shuffled(COUNTIES).map(county=>{
+      const start=tfr(county,y0),end=tfr(county,y1);
+      return {county,start,end,delta:end-start,abs:Math.abs(end-start)};
+    }).filter(row=>Number.isFinite(row.start)&&Number.isFinite(row.end));
+    if(pool.length<2)continue;
+    const first=pool[0],second=pool.find(row=>Math.abs(row.abs-first.abs)>=.025);
+    if(!second)continue;
+    const candidates=shuffled([first,second]);
+    const correct=[...candidates].sort((a,b)=>b.abs-a.abs)[0].county;
+    return {type:"duel",y0,y1,candidates,correct,hint:`${candidates.map(c=>`${c.county}：${signed(c.delta)}（絕對變動 ${fmt(c.abs)}）`).join("；")}。請比較絕對變動幅度。`,key:`duel-${y0}-${y1}-${candidates.map(x=>x.county).sort().join("|")}`};
+  }
+  return null;
+}
+function makeForecastQuestion(){
+  const options=[];
+  for(const county of COUNTIES){
+    for(const cutoff of YEARS.filter(y=>y>=2019&&y<=2023)){
+      const historyYears=YEARS.filter(y=>y<=cutoff).slice(-5);
+      const futureYears=[cutoff+1,cutoff+2];
+      const history=historyYears.map(year=>({year,value:tfr(county,year)}));
+      const future=futureYears.map(year=>record(county,year));
+      if(history.length<4||history.some(x=>!Number.isFinite(x.value))||future.some(x=>!x||!Number.isFinite(x.tfr)||x.quality_flag))continue;
+      options.push({county,cutoff,history,actual:future.map(row=>({year:row.year,value:row.tfr}))});
+    }
+  }
+  if(!options.length)return null;
+  const selected=randomItem(options);
+  const last=selected.history.at(-1).value;
+  const first=selected.history[0].value;
+  const slope=(last-first)/(selected.history.length-1);
+  return {...selected,type:"forecast",slope,hint:`截至 ${selected.cutoff} 年，${selected.county} 的最近一期 TFR 為 ${fmt(last)}；近 ${selected.history.length} 個觀測點的平均年度變化約 ${signed(slope)}。這是趨勢線索，不是預測答案。`,key:`forecast-${selected.county}-${selected.cutoff}`};
+}
+function renderGame(){
+  renderPassport();
+  $("roundLabel").textContent=`第 ${Math.min(game.round+1,game.totalRounds)} / ${game.totalRounds} 回合`;
+  $("roundPips").replaceChildren();
+  for(let i=0;i<game.totalRounds;i++){const pip=document.createElement("i");pip.className=game.history[i]===true?"correct":game.history[i]===false?"wrong":i===game.round?"current":"";$("roundPips").append(pip);}
+  $("runScore").textContent=String(game.score);
+  $("streak").textContent=`${game.streak} ✦`;
+  const done=game.round>=game.totalRounds;
+  $("playArea").hidden=done;$("endArea").hidden=!done;
+  if(done){renderGameEnd();return;}
+  const q=game.q;
+  if(!q){$("missionQuestion").textContent="目前沒有足夠資料產生題目";return;}
+  const mapYear=q.year??q.y1??q.cutoff;
+  $("gameMapTitle").textContent="總生育率分布";
+  $("gameMapYear").textContent=`${mapYear} 年`;
+  drawCountyMap("gameMap","gameMapInsets","gameRegions","gameMarkers",mapYear,null,q.candidates?.map(x=>x.county)||[]);
+  $("gameMapLegend").innerHTML='<span>低</span><i></i><span>高</span>';
+  $("missionType").textContent=q.type==="map"?"地圖尋寶":q.type==="duel"?"時空對決":"歷史預測";
+  $("missionWorth").textContent=q.type==="forecast"?"最高 100 XP":"+100 XP 起";
+  $("missionVisual").replaceChildren();$("answerOptions").replaceChildren();
+  $("missionFeedback").hidden=true;$("missionFeedback").classList.remove("miss");
+  $("hintPanel").hidden=!game.hint;$("hintPanel").textContent=game.hint?q.hint:"";
+  $("hintBtn").hidden=game.locked||q.type==="forecast"&&game.hint;$("hintBtn").disabled=game.hint;
+  $("nextRound").hidden=!game.locked;$("inspectResult").hidden=!game.locked;
+  if(q.type==="map"){
+    $("missionQuestion").textContent=`${q.year} 年，哪個縣市的總生育率最高？`;
+    $("missionDescription").textContent="觀察地圖色階，在四個橘框候選縣市中選出總生育率最高者。";
+    renderGameChoices(q);
+  }else if(q.type==="duel"){
+    $("missionQuestion").textContent=`${q.y0}–${q.y1} 年，哪個縣市的總生育率變動幅度較大？`;
+    $("missionDescription").textContent="比較兩個縣市在這段期間的總生育率變化，注意題目問的是絕對變動幅度。";
+    renderDuelVisual(q);renderGameChoices(q);
+  }else{
+    $("missionQuestion").textContent=`回到 ${q.cutoff} 年，你能預測 ${q.county} 接下來兩年的總生育率嗎？`;
+    $("missionDescription").textContent="只顯示截止年份以前的真實資料。輸入接下來兩年的預測值；這是歷史回溯挑戰，不是預測未來。";
+    renderForecastVisual(q);
+  }
+  if(game.locked) showGameResult(q);
+}
+function renderGameChoices(q){
+  q.candidates.forEach((candidate,index)=>{
+    const button=document.createElement("button");button.className="answer-btn";
+    const letter=document.createElement("span");letter.className="answer-letter";letter.textContent=LETTERS[index];
+    const name=document.createElement("span");name.className="answer-name";name.textContent=candidate.county;
+    const value=document.createElement("span");value.className="answer-value";
+    if(game.locked){
+      button.disabled=true;
+      if(candidate.county===q.correct){button.classList.add("right");letter.textContent="✓";}
+      else if(candidate.county===game.choice){button.classList.add("incorrect");letter.textContent="×";}
+      value.textContent=q.type==="map"?fmt(candidate.value):signed(candidate.delta);
+    }else{
+      button.addEventListener("click",()=>submitGameChoice(candidate.county));
+      if(game.hint&&q.type==="map"&&candidate.county===q.low.county){button.disabled=true;button.style.opacity=".35";}
+    }
+    button.append(letter,name,value);$("answerOptions").append(button);
+  });
+}
+function renderDuelVisual(q){
+  const grid=document.createElement("div");grid.className="duel-grid";
+  q.candidates.forEach((candidate,index)=>{
+    const cell=document.createElement("div");cell.className="duel-cell";
+    const label=document.createElement("b");label.textContent=`${LETTERS[index]} · ${candidate.county}`;cell.append(label);
+    const svg=drawMiniSeries(candidate.county,q.y0,q.y1);
+    cell.append(svg);
+    if(game.hint||game.locked){const note=document.createElement("div");note.className="small muted";note.style.color="#c6d9cc";note.textContent=`變化：${signed(candidate.delta)}；絕對值：${fmt(candidate.abs)}`;cell.append(note);}
+    grid.append(cell);
+  });
+  $("missionVisual").append(grid);
+}
+function drawMiniSeries(county,startYear,endYear){
+  const W=220,H=105,L=10,R=9,T=12,B=20;
+  const years=YEARS.filter(y=>y>=startYear&&y<=endYear),values=years.map(y=>tfr(county,y));
+  const min=Math.min(...values)-.06,max=Math.max(...values)+.06;
+  const x=i=>L+i*(W-L-R)/Math.max(1,values.length-1),y=v=>T+(max-v)*(H-T-B)/(max-min||1);
+  const svg=svgEl("svg",{viewBox:`0 0 ${W} ${H}`,class:"mini-chart",role:"img","aria-label":`${county} ${startYear} 至 ${endYear} 年趨勢`});
+  for(let i=0;i<3;i++){const yy=T+i*(H-T-B)/2;append(svg,"line",{x1:L,x2:W-R,y1:yy,y2:yy,stroke:"#45675a","stroke-width":1});}
+  append(svg,"polyline",{points:values.map((v,i)=>`${x(i)},${y(v)}`).join(" "),fill:"none",stroke:COLORS[0],"stroke-width":2.6,"stroke-linecap":"round","stroke-linejoin":"round"});
+  values.forEach((v,i)=>{const c=append(svg,"circle",{cx:x(i),cy:y(v),r:3.2,fill:"#e7c27e"});append(c,"title",{},`${years[i]}：${fmt(v)}`);});
+  append(svg,"text",{x:L,y:H-5,fill:"#b9cec1","font-size":9},String(startYear));
+  append(svg,"text",{x:W-R,y:H-5,fill:"#b9cec1","font-size":9,"text-anchor":"end"},String(endYear));
+  return svg;
+}
+function renderForecastVisual(q){
+  const svg=drawForecastChart(q);$("missionVisual").append(svg);
+  const form=document.createElement("div");form.className="forecast-form";
+  [q.actual[0].year,q.actual[1].year].forEach((year,index)=>{
+    const label=document.createElement("label");label.textContent=`${year} 年預測值`;
+    const input=document.createElement("input");input.type="number";input.step="0.001";input.min="0";input.max="3";input.placeholder="例如 0.850";input.id=index===0?"guess1":"guess2";input.value=game.locked?(index===0?game.guess1:game.guess2)??"":"";input.disabled=game.locked;
+    label.append(input);form.append(label);
+  });
+  const submit=document.createElement("button");submit.className="forecast-submit";submit.id="submitForecast";submit.textContent=game.locked?"已提交預測":"提交兩年預測";submit.disabled=game.locked;submit.addEventListener("click",submitForecast);form.append(submit);
+  $("missionVisual").append(form);
+}
+function drawForecastChart(q){
+  const W=540,H=175,L=38,R=12,T=12,B=28;
+  const hist=q.history,allYears=[...hist.map(x=>x.year),...q.actual.map(x=>x.year)];
+  const vals=hist.map(x=>x.value);const min=Math.max(0,Math.min(...vals)-.12),max=Math.max(...vals)+.12;
+  const x=i=>L+i*(W-L-R)/Math.max(1,allYears.length-1),y=v=>T+(max-v)*(H-T-B)/(max-min||1);
+  const svg=svgEl("svg",{viewBox:`0 0 ${W} ${H}`,class:"mini-chart",role:"img","aria-label":"歷史預測題的已知資料趨勢"});
+  for(let i=0;i<=3;i++){const v=min+(max-min)*i/3,yy=y(v);append(svg,"line",{x1:L,x2:W-R,y1:yy,y2:yy,stroke:"#45675a","stroke-width":1});append(svg,"text",{x:L-6,y:yy+3,"text-anchor":"end",fill:"#b9cec1","font-size":9},v.toFixed(2));}
+  const historyPoints=hist.map((row,i)=>`${x(i)},${y(row.value)}`).join(" ");
+  append(svg,"polyline",{points:historyPoints,fill:"none",stroke:"#e7c27e","stroke-width":2.7,"stroke-linecap":"round","stroke-linejoin":"round"});
+  hist.forEach((row,i)=>{const c=append(svg,"circle",{cx:x(i),cy:y(row.value),r:3.3,fill:"#e7c27e"});append(c,"title",{},`${row.year}：${fmt(row.value)}`);append(svg,"text",{x:x(i),y:H-8,"text-anchor":"middle",fill:"#b9cec1","font-size":9},String(row.year));});
+  const last=hist.length-1;
+  append(svg,"line",{x1:x(last),x2:x(last+2),y1:y(hist.at(-1).value),y2:y(hist.at(-1).value),stroke:"#d28a4b","stroke-width":2,"stroke-dasharray":"5 5"});
+  q.actual.forEach((row,i)=>{append(svg,"circle",{cx:x(last+i+1),cy:y(hist.at(-1).value),r:7,fill:"#18382f",stroke:"#d28a4b","stroke-width":2});append(svg,"text",{x:x(last+i+1),y:H-8,"text-anchor":"middle",fill:"#e9c18a","font-size":9},String(row.year));append(svg,"text",{x:x(last+i+1),y:(T+H-B)/2,"text-anchor":"middle",fill:"#e9c18a","font-size":18,"font-weight":700},"?");});
+  return svg;
+}
+function submitGameChoice(county){
+  if(game.locked||!game.q||game.q.type==="forecast")return;
+  game.choice=county;
+  finishGameQuestion(county===game.q.correct,game.q.correct);
+}
+function submitForecast(){
+  if(game.locked||game.q?.type!=="forecast")return;
+  const first=Number($("guess1").value),second=Number($("guess2").value);
+  if($("guess1").value===""||$("guess2").value===""||![first,second].every(Number.isFinite)||first<0||second<0){showToast("請輸入兩個非負數值後再提交");return;}
+  game.guess1=first;game.guess2=second;
+  const actual=game.q.actual.map(x=>x.value),guesses=[first,second];
+  const playerError=average(actual.map((value,i)=>Math.abs(guesses[i]-value)/Math.abs(value)));
+  const last=game.q.history.at(-1).value;
+  const baselineError=average(actual.map(value=>Math.abs(last-value)/Math.abs(value)));
+  const accuracy=100*clamp(1-playerError/.35,0,1);
+  let directionCorrect=0;
+  guesses.forEach((guess,i)=>{
+    const previousGuess=i===0?last:guesses[i-1];
+    const previousActual=i===0?last:actual[i-1];
+    const guessDirection=Math.abs(guess-previousGuess)<.008?0:guess>previousGuess?1:-1;
+    const actualDirection=Math.abs(actual[i]-previousActual)<.008?0:actual[i]>previousActual?1:-1;
+    if(guessDirection===actualDirection)directionCorrect++;
+  });
+  const directionScore=directionCorrect/2*100;
+  const skill=baselineError>.000001?clamp((baselineError-playerError)/baselineError,-1,1):0;
+  const skillScore=Math.max(0,skill)*100;
+  const rawScore=Math.round(accuracy*.65+directionScore*.15+skillScore*.20);
+  const score=Math.max(0,rawScore-(game.hint?20:0));
+  game.forecastResult={playerError,baselineError,score,rawScore,actual,guesses};
+  finishGameQuestion(score>=60,game.q.county,score);
+}
+function finishGameQuestion(correct,county,customScore=null){
+  game.locked=true;
+  game.history.push(Boolean(correct));
+  game.streak=correct?game.streak+1:0;
+  game.bestStreak=Math.max(game.bestStreak,game.streak);
+  if(customScore!==null){game.earned=customScore;}
+  else{game.earned=correct?100-(game.hint?20:0)+Math.min(40,(game.streak-1)*10):0;}
+  game.score+=game.earned;passport.xp+=game.earned;
+  if(correct)unlockCounty(county);
+  else savePassport();
+  renderGame();
+}
+function showGameResult(q){
+  const box=$("missionFeedback");box.hidden=false;box.classList.toggle("miss",!game.history.at(-1));
+  const title=document.createElement("strong");
+  const correct=game.history.at(-1);
+  title.textContent=correct?`答對了！ +${game.earned} XP`:"再接再厲！";
+  const text=document.createElement("span");
+  if(q.type==="map"){
+    const answer=q.candidates.find(x=>x.county===q.correct);
+    text.textContent=`${q.correct} 的總生育率為 ${fmt(answer.value)}，在本題四個候選縣市中最高。`;
+  }else if(q.type==="duel"){
+    text.textContent=`${q.candidates.map(c=>`${c.county}：${signed(c.delta)}（絕對變動 ${fmt(c.abs)}）`).join("；")}。${q.correct} 的絕對變動幅度較大。`;
+  }else{
+    const result=game.forecastResult;
+    const errs=result.actual.map((v,i)=>Math.abs(result.guesses[i]-v)/Math.abs(v)*100);
+    text.textContent=`你的預測：${q.actual.map((r,i)=>`${r.year} 年 ${fmt(result.guesses[i])}`).join("、")}；實際值：${q.actual.map(r=>`${r.year} 年 ${fmt(r.value)}`).join("、")}；平均相對誤差 ${fmt(result.playerError*100,1)}%，前一年延續法誤差 ${fmt(result.baselineError*100,1)}%。本題得分 ${result.score}/100。`;
+  }
+  box.replaceChildren(title,text);
+  $("hintBtn").hidden=true;
+  $("nextRound").hidden=false;
+  $("nextRound").textContent=game.round===game.totalRounds-1?"查看任務成果":"下一回合";
+  $("inspectResult").hidden=false;
+}
+function renderGameEnd(){
+  const correct=game.history.filter(Boolean).length;
+  $("endTitle").textContent=correct===5?"完美探索！":correct>=3?"優秀的空間觀察員":"每一輪都是新線索";
+  $("endMessage").textContent=`你完成了${game.mode==="mixed"?"混合探險":game.mode==="map"?"地圖尋寶":game.mode==="duel"?"時空對決":"歷史預測"}。所有題目都來自官方總生育率觀測值。`;
+  $("endScore").textContent=String(game.score);
+  $("endCorrect").textContent=`${correct} / ${game.totalRounds}`;
+  $("endStreak").textContent=String(game.bestStreak);
+}
+
+// Start the interactive site only after the real data and map have loaded.
+init().then(()=>{if(DATA)setupGameEventsOnce();});

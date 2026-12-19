@@ -1,35 +1,84 @@
 <!doctype html>
 <html lang="zh-Hant">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="探索臺灣婚育率的時間與空間變異"><title>臺灣婚育地理觀測站 | WENLAB</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./game.css"></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="以內政部官方統計資料探索臺灣22縣市總生育率的時間與空間變化。">
+  <meta name="theme-color" content="#173b32">
+  <title>臺灣婚育地理觀測站｜WENLAB</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
 <body>
 <div class="shell">
   <aside class="sidebar">
-    <a class="brand" href="#overview"><div class="brandmark">W</div><span><b>WENLAB</b><small>人口地理研究</small></span></a>
+    <a class="brand" href="#adventure" id="brandHome"><span class="brandmark">W</span><span><b>WENLAB</b><small>人口地理研究</small></span></a>
     <div class="nav-label">研究探索</div>
-    <nav><button class="nav active game-nav" data-tab="adventure"><span>✦</span> 探索任務</button><button class="nav" data-tab="overview"><span>◫</span> 空間總覽</button><button class="nav" data-tab="compare"><span>⌁</span> 地區比較</button><button class="nav" data-tab="impact"><span>◉</span> 疫情差異</button><button class="nav" data-tab="data"><span>▤</span> 資料與方法</button></nav>
-    <div class="side-bottom"><div class="side-note">臺灣婚育研究<br><small>Marriage &amp; Fertility Geography</small></div><span class="version">探索版 · v0.3</span></div>
+    <nav aria-label="主要導覽">
+      <button class="nav active" data-tab="adventure"><span>✦</span>探索任務</button>
+      <button class="nav" data-tab="overview"><span>◫</span>空間總覽</button>
+      <button class="nav" data-tab="compare"><span>⌁</span>地區比較</button>
+      <button class="nav" data-tab="impact"><span>◉</span>疫情前後</button>
+      <button class="nav" data-tab="data"><span>▤</span>資料與方法</button>
+    </nav>
+    <div class="side-bottom">
+      <div class="side-note">臺灣婚育研究<br><small>Marriage &amp; Fertility Geography</small></div>
+      <span class="version">真實資料版 · v0.5</span>
+    </div>
   </aside>
+
   <main>
-    <header class="topbar"><div class="crumb">WENLAB / <span id="crumb">探索任務</span></div><button id="export" class="secondary">下載 CSV</button></header>
+    <header class="topbar">
+      <div class="crumb">WENLAB / <span id="crumb">探索任務</span></div>
+      <div class="top-actions">
+        <span class="data-chip"><i></i>官方統計資料</span>
+        <button id="downloadCsv" class="secondary">下載資料 CSV</button>
+      </div>
+    </header>
+
     <div class="workspace">
-      <div class="heading"><div><p class="eyebrow">TAIWAN DEMOGRAPHIC OBSERVATORY</p><h1>臺灣婚育地理觀測站</h1><p class="subtitle">從時間與空間理解臺灣婚姻與生育的變遷。</p></div><span id="dataStatus" class="status">示範資料 · 非實證結果</span></div>
+      <div class="heading">
+        <div><p class="eyebrow">TAIWAN DEMOGRAPHIC OBSERVATORY</p><h1>臺灣婚育地理觀測站</h1><p class="subtitle">從時間與空間理解臺灣總生育率的區域差異。</p></div>
+        <span id="dataStatus" class="status">載入官方資料中…</span>
+      </div>
+
+      <!-- EXPLORATION GAME -->
       <section id="adventure" class="tab adventure">
         <div class="game-hero">
-          <div class="hero-copy"><div class="mission-eyebrow"><span class="signal"></span> WENLAB / FIELD EXPLORER</div><h2>在時間與地圖之間<br><em>尋找人口的線索。</em></h2><p>讀懂空間分布、破解婚育變化，成為人口地理探險家。</p><div class="hero-foot"><span id="gameDataLabel">使用合成示範資料</span><button class="quiet-btn" id="gotoResearch">進入研究模式</button></div></div>
-          <div class="passport"><div class="passport-top"><span class="passport-icon">✧</span><div><span>探險家等級</span><strong id="levelLabel">新手調查員</strong></div></div><div class="passport-row"><span>累積 XP</span><strong id="totalXP">0</strong></div><div class="xp-track"><span id="xpBar"></span></div><div class="passport-row"><span>已解鎖縣市</span><strong id="unlockedCount">0 / 22</strong></div><button id="passportOpen" class="passport-button">查看探索護照</button></div>
+          <div class="hero-copy">
+            <div class="mission-eyebrow"><span class="signal"></span> WENLAB / FIELD EXPLORER</div>
+            <h2>在時間與地圖之間<br><em>尋找人口的線索。</em></h2>
+            <p>這次不再使用合成示範值。每一道任務都取自臺灣22縣市的官方總生育率統計。</p>
+            <div class="hero-foot"><span id="gameDataLabel">2015–2025｜22縣市｜242筆觀測值</span><button class="quiet-btn" id="gotoResearch">進入研究模式</button></div>
+          </div>
+          <div class="passport">
+            <div class="passport-top"><span class="passport-icon">✧</span><div><span>探險家等級</span><strong id="levelLabel">新手調查員</strong></div></div>
+            <div class="passport-row"><span>累積 XP</span><strong id="totalXP">0</strong></div>
+            <div class="xp-track"><span id="xpBar"></span></div>
+            <div class="passport-row"><span>已解鎖縣市</span><strong id="unlockedCount">0 / 22</strong></div>
+            <button id="passportOpen" class="passport-button">查看探索護照</button>
+          </div>
         </div>
+
         <div class="game-modes" role="group" aria-label="任務模式">
-          <button class="mode-card chosen" data-mode="mixed"><span class="mode-icon mixed-icon">✦</span><span><b>混合探險</b><small>三種任務輪流上場</small></span></button>
-          <button class="mode-card" data-mode="map"><span class="mode-icon map-icon">◉</span><span><b>地圖尋寶</b><small>用色階解開謎題</small></span></button>
-          <button class="mode-card" data-mode="duel"><span class="mode-icon duel-icon">↗</span><span><b>時空對決</b><small>比較區域變遷</small></span></button>
-          <button class="mode-card" data-mode="forecast"><span class="mode-icon forecast-icon">⌁</span><span><b>時間預測</b><small>推測隱藏的年份</small></span></button>
+          <button class="mode-card chosen" data-mode="mixed"><span class="mode-icon">✦</span><span><b>混合探險</b><small>三種任務輪流上場</small></span></button>
+          <button class="mode-card" data-mode="map"><span class="mode-icon">◉</span><span><b>地圖尋寶</b><small>辨識年度高低值</small></span></button>
+          <button class="mode-card" data-mode="duel"><span class="mode-icon">↗</span><span><b>時空對決</b><small>比較區域變化幅度</small></span></button>
+          <button class="mode-card" data-mode="forecast"><span class="mode-icon">⌁</span><span><b>歷史預測</b><small>預測已發生的隱藏年份</small></span></button>
         </div>
+
         <section class="game-board" aria-label="人口地理任務">
-          <div class="game-top"><div><span class="game-kicker" id="roundLabel">第 1 / 5 回合</span><div id="roundPips" class="round-pips"></div></div><div class="round-stat"><span>本輪 XP</span><strong id="runScore">0</strong></div><div class="round-stat"><span>連續答對</span><strong id="streak">0 <i>✦</i></strong></div><button id="restartGame" class="game-outline" title="重開五回合">重開</button></div>
+          <div class="game-top">
+            <div><span class="game-kicker" id="roundLabel">第 1 / 5 回合</span><div id="roundPips" class="round-pips"></div></div>
+            <div class="round-stat"><span>本輪 XP</span><strong id="runScore">0</strong></div>
+            <div class="round-stat"><span>連續答對</span><strong id="streak">0 ✦</strong></div>
+            <button id="restartGame" class="game-outline">重開</button>
+          </div>
           <div id="playArea" class="play-area">
-            <div class="game-map-panel"><div class="map-panel-head"><div><span class="game-kicker">臺灣 · 空間線索</span><strong id="gameMapTitle">探索地圖</strong></div><div class="map-chip" id="gameMapYear">2021</div></div>
-              <svg id="gameMap" viewBox="0 0 500 535" aria-label="任務用互動地圖"><g id="gameMapInsets"></g><g id="gameRegions"></g><g id="gameMarkers"></g></svg>
-              <div id="gameMapLegend" class="game-map-legend"></div><p class="map-note">行政界線已簡化；離島分圖非同比例。</p>
+            <div class="game-map-panel">
+              <div class="map-panel-head"><div><span class="game-kicker">臺灣 · 空間線索</span><strong id="gameMapTitle">總生育率分布</strong></div><div class="map-chip" id="gameMapYear">2025</div></div>
+              <svg id="gameMap" viewBox="0 0 500 535" role="img" aria-label="任務用臺灣縣市總生育率地圖"><g id="gameMapInsets"></g><g id="gameRegions"></g><g id="gameMarkers"></g></svg>
+              <div id="gameMapLegend" class="game-map-legend"></div>
+              <p class="map-note">色階固定為 0.4–1.9 名子女／婦女；離島分圖非同比例。</p>
             </div>
             <div class="mission-panel">
               <div class="mission-label"><span id="missionType">地圖尋寶</span><span id="missionWorth">+100 XP</span></div>
@@ -39,31 +88,109 @@
               <div id="answerOptions" class="answer-options"></div>
               <div id="hintPanel" class="hint-panel" hidden></div>
               <div id="missionFeedback" class="mission-feedback" aria-live="polite" hidden></div>
-              <div class="mission-actions"><button id="hintBtn" class="game-outline">✧ 提示（−20 XP）</button><button id="nextRound" class="game-primary" hidden>下一回合</button><button id="inspectResult" class="game-outline" hidden>研究圖表</button></div>
+              <div class="mission-actions">
+                <button id="hintBtn" class="game-outline">✧ 提示（−20 XP）</button>
+                <button id="nextRound" class="game-primary" hidden>下一回合</button>
+                <button id="inspectResult" class="game-outline" hidden>查看研究圖表</button>
+              </div>
             </div>
           </div>
-          <div id="endArea" class="end-area" hidden><div class="end-emblem">✦</div><span class="game-kicker">任務完成</span><h3 id="endTitle">探索完成</h3><p id="endMessage"></p><div class="end-stats"><div><small>本輪 XP</small><strong id="endScore">0</strong></div><div><small>答對回合</small><strong id="endCorrect">0 / 5</strong></div><div><small>最佳連勝</small><strong id="endStreak">0</strong></div></div><button class="game-primary" id="replayGame">開始新探險</button></div>
+          <div id="endArea" class="end-area" hidden>
+            <div class="end-emblem">✦</div><span class="game-kicker">任務完成</span><h3 id="endTitle">探索完成</h3><p id="endMessage"></p>
+            <div class="end-stats"><div><small>本輪 XP</small><strong id="endScore">0</strong></div><div><small>答對回合</small><strong id="endCorrect">0 / 5</strong></div><div><small>最佳連勝</small><strong id="endStreak">0</strong></div></div>
+            <button class="game-primary" id="replayGame">開始新探險</button>
+          </div>
         </section>
-        <div class="game-footer"><p>任務由目前選用的資料自動生成；分數只代表讀圖與推理表現，不代表研究結論。</p><button id="openData" class="quiet-btn">更換資料集</button></div>
+        <div class="game-footer"><p>任務使用官方年度觀測值；歷史預測題是回溯式練習，不代表對未來人口的正式預測。</p><button id="openData" class="quiet-btn">查看資料來源</button></div>
       </section>
+
+      <!-- SPATIAL OVERVIEW -->
       <section id="overview" class="tab" hidden>
-        <div class="controls card"><div><label for="metric">分析指標</label><select id="metric"><option value="tfr">總生育率（TFR）</option><option value="marriage_rate">粗結婚率（‰）</option><option value="shock">生育率偏差（觀測－預測）</option></select></div><div><label for="county">選擇縣市</label><select id="county"></select></div><div class="yearcontrol"><label for="year">年份 <strong id="yearLabel">2021</strong></label><div class="rangebox"><button id="play" title="播放年份" aria-label="播放年份">▶</button><input id="year" type="range" min="2015" max="2025" value="2021" step="1"></div><div class="rangeends"><span id="minYear">2015</span><span id="maxYear">2025</span></div></div></div>
-        <div class="kpis"><div class="card kpi"><span id="kpiLabel">縣市總生育率</span><div class="kpi-value" id="kpiValue">—</div><div id="kpiCounty">臺北市</div></div><div class="card kpi"><span>較 2019 年變化</span><div class="kpi-value" id="kpiChange">—</div><div>以相同縣市為基準</div></div><div class="card kpi"><span>鄉鎮加總（匯入範圍）</span><div class="kpi-value" id="kpiMean">—</div><div id="kpiCoverage">需匯入鄉鎮市區原始分子與分母</div></div></div>
-        <div class="grid-main">
-          <article class="card mapcard"><div class="cardhead"><div><h2>婚育空間分布</h2><p>選取縣市，查看跨年趨勢</p></div><span class="tag" id="mapYear">2021</span></div><div class="maparea"><svg id="map" viewBox="0 0 500 535" role="img" aria-label="臺灣縣市互動地圖"><g id="insets"></g><g id="regions"></g><g id="maplabels"></g></svg><div id="mapTip" class="tooltip" hidden></div><div class="legend"><span id="legend-title">總生育率</span><div id="legendbar"></div><div id="legendvals" class="scale"></div><div class="missing"><i></i>缺值</div></div></div><div class="mapfooter">縣市界線：內政部國土測繪中心（2025），離島分圖非同比例；僅供視覺探索。</div></article>
-          <div class="rightcol"><article class="card trendcard"><div class="cardhead"><div><h2 id="trendTitle">臺北市 · 歷年趨勢</h2><p id="trendSubtitle">總生育率（每位女性平均子女數）</p></div><span class="tag">時間序列</span></div><div class="plot" id="trend"></div><div class="plotlegend"><span><i class="dot observed"></i>觀測示意</span><span id="predlegend"><i class="dot predicted"></i>線性外推（示意）</span><span><i class="dot epidemic"></i>疫情期間及其後</span></div><details class="method-note"><summary>預測方法與限制</summary><p id="predictionMethod"></p></details></article>
-          <article class="card rankcard"><div class="cardhead"><div><h2>縣市比較</h2><p id="rankingSubtitle">依當年指標由高至低排列</p></div></div><div id="ranks"></div><button class="textbtn" id="moreCompare">比較所有縣市</button></article></div>
+        <div class="controls card">
+          <div><label for="overviewYear">觀測年份</label><select id="overviewYear"></select></div>
+          <div><label for="countySelect">選擇縣市</label><select id="countySelect"></select></div>
+          <div class="year-play"><label>時間播放</label><button id="playYears" class="play-button">▶ 播放年度變化</button></div>
+        </div>
+        <div class="kpis">
+          <div class="card kpi"><span>縣市總生育率</span><div class="kpi-value" id="kpiTfr">—</div><div id="kpiCounty">—</div></div>
+          <div class="card kpi"><span>相較 2019 年變化</span><div class="kpi-value" id="kpiChange">—</div><div>同一縣市的相對變化</div></div>
+          <div class="card kpi"><span>全臺總生育率</span><div class="kpi-value" id="kpiNational">—</div><div id="kpiGap">—</div></div>
+        </div>
+        <div class="overview-grid">
+          <article class="card map-card">
+            <div class="cardhead"><div><h2>總生育率空間分布</h2><p>點選縣市可查看該地區的歷年趨勢。</p></div><span class="tag" id="mapYearLabel">2025</span></div>
+            <div class="maparea"><svg id="mainMap" viewBox="0 0 500 535" role="img" aria-label="臺灣22縣市總生育率分布地圖"><g id="mainInsets"></g><g id="mainRegions"></g><g id="mainLabels"></g></svg><div id="mapTip" class="tooltip" hidden></div><div class="legend"><strong>總生育率</strong><div id="legendBar"></div><div class="legend-scale"><span>0.4</span><span>1.1</span><span>1.9</span></div><small>名子女／婦女</small></div></div>
+            <div class="mapfooter">TFR：內政部戶政司及內政統計出版品；縣市界線：內政部國土測繪中心 2025；固定色階（0.4–1.9）便於跨年度比較。</div>
+          </article>
+          <div class="rightcol">
+            <article class="card trend-card"><div class="cardhead"><div><h2 id="trendTitle">縣市歷年趨勢</h2><p>縣市與全臺總生育率比較</p></div><span class="tag">2015–2025</span></div><div id="trendChart" class="chart"></div><div class="chart-legend"><span><i class="legend-dot county-dot"></i>選取縣市</span><span><i class="legend-dot national-dot"></i>全臺</span><span><i class="legend-dot covid-dot"></i>2020 年起</span></div></article>
+            <article class="card rank-card"><div class="cardhead"><div><h2>縣市排名</h2><p id="rankingSubtitle">依當年度總生育率由高至低排列</p></div></div><div id="rankList" class="rank-list"></div></article>
+          </div>
         </div>
       </section>
-      <section id="compare" class="tab" hidden><article class="card padded"><div class="cardhead"><div><h2>縣市趨勢比較</h2><p>同時選擇最多四個縣市，觀察相同指標的時間變異。</p></div><select id="compareMetric"><option value="tfr">總生育率</option><option value="marriage_rate">粗結婚率</option><option value="shock">觀測－預測偏差</option></select></div><div id="countyChecks" class="checkset"></div><div id="comparePlot" class="bigplot"></div><div class="plotlegend" id="compareLegend"></div></article><article class="card padded"><div class="cardhead"><div><h2 id="tableTitle">縣市明細</h2><p>點選欄位標題排序，或選取縣市回到空間總覽。</p></div><select id="tableYear"></select></div><div class="tablewrap"><table><thead><tr><th data-sort="county">縣市</th><th data-sort="tfr">總生育率</th><th data-sort="marriage_rate">粗結婚率（‰）</th><th data-sort="predicted_tfr">模型預測 TFR</th><th data-sort="shock">觀測－預測</th></tr></thead><tbody id="tableBody"></tbody></table></div></article></section>
-      <section id="impact" class="tab" hidden><article class="card padded"><div class="cardhead"><div><h2>疫情前後婚育差異</h2><p>比較 2015–2019 與 2020 年起的期間平均，以探索區域差異。</p></div></div><div class="notice">示範的期間差異僅為描述性比較，不能直接解讀為 COVID-19 的因果效果。</div><div id="scatterPlot" class="bigplot"></div><p class="muted">每個點代表一個縣市；選取點可查看趨勢。X 軸為粗結婚率變化（‰），Y 軸為總生育率變化。</p></article><article class="card padded"><h2>如何理解觀測與預測的差異？</h2><p>若研究建立疫情前的時間序列模型，可以預測未發生疫情情境下的生育率，再將實際觀測值與預測值相減。偏差的空間分布可作為後續檢驗的線索；需同時評估模型誤差、不確定性、其他同期事件與不同地區的背景條件。</p></article></section>
-      <section id="data" class="tab" hidden><article class="card padded"><h2>資料管理</h2><p>目前原型內建合成示範資料。匯入你的縣市或鄉鎮市區年度資料後，所有互動圖表會即時更新；資料僅在目前瀏覽器頁面中使用。</p><div class="upload"><label for="file">選取 CSV 檔</label><input type="file" id="file" accept=".csv,text/csv"><div class="actions"><button class="secondary" id="template">縣市率 CSV 範本</button><button class="secondary" id="townshipTemplate">鄉鎮原始資料 CSV 範本</button><button class="secondary" id="reset">還原示範資料</button></div><p id="importMessage" class="muted" role="status">支援 UTF-8 CSV。支援縣市率或鄉鎮市區原始分子、分母，請依對應範本填寫。</p></div><div class="tablewrap"><table><thead><tr><th>欄位名稱</th><th>定義</th></tr></thead><tbody><tr><td>county</td><td>縣市名稱（例如 臺北市）</td></tr><tr><td>year</td><td>西元年（例如 2020）</td></tr><tr><td>tfr</td><td>總生育率（每位女性平均子女數）</td></tr><tr><td>marriage_rate</td><td>粗結婚率（每千人）</td></tr><tr><td>predicted_tfr</td><td>模型預測總生育率，選填</td></tr></tbody></table></div></article><article class="card padded"><h2>鄉鎮市區加總與預測方法</h2><p><strong>鄉鎮資料：</strong>每列為一個鄉鎮市區與年度，需提供 county、township、year、marriage_count（結婚對數）、population（年度人口分母），以及 15–19、20–24、25–29、30–34、35–39、40–44、45–49 歲的出生數、女性人口分母（births_15_19、female_15_19 等）。請使用同一統計口徑的年中人口或人年暴露量，非同一年度或行政區不得重複加總。</p><p><strong>粗結婚率：</strong>1,000 × Σ 結婚對數 / Σ 人口。<br><strong>總生育率：</strong>5 × Σ（各五歲年齡組的加總出生數 / 加總女性人口）。先加總原始分子分母，再計算率，不直接平均鄉鎮或縣市的率。某年齡組分母為零則不計算該地 TFR。匯入未涵蓋全部行政區時，總率僅代表匯入範圍。</p><p><strong>預測：</strong>若無匯入預測值，使用 2015–2019 年（至少三個有效年度、鄉鎮涵蓋範圍須一致）的 TFR，建立普通最小平方法線性迴歸 TFR = a + b × (年 − 2015)，外推 2020 年起的 TFR；若外推為負則不顯示。觀測減去預測為生育率偏差。尚未估計預測區間，不能視作正式模型或疫情因果效應。若 CSV 有提供 predicted_tfr，優先使用該縣市的外部預測序列。</p><p><strong>時間預測遊戲：</strong>玩家使用已知年度的趨勢推測下一個隱藏年度，依絕對相對誤差 |推測值 − 資料值| / |資料值| × 100% 判定，10% 以內為正確；不等同上方研究示範的模型。</p></article><article class="card padded"><h2>研究方法與資料說明</h2><p>空間單元為臺灣 22 縣市。目前合成資料僅用於驗證介面；年度指標、疫情期間切點與預測值均非正式研究成果。正式研究需要明確定義人口分母、計算年齡別生育率及總生育率、確認行政區一致性，並估計模型不確定性。</p><p>行政界線：<a href="https://geo.maderaojen.me/" target="_blank" rel="noopener">Geodata 圖資目錄</a>，內政部國土測繪中心 2025 直轄市、縣（市）界線（1140318）；政府資料開放授權條款第 1 版。已簡化幾何以供網頁呈現，離島為分圖，未顯示遠離本島的南方海域小島。</p></article></section>
-      <footer>WENLAB Marriage &amp; Birth · 人口地理研究互動平台 <span>研究原型，請勿引用示範數值</span></footer>
+
+      <!-- COMPARISON -->
+      <section id="compare" class="tab" hidden>
+        <article class="card padded">
+          <div class="cardhead"><div><h2>縣市時間軌跡比較</h2><p>選擇最多四個縣市，觀察總生育率的時間變化。</p></div><select id="compareYear" aria-label="比較表年份"></select></div>
+          <div id="countyChecks" class="checkset"></div>
+          <div id="compareChart" class="big-chart"></div>
+          <div id="compareLegend" class="compare-legend"></div>
+        </article>
+        <article class="card padded">
+          <div class="cardhead"><div><h2 id="compareTableTitle">年度縣市明細</h2><p>可點選縣市名稱，回到空間總覽。</p></div></div>
+          <div class="tablewrap"><table><thead><tr><th>排名</th><th>縣市</th><th>總生育率</th><th>較前一年變化</th></tr></thead><tbody id="compareTable"></tbody></table></div>
+        </article>
+      </section>
+
+      <!-- PERIOD DIFFERENCE -->
+      <section id="impact" class="tab" hidden>
+        <article class="card padded">
+          <div class="cardhead"><div><h2>疫情前後的總生育率差異</h2><p>比較各縣市 2015–2019 與 2020–2025 年的期間平均。</p></div></div>
+          <div class="notice">這裡呈現的是描述性期間差異。2020 年後的變化不能直接視為 COVID-19 的因果效果，仍可能同時受到長期趨勢、人口組成、婚育時程及其他社會經濟因素影響。</div>
+          <div id="impactPlot" class="big-chart"></div>
+          <p class="muted small">每個點代表一個縣市。點位高於對角線代表疫情後期間平均高於疫情前期間平均；低於對角線則相反。點選可查看該縣市。</p>
+        </article>
+        <article class="card padded">
+          <div class="cardhead"><div><h2>各縣市期間平均差異</h2><p>後期平均減去前期平均，單位為名子女／婦女。</p></div></div>
+          <div class="tablewrap"><table><thead><tr><th>縣市</th><th>2015–2019 平均</th><th>2020–2025 平均</th><th>差值</th></tr></thead><tbody id="impactTable"></tbody></table></div>
+        </article>
+      </section>
+
+      <!-- DATA AND METHODS -->
+      <section id="data" class="tab" hidden>
+        <article class="card padded">
+          <div class="cardhead"><div><h2>資料範圍與統計口徑</h2><p>本版已將原先合成示範資料替換為官方縣市總生育率。</p></div><span class="tag">242 筆觀測</span></div>
+          <div class="data-summary" id="dataSummary"></div>
+          <p><strong>指標：</strong>總生育率（Total Fertility Rate, TFR），以名子女／婦女表示。原始官方表格以千分率（‰）呈現，本網站將原始值除以 1,000，例如 695‰ 顯示為 0.695。</p>
+          <p><strong>統計口徑：</strong>按出生發生日期統計。TFR 是將當年度各年齡別生育率合成的假設世代指標，不代表當年實際每位女性已生育的子女數。</p>
+          <p><strong>資料範圍：</strong>2015–2025 年臺灣 22 縣市，共 242 筆縣市年度觀測值；全臺總計另列 11 筆，並非由縣市 TFR 簡單平均得到。</p>
+          <div class="actions"><button id="downloadJson" class="secondary">下載 JSON</button><button id="downloadNational" class="secondary">下載全臺 CSV</button><button id="downloadCounty" class="secondary">下載縣市 CSV</button></div>
+        </article>
+        <article class="card padded">
+          <div class="cardhead"><div><h2>官方資料來源</h2><p>各年度依內政部統計出版品彙整。</p></div></div>
+          <div id="sourceList" class="source-list"></div>
+          <p class="muted small">另可由<a href="https://data.gov.tw/dataset/173962" target="_blank" rel="noopener">政府資料開放平臺：育齡婦女一般生育率、年齡別生育率及總生育率</a>查詢近年資料。</p>
+        </article>
+        <article class="card padded">
+          <div class="cardhead"><div><h2>資料品質與使用限制</h2><p>異常變動會保留原始官方值，不會由網站自行修正。</p></div></div>
+          <div id="qualityNotes" class="quality-list"></div>
+          <div class="tablewrap"><table><thead><tr><th>縣市</th><th>年份</th><th>TFR</th><th>檢核提示</th></tr></thead><tbody id="qualityTable"></tbody></table></div>
+        </article>
+      </section>
+
+      <footer><span>WENLAB Marriage &amp; Birth · 人口地理研究互動平台</span><span>真實統計資料版 v0.5 · 2015–2025</span></footer>
     </div>
   </main>
 </div>
-<dialog id="passportDialog" class="passport-dialog"><div class="dialog-head"><div><p class="mission-eyebrow">EXPLORATION PASSPORT</p><h2>臺灣探索護照</h2></div><button id="passportClose" class="close-dialog" aria-label="關閉">×</button></div><p id="passportInfo">答對任務或在研究地圖中點選縣市，蒐集探索印章。</p><div id="passportGrid" class="passport-grid"></div><div class="dialog-foot"><span>進度保存在此瀏覽器；匯入資料使用本次工作階段。</span><button id="resetPassport" class="secondary">清除進度</button></div></dialog>
+
+<dialog id="passportDialog" class="passport-dialog">
+  <div class="dialog-head"><div><p class="mission-eyebrow">EXPLORATION PASSPORT</p><h2>臺灣探索護照</h2></div><button id="passportClose" class="close-dialog" aria-label="關閉">×</button></div>
+  <p>透過真實資料任務解鎖縣市印章。進度只儲存在目前瀏覽器。</p>
+  <div id="passportGrid" class="passport-grid"></div>
+  <div class="dialog-foot"><span>更換裝置或清除瀏覽器資料後，進度不會同步。</span><button id="resetPassport" class="secondary">清除進度</button></div>
+</dialog>
 <div id="gameToast" role="status" class="game-toast" hidden></div>
-<script src="./stats.js"></script><script src="./app.js"></script><script src="./game.js"></script>
+<script src="./app.js"></script>
 </body>
 </html>

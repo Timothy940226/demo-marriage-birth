@@ -1,0 +1,2602 @@
+{
+  "meta": {
+    "title": "臺灣22縣市總生育率（2015–2025）",
+    "years": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "counties": [
+      "南投縣",
+      "嘉義市",
+      "嘉義縣",
+      "基隆市",
+      "宜蘭縣",
+      "屏東縣",
+      "彰化縣",
+      "新北市",
+      "新竹市",
+      "新竹縣",
+      "桃園市",
+      "澎湖縣",
+      "臺中市",
+      "臺北市",
+      "臺南市",
+      "臺東縣",
+      "花蓮縣",
+      "苗栗縣",
+      "連江縣",
+      "金門縣",
+      "雲林縣",
+      "高雄市"
+    ],
+    "record_count": 242,
+    "unit": "名子女／婦女",
+    "source_unit": "‰",
+    "statistical_basis": "按出生發生日期統計（官方表格部分年度稱按發生日統計）",
+    "updated": "2026-12-19",
+    "note": "縣市年度 TFR 為官方表列值；全臺值另列，不以縣市 TFR 簡單平均。"
+  },
+  "countyData": [
+    {
+      "county": "南投縣",
+      "year": 2015,
+      "tfr": 1.01,
+      "tfr_permille": 1010,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "南投縣",
+      "year": 2016,
+      "tfr": 1.055,
+      "tfr_permille": 1055,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "南投縣",
+      "year": 2017,
+      "tfr": 1.0,
+      "tfr_permille": 1000,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "南投縣",
+      "year": 2018,
+      "tfr": 0.985,
+      "tfr_permille": 985,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "南投縣",
+      "year": 2019,
+      "tfr": 0.975,
+      "tfr_permille": 975,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "南投縣",
+      "year": 2020,
+      "tfr": 0.975,
+      "tfr_permille": 975,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "南投縣",
+      "year": 2021,
+      "tfr": 0.94,
+      "tfr_permille": 940,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "南投縣",
+      "year": 2022,
+      "tfr": 0.805,
+      "tfr_permille": 805,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "南投縣",
+      "year": 2023,
+      "tfr": 0.815,
+      "tfr_permille": 815,
+      "quality_flag": "",
+      "source_yearbook": "112年內政統計年報",
+      "source_table": "表2-8",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEy5bm05YWn5pS%2F57Wx6KiI5bm05aCx6Zu75a2Q5pu4LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8yMTIwNy81ZjE1M2VhZS04MjY5LTQwMzMtYTE2OC1lNjExM2YwN2ZkYmEucGRm"
+    },
+    {
+      "county": "南投縣",
+      "year": 2024,
+      "tfr": 0.835,
+      "tfr_permille": 835,
+      "quality_flag": "",
+      "source_yearbook": "113年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_113.pdf"
+    },
+    {
+      "county": "南投縣",
+      "year": 2025,
+      "tfr": 0.705,
+      "tfr_permille": 705,
+      "quality_flag": "",
+      "source_yearbook": "114年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_114.pdf"
+    },
+    {
+      "county": "嘉義市",
+      "year": 2015,
+      "tfr": 1.095,
+      "tfr_permille": 1095,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "嘉義市",
+      "year": 2016,
+      "tfr": 1.13,
+      "tfr_permille": 1130,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "嘉義市",
+      "year": 2017,
+      "tfr": 1.01,
+      "tfr_permille": 1010,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "嘉義市",
+      "year": 2018,
+      "tfr": 0.99,
+      "tfr_permille": 990,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "嘉義市",
+      "year": 2019,
+      "tfr": 0.91,
+      "tfr_permille": 910,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "嘉義市",
+      "year": 2020,
+      "tfr": 0.755,
+      "tfr_permille": 755,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "嘉義市",
+      "year": 2021,
+      "tfr": 0.79,
+      "tfr_permille": 790,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "嘉義市",
+      "year": 2022,
+      "tfr": 0.675,
+      "tfr_permille": 675,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "嘉義市",
+      "year": 2023,
+      "tfr": 0.69,
+      "tfr_permille": 690,
+      "quality_flag": "",
+      "source_yearbook": "112年內政統計年報",
+      "source_table": "表2-8",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEy5bm05YWn5pS%2F57Wx6KiI5bm05aCx6Zu75a2Q5pu4LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8yMTIwNy81ZjE1M2VhZS04MjY5LTQwMzMtYTE2OC1lNjExM2YwN2ZkYmEucGRm"
+    },
+    {
+      "county": "嘉義市",
+      "year": 2024,
+      "tfr": 0.66,
+      "tfr_permille": 660,
+      "quality_flag": "",
+      "source_yearbook": "113年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_113.pdf"
+    },
+    {
+      "county": "嘉義市",
+      "year": 2025,
+      "tfr": 0.655,
+      "tfr_permille": 655,
+      "quality_flag": "",
+      "source_yearbook": "114年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_114.pdf"
+    },
+    {
+      "county": "嘉義縣",
+      "year": 2015,
+      "tfr": 0.88,
+      "tfr_permille": 880,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "嘉義縣",
+      "year": 2016,
+      "tfr": 0.87,
+      "tfr_permille": 870,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "嘉義縣",
+      "year": 2017,
+      "tfr": 0.87,
+      "tfr_permille": 870,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "嘉義縣",
+      "year": 2018,
+      "tfr": 0.795,
+      "tfr_permille": 795,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "嘉義縣",
+      "year": 2019,
+      "tfr": 0.93,
+      "tfr_permille": 930,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "嘉義縣",
+      "year": 2020,
+      "tfr": 0.93,
+      "tfr_permille": 930,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "嘉義縣",
+      "year": 2021,
+      "tfr": 0.905,
+      "tfr_permille": 905,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "嘉義縣",
+      "year": 2022,
+      "tfr": 0.77,
+      "tfr_permille": 770,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "嘉義縣",
+      "year": 2023,
+      "tfr": 0.79,
+      "tfr_permille": 790,
+      "quality_flag": "",
+      "source_yearbook": "112年內政統計年報",
+      "source_table": "表2-8",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEy5bm05YWn5pS%2F57Wx6KiI5bm05aCx6Zu75a2Q5pu4LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8yMTIwNy81ZjE1M2VhZS04MjY5LTQwMzMtYTE2OC1lNjExM2YwN2ZkYmEucGRm"
+    },
+    {
+      "county": "嘉義縣",
+      "year": 2024,
+      "tfr": 0.775,
+      "tfr_permille": 775,
+      "quality_flag": "",
+      "source_yearbook": "113年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_113.pdf"
+    },
+    {
+      "county": "嘉義縣",
+      "year": 2025,
+      "tfr": 0.595,
+      "tfr_permille": 595,
+      "quality_flag": "",
+      "source_yearbook": "114年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_114.pdf"
+    },
+    {
+      "county": "基隆市",
+      "year": 2015,
+      "tfr": 0.95,
+      "tfr_permille": 950,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "基隆市",
+      "year": 2016,
+      "tfr": 0.98,
+      "tfr_permille": 980,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "基隆市",
+      "year": 2017,
+      "tfr": 0.895,
+      "tfr_permille": 895,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "基隆市",
+      "year": 2018,
+      "tfr": 0.885,
+      "tfr_permille": 885,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "基隆市",
+      "year": 2019,
+      "tfr": 0.85,
+      "tfr_permille": 850,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "基隆市",
+      "year": 2020,
+      "tfr": 0.82,
+      "tfr_permille": 820,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "基隆市",
+      "year": 2021,
+      "tfr": 0.785,
+      "tfr_permille": 785,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "基隆市",
+      "year": 2022,
+      "tfr": 0.69,
+      "tfr_permille": 690,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "基隆市",
+      "year": 2023,
+      "tfr": 0.585,
+      "tfr_permille": 585,
+      "quality_flag": "",
+      "source_yearbook": "112年內政統計年報",
+      "source_table": "表2-8",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEy5bm05YWn5pS%2F57Wx6KiI5bm05aCx6Zu75a2Q5pu4LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8yMTIwNy81ZjE1M2VhZS04MjY5LTQwMzMtYTE2OC1lNjExM2YwN2ZkYmEucGRm"
+    },
+    {
+      "county": "基隆市",
+      "year": 2024,
+      "tfr": 0.61,
+      "tfr_permille": 610,
+      "quality_flag": "",
+      "source_yearbook": "113年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_113.pdf"
+    },
+    {
+      "county": "基隆市",
+      "year": 2025,
+      "tfr": 0.465,
+      "tfr_permille": 465,
+      "quality_flag": "",
+      "source_yearbook": "114年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_114.pdf"
+    },
+    {
+      "county": "宜蘭縣",
+      "year": 2015,
+      "tfr": 1.05,
+      "tfr_permille": 1050,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "宜蘭縣",
+      "year": 2016,
+      "tfr": 1.1,
+      "tfr_permille": 1100,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "宜蘭縣",
+      "year": 2017,
+      "tfr": 1.065,
+      "tfr_permille": 1065,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "宜蘭縣",
+      "year": 2018,
+      "tfr": 0.985,
+      "tfr_permille": 985,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "宜蘭縣",
+      "year": 2019,
+      "tfr": 1.01,
+      "tfr_permille": 1010,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "宜蘭縣",
+      "year": 2020,
+      "tfr": 0.935,
+      "tfr_permille": 935,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "宜蘭縣",
+      "year": 2021,
+      "tfr": 0.965,
+      "tfr_permille": 965,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "宜蘭縣",
+      "year": 2022,
+      "tfr": 0.805,
+      "tfr_permille": 805,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "宜蘭縣",
+      "year": 2023,
+      "tfr": 0.825,
+      "tfr_permille": 825,
+      "quality_flag": "",
+      "source_yearbook": "112年內政統計年報",
+      "source_table": "表2-8",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEy5bm05YWn5pS%2F57Wx6KiI5bm05aCx6Zu75a2Q5pu4LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8yMTIwNy81ZjE1M2VhZS04MjY5LTQwMzMtYTE2OC1lNjExM2YwN2ZkYmEucGRm"
+    },
+    {
+      "county": "宜蘭縣",
+      "year": 2024,
+      "tfr": 0.845,
+      "tfr_permille": 845,
+      "quality_flag": "",
+      "source_yearbook": "113年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_113.pdf"
+    },
+    {
+      "county": "宜蘭縣",
+      "year": 2025,
+      "tfr": 0.675,
+      "tfr_permille": 675,
+      "quality_flag": "",
+      "source_yearbook": "114年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_114.pdf"
+    },
+    {
+      "county": "屏東縣",
+      "year": 2015,
+      "tfr": 0.9,
+      "tfr_permille": 900,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "屏東縣",
+      "year": 2016,
+      "tfr": 0.88,
+      "tfr_permille": 880,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "屏東縣",
+      "year": 2017,
+      "tfr": 0.86,
+      "tfr_permille": 860,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "屏東縣",
+      "year": 2018,
+      "tfr": 0.84,
+      "tfr_permille": 840,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "屏東縣",
+      "year": 2019,
+      "tfr": 0.87,
+      "tfr_permille": 870,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "屏東縣",
+      "year": 2020,
+      "tfr": 0.83,
+      "tfr_permille": 830,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "屏東縣",
+      "year": 2021,
+      "tfr": 0.815,
+      "tfr_permille": 815,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "屏東縣",
+      "year": 2022,
+      "tfr": 0.74,
+      "tfr_permille": 740,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "屏東縣",
+      "year": 2023,
+      "tfr": 0.85,
+      "tfr_permille": 850,
+      "quality_flag": "",
+      "source_yearbook": "112年內政統計年報",
+      "source_table": "表2-8",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEy5bm05YWn5pS%2F57Wx6KiI5bm05aCx6Zu75a2Q5pu4LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8yMTIwNy81ZjE1M2VhZS04MjY5LTQwMzMtYTE2OC1lNjExM2YwN2ZkYmEucGRm"
+    },
+    {
+      "county": "屏東縣",
+      "year": 2024,
+      "tfr": 0.89,
+      "tfr_permille": 890,
+      "quality_flag": "",
+      "source_yearbook": "113年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_113.pdf"
+    },
+    {
+      "county": "屏東縣",
+      "year": 2025,
+      "tfr": 0.745,
+      "tfr_permille": 745,
+      "quality_flag": "",
+      "source_yearbook": "114年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_114.pdf"
+    },
+    {
+      "county": "彰化縣",
+      "year": 2015,
+      "tfr": 1.35,
+      "tfr_permille": 1350,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "彰化縣",
+      "year": 2016,
+      "tfr": 1.43,
+      "tfr_permille": 1430,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "彰化縣",
+      "year": 2017,
+      "tfr": 1.38,
+      "tfr_permille": 1380,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "彰化縣",
+      "year": 2018,
+      "tfr": 1.33,
+      "tfr_permille": 1330,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "彰化縣",
+      "year": 2019,
+      "tfr": 1.35,
+      "tfr_permille": 1350,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "彰化縣",
+      "year": 2020,
+      "tfr": 1.33,
+      "tfr_permille": 1330,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "彰化縣",
+      "year": 2021,
+      "tfr": 1.33,
+      "tfr_permille": 1330,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "彰化縣",
+      "year": 2022,
+      "tfr": 1.175,
+      "tfr_permille": 1175,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "彰化縣",
+      "year": 2023,
+      "tfr": 1.155,
+      "tfr_permille": 1155,
+      "quality_flag": "",
+      "source_yearbook": "112年內政統計年報",
+      "source_table": "表2-8",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEy5bm05YWn5pS%2F57Wx6KiI5bm05aCx6Zu75a2Q5pu4LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8yMTIwNy81ZjE1M2VhZS04MjY5LTQwMzMtYTE2OC1lNjExM2YwN2ZkYmEucGRm"
+    },
+    {
+      "county": "彰化縣",
+      "year": 2024,
+      "tfr": 1.105,
+      "tfr_permille": 1105,
+      "quality_flag": "",
+      "source_yearbook": "113年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_113.pdf"
+    },
+    {
+      "county": "彰化縣",
+      "year": 2025,
+      "tfr": 0.845,
+      "tfr_permille": 845,
+      "quality_flag": "",
+      "source_yearbook": "114年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_114.pdf"
+    },
+    {
+      "county": "新北市",
+      "year": 2015,
+      "tfr": 1.13,
+      "tfr_permille": 1130,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "新北市",
+      "year": 2016,
+      "tfr": 1.095,
+      "tfr_permille": 1095,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "新北市",
+      "year": 2017,
+      "tfr": 1.05,
+      "tfr_permille": 1050,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "新北市",
+      "year": 2018,
+      "tfr": 0.975,
+      "tfr_permille": 975,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "新北市",
+      "year": 2019,
+      "tfr": 0.965,
+      "tfr_permille": 965,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "新北市",
+      "year": 2020,
+      "tfr": 0.89,
+      "tfr_permille": 890,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "新北市",
+      "year": 2021,
+      "tfr": 0.885,
+      "tfr_permille": 885,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "新北市",
+      "year": 2022,
+      "tfr": 0.775,
+      "tfr_permille": 775,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "新北市",
+      "year": 2023,
+      "tfr": 0.665,
+      "tfr_permille": 665,
+      "quality_flag": "",
+      "source_yearbook": "112年內政統計年報",
+      "source_table": "表2-8",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEy5bm05YWn5pS%2F57Wx6KiI5bm05aCx6Zu75a2Q5pu4LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8yMTIwNy81ZjE1M2VhZS04MjY5LTQwMzMtYTE2OC1lNjExM2YwN2ZkYmEucGRm"
+    },
+    {
+      "county": "新北市",
+      "year": 2024,
+      "tfr": 0.61,
+      "tfr_permille": 610,
+      "quality_flag": "",
+      "source_yearbook": "113年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_113.pdf"
+    },
+    {
+      "county": "新北市",
+      "year": 2025,
+      "tfr": 0.58,
+      "tfr_permille": 580,
+      "quality_flag": "",
+      "source_yearbook": "114年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_114.pdf"
+    },
+    {
+      "county": "新竹市",
+      "year": 2015,
+      "tfr": 1.405,
+      "tfr_permille": 1405,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "新竹市",
+      "year": 2016,
+      "tfr": 1.33,
+      "tfr_permille": 1330,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "新竹市",
+      "year": 2017,
+      "tfr": 1.305,
+      "tfr_permille": 1305,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "新竹市",
+      "year": 2018,
+      "tfr": 1.21,
+      "tfr_permille": 1210,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "新竹市",
+      "year": 2019,
+      "tfr": 1.195,
+      "tfr_permille": 1195,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "新竹市",
+      "year": 2020,
+      "tfr": 1.1,
+      "tfr_permille": 1100,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "新竹市",
+      "year": 2021,
+      "tfr": 1.13,
+      "tfr_permille": 1130,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "新竹市",
+      "year": 2022,
+      "tfr": 0.97,
+      "tfr_permille": 970,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "新竹市",
+      "year": 2023,
+      "tfr": 0.9,
+      "tfr_permille": 900,
+      "quality_flag": "",
+      "source_yearbook": "112年內政統計年報",
+      "source_table": "表2-8",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEy5bm05YWn5pS%2F57Wx6KiI5bm05aCx6Zu75a2Q5pu4LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8yMTIwNy81ZjE1M2VhZS04MjY5LTQwMzMtYTE2OC1lNjExM2YwN2ZkYmEucGRm"
+    },
+    {
+      "county": "新竹市",
+      "year": 2024,
+      "tfr": 1.015,
+      "tfr_permille": 1015,
+      "quality_flag": "",
+      "source_yearbook": "113年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_113.pdf"
+    },
+    {
+      "county": "新竹市",
+      "year": 2025,
+      "tfr": 0.795,
+      "tfr_permille": 795,
+      "quality_flag": "",
+      "source_yearbook": "114年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_114.pdf"
+    },
+    {
+      "county": "新竹縣",
+      "year": 2015,
+      "tfr": 1.35,
+      "tfr_permille": 1350,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "新竹縣",
+      "year": 2016,
+      "tfr": 1.385,
+      "tfr_permille": 1385,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "新竹縣",
+      "year": 2017,
+      "tfr": 1.245,
+      "tfr_permille": 1245,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "新竹縣",
+      "year": 2018,
+      "tfr": 1.135,
+      "tfr_permille": 1135,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "新竹縣",
+      "year": 2019,
+      "tfr": 1.13,
+      "tfr_permille": 1130,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "新竹縣",
+      "year": 2020,
+      "tfr": 1.075,
+      "tfr_permille": 1075,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "新竹縣",
+      "year": 2021,
+      "tfr": 1.1,
+      "tfr_permille": 1100,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "新竹縣",
+      "year": 2022,
+      "tfr": 1.035,
+      "tfr_permille": 1035,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "新竹縣",
+      "year": 2023,
+      "tfr": 1.015,
+      "tfr_permille": 1015,
+      "quality_flag": "",
+      "source_yearbook": "112年內政統計年報",
+      "source_table": "表2-8",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEy5bm05YWn5pS%2F57Wx6KiI5bm05aCx6Zu75a2Q5pu4LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8yMTIwNy81ZjE1M2VhZS04MjY5LTQwMzMtYTE2OC1lNjExM2YwN2ZkYmEucGRm"
+    },
+    {
+      "county": "新竹縣",
+      "year": 2024,
+      "tfr": 0.945,
+      "tfr_permille": 945,
+      "quality_flag": "",
+      "source_yearbook": "113年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_113.pdf"
+    },
+    {
+      "county": "新竹縣",
+      "year": 2025,
+      "tfr": 0.71,
+      "tfr_permille": 710,
+      "quality_flag": "",
+      "source_yearbook": "114年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_114.pdf"
+    },
+    {
+      "county": "桃園市",
+      "year": 2015,
+      "tfr": 1.37,
+      "tfr_permille": 1370,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "桃園市",
+      "year": 2016,
+      "tfr": 1.42,
+      "tfr_permille": 1420,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "桃園市",
+      "year": 2017,
+      "tfr": 1.38,
+      "tfr_permille": 1380,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "桃園市",
+      "year": 2018,
+      "tfr": 1.33,
+      "tfr_permille": 1330,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "桃園市",
+      "year": 2019,
+      "tfr": 1.325,
+      "tfr_permille": 1325,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "桃園市",
+      "year": 2020,
+      "tfr": 1.245,
+      "tfr_permille": 1245,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "桃園市",
+      "year": 2021,
+      "tfr": 1.22,
+      "tfr_permille": 1220,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "桃園市",
+      "year": 2022,
+      "tfr": 1.085,
+      "tfr_permille": 1085,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "桃園市",
+      "year": 2023,
+      "tfr": 1.06,
+      "tfr_permille": 1060,
+      "quality_flag": "",
+      "source_yearbook": "112年內政統計年報",
+      "source_table": "表2-8",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEy5bm05YWn5pS%2F57Wx6KiI5bm05aCx6Zu75a2Q5pu4LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8yMTIwNy81ZjE1M2VhZS04MjY5LTQwMzMtYTE2OC1lNjExM2YwN2ZkYmEucGRm"
+    },
+    {
+      "county": "桃園市",
+      "year": 2024,
+      "tfr": 1.03,
+      "tfr_permille": 1030,
+      "quality_flag": "",
+      "source_yearbook": "113年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_113.pdf"
+    },
+    {
+      "county": "桃園市",
+      "year": 2025,
+      "tfr": 0.795,
+      "tfr_permille": 795,
+      "quality_flag": "",
+      "source_yearbook": "114年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_114.pdf"
+    },
+    {
+      "county": "澎湖縣",
+      "year": 2015,
+      "tfr": 1.175,
+      "tfr_permille": 1175,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "澎湖縣",
+      "year": 2016,
+      "tfr": 1.315,
+      "tfr_permille": 1315,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "澎湖縣",
+      "year": 2017,
+      "tfr": 1.35,
+      "tfr_permille": 1350,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "澎湖縣",
+      "year": 2018,
+      "tfr": 1.155,
+      "tfr_permille": 1155,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "澎湖縣",
+      "year": 2019,
+      "tfr": 1.31,
+      "tfr_permille": 1310,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "澎湖縣",
+      "year": 2020,
+      "tfr": 1.28,
+      "tfr_permille": 1280,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "澎湖縣",
+      "year": 2021,
+      "tfr": 1.25,
+      "tfr_permille": 1250,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "澎湖縣",
+      "year": 2022,
+      "tfr": 1.12,
+      "tfr_permille": 1120,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "澎湖縣",
+      "year": 2023,
+      "tfr": 1.02,
+      "tfr_permille": 1020,
+      "quality_flag": "",
+      "source_yearbook": "112年內政統計年報",
+      "source_table": "表2-8",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEy5bm05YWn5pS%2F57Wx6KiI5bm05aCx6Zu75a2Q5pu4LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8yMTIwNy81ZjE1M2VhZS04MjY5LTQwMzMtYTE2OC1lNjExM2YwN2ZkYmEucGRm"
+    },
+    {
+      "county": "澎湖縣",
+      "year": 2024,
+      "tfr": 1.07,
+      "tfr_permille": 1070,
+      "quality_flag": "",
+      "source_yearbook": "113年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_113.pdf"
+    },
+    {
+      "county": "澎湖縣",
+      "year": 2025,
+      "tfr": 0.795,
+      "tfr_permille": 795,
+      "quality_flag": "",
+      "source_yearbook": "114年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_114.pdf"
+    },
+    {
+      "county": "臺中市",
+      "year": 2015,
+      "tfr": 1.195,
+      "tfr_permille": 1195,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "臺中市",
+      "year": 2016,
+      "tfr": 1.175,
+      "tfr_permille": 1175,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "臺中市",
+      "year": 2017,
+      "tfr": 1.135,
+      "tfr_permille": 1135,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "臺中市",
+      "year": 2018,
+      "tfr": 1.05,
+      "tfr_permille": 1050,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "臺中市",
+      "year": 2019,
+      "tfr": 1.01,
+      "tfr_permille": 1010,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "臺中市",
+      "year": 2020,
+      "tfr": 0.915,
+      "tfr_permille": 915,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "臺中市",
+      "year": 2021,
+      "tfr": 0.915,
+      "tfr_permille": 915,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "臺中市",
+      "year": 2022,
+      "tfr": 0.87,
+      "tfr_permille": 870,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "臺中市",
+      "year": 2023,
+      "tfr": 0.835,
+      "tfr_permille": 835,
+      "quality_flag": "",
+      "source_yearbook": "112年內政統計年報",
+      "source_table": "表2-8",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEy5bm05YWn5pS%2F57Wx6KiI5bm05aCx6Zu75a2Q5pu4LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8yMTIwNy81ZjE1M2VhZS04MjY5LTQwMzMtYTE2OC1lNjExM2YwN2ZkYmEucGRm"
+    },
+    {
+      "county": "臺中市",
+      "year": 2024,
+      "tfr": 0.8,
+      "tfr_permille": 800,
+      "quality_flag": "",
+      "source_yearbook": "113年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_113.pdf"
+    },
+    {
+      "county": "臺中市",
+      "year": 2025,
+      "tfr": 0.625,
+      "tfr_permille": 625,
+      "quality_flag": "",
+      "source_yearbook": "114年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_114.pdf"
+    },
+    {
+      "county": "臺北市",
+      "year": 2015,
+      "tfr": 1.34,
+      "tfr_permille": 1340,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "臺北市",
+      "year": 2016,
+      "tfr": 1.31,
+      "tfr_permille": 1310,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "臺北市",
+      "year": 2017,
+      "tfr": 1.215,
+      "tfr_permille": 1215,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "臺北市",
+      "year": 2018,
+      "tfr": 1.125,
+      "tfr_permille": 1125,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "臺北市",
+      "year": 2019,
+      "tfr": 1.085,
+      "tfr_permille": 1085,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "臺北市",
+      "year": 2020,
+      "tfr": 0.985,
+      "tfr_permille": 985,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "臺北市",
+      "year": 2021,
+      "tfr": 0.96,
+      "tfr_permille": 960,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "臺北市",
+      "year": 2022,
+      "tfr": 0.845,
+      "tfr_permille": 845,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "臺北市",
+      "year": 2023,
+      "tfr": 0.97,
+      "tfr_permille": 970,
+      "quality_flag": "",
+      "source_yearbook": "112年內政統計年報",
+      "source_table": "表2-8",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEy5bm05YWn5pS%2F57Wx6KiI5bm05aCx6Zu75a2Q5pu4LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8yMTIwNy81ZjE1M2VhZS04MjY5LTQwMzMtYTE2OC1lNjExM2YwN2ZkYmEucGRm"
+    },
+    {
+      "county": "臺北市",
+      "year": 2024,
+      "tfr": 1.055,
+      "tfr_permille": 1055,
+      "quality_flag": "",
+      "source_yearbook": "113年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_113.pdf"
+    },
+    {
+      "county": "臺北市",
+      "year": 2025,
+      "tfr": 0.795,
+      "tfr_permille": 795,
+      "quality_flag": "",
+      "source_yearbook": "114年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_114.pdf"
+    },
+    {
+      "county": "臺南市",
+      "year": 2015,
+      "tfr": 1.085,
+      "tfr_permille": 1085,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "臺南市",
+      "year": 2016,
+      "tfr": 1.03,
+      "tfr_permille": 1030,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "臺南市",
+      "year": 2017,
+      "tfr": 1.0,
+      "tfr_permille": 1000,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "臺南市",
+      "year": 2018,
+      "tfr": 0.9,
+      "tfr_permille": 900,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "臺南市",
+      "year": 2019,
+      "tfr": 0.88,
+      "tfr_permille": 880,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "臺南市",
+      "year": 2020,
+      "tfr": 0.8,
+      "tfr_permille": 800,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "臺南市",
+      "year": 2021,
+      "tfr": 0.78,
+      "tfr_permille": 780,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "臺南市",
+      "year": 2022,
+      "tfr": 0.71,
+      "tfr_permille": 710,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "臺南市",
+      "year": 2023,
+      "tfr": 0.76,
+      "tfr_permille": 760,
+      "quality_flag": "",
+      "source_yearbook": "112年內政統計年報",
+      "source_table": "表2-8",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEy5bm05YWn5pS%2F57Wx6KiI5bm05aCx6Zu75a2Q5pu4LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8yMTIwNy81ZjE1M2VhZS04MjY5LTQwMzMtYTE2OC1lNjExM2YwN2ZkYmEucGRm"
+    },
+    {
+      "county": "臺南市",
+      "year": 2024,
+      "tfr": 0.76,
+      "tfr_permille": 760,
+      "quality_flag": "",
+      "source_yearbook": "113年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_113.pdf"
+    },
+    {
+      "county": "臺南市",
+      "year": 2025,
+      "tfr": 0.605,
+      "tfr_permille": 605,
+      "quality_flag": "",
+      "source_yearbook": "114年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_114.pdf"
+    },
+    {
+      "county": "臺東縣",
+      "year": 2015,
+      "tfr": 1.095,
+      "tfr_permille": 1095,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "臺東縣",
+      "year": 2016,
+      "tfr": 1.06,
+      "tfr_permille": 1060,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "臺東縣",
+      "year": 2017,
+      "tfr": 1.05,
+      "tfr_permille": 1050,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "臺東縣",
+      "year": 2018,
+      "tfr": 1.07,
+      "tfr_permille": 1070,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "臺東縣",
+      "year": 2019,
+      "tfr": 1.065,
+      "tfr_permille": 1065,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "臺東縣",
+      "year": 2020,
+      "tfr": 0.995,
+      "tfr_permille": 995,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "臺東縣",
+      "year": 2021,
+      "tfr": 1.005,
+      "tfr_permille": 1005,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "臺東縣",
+      "year": 2022,
+      "tfr": 1.06,
+      "tfr_permille": 1060,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "臺東縣",
+      "year": 2023,
+      "tfr": 1.12,
+      "tfr_permille": 1120,
+      "quality_flag": "",
+      "source_yearbook": "112年內政統計年報",
+      "source_table": "表2-8",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEy5bm05YWn5pS%2F57Wx6KiI5bm05aCx6Zu75a2Q5pu4LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8yMTIwNy81ZjE1M2VhZS04MjY5LTQwMzMtYTE2OC1lNjExM2YwN2ZkYmEucGRm"
+    },
+    {
+      "county": "臺東縣",
+      "year": 2024,
+      "tfr": 1.215,
+      "tfr_permille": 1215,
+      "quality_flag": "",
+      "source_yearbook": "113年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_113.pdf"
+    },
+    {
+      "county": "臺東縣",
+      "year": 2025,
+      "tfr": 0.94,
+      "tfr_permille": 940,
+      "quality_flag": "",
+      "source_yearbook": "114年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_114.pdf"
+    },
+    {
+      "county": "花蓮縣",
+      "year": 2015,
+      "tfr": 1.19,
+      "tfr_permille": 1190,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "花蓮縣",
+      "year": 2016,
+      "tfr": 1.185,
+      "tfr_permille": 1185,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "花蓮縣",
+      "year": 2017,
+      "tfr": 1.1,
+      "tfr_permille": 1100,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "花蓮縣",
+      "year": 2018,
+      "tfr": 1.11,
+      "tfr_permille": 1110,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "花蓮縣",
+      "year": 2019,
+      "tfr": 1.14,
+      "tfr_permille": 1140,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "花蓮縣",
+      "year": 2020,
+      "tfr": 1.015,
+      "tfr_permille": 1015,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "花蓮縣",
+      "year": 2021,
+      "tfr": 1.06,
+      "tfr_permille": 1060,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "花蓮縣",
+      "year": 2022,
+      "tfr": 1.0,
+      "tfr_permille": 1000,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "花蓮縣",
+      "year": 2023,
+      "tfr": 0.92,
+      "tfr_permille": 920,
+      "quality_flag": "",
+      "source_yearbook": "112年內政統計年報",
+      "source_table": "表2-8",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEy5bm05YWn5pS%2F57Wx6KiI5bm05aCx6Zu75a2Q5pu4LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8yMTIwNy81ZjE1M2VhZS04MjY5LTQwMzMtYTE2OC1lNjExM2YwN2ZkYmEucGRm"
+    },
+    {
+      "county": "花蓮縣",
+      "year": 2024,
+      "tfr": 0.92,
+      "tfr_permille": 920,
+      "quality_flag": "",
+      "source_yearbook": "113年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_113.pdf"
+    },
+    {
+      "county": "花蓮縣",
+      "year": 2025,
+      "tfr": 0.755,
+      "tfr_permille": 755,
+      "quality_flag": "",
+      "source_yearbook": "114年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_114.pdf"
+    },
+    {
+      "county": "苗栗縣",
+      "year": 2015,
+      "tfr": 1.36,
+      "tfr_permille": 1360,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "苗栗縣",
+      "year": 2016,
+      "tfr": 1.145,
+      "tfr_permille": 1145,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "苗栗縣",
+      "year": 2017,
+      "tfr": 0.98,
+      "tfr_permille": 980,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "苗栗縣",
+      "year": 2018,
+      "tfr": 0.88,
+      "tfr_permille": 880,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "苗栗縣",
+      "year": 2019,
+      "tfr": 0.83,
+      "tfr_permille": 830,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "苗栗縣",
+      "year": 2020,
+      "tfr": 0.77,
+      "tfr_permille": 770,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "苗栗縣",
+      "year": 2021,
+      "tfr": 0.765,
+      "tfr_permille": 765,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "苗栗縣",
+      "year": 2022,
+      "tfr": 0.665,
+      "tfr_permille": 665,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "苗栗縣",
+      "year": 2023,
+      "tfr": 0.665,
+      "tfr_permille": 665,
+      "quality_flag": "",
+      "source_yearbook": "112年內政統計年報",
+      "source_table": "表2-8",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEy5bm05YWn5pS%2F57Wx6KiI5bm05aCx6Zu75a2Q5pu4LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8yMTIwNy81ZjE1M2VhZS04MjY5LTQwMzMtYTE2OC1lNjExM2YwN2ZkYmEucGRm"
+    },
+    {
+      "county": "苗栗縣",
+      "year": 2024,
+      "tfr": 0.71,
+      "tfr_permille": 710,
+      "quality_flag": "",
+      "source_yearbook": "113年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_113.pdf"
+    },
+    {
+      "county": "苗栗縣",
+      "year": 2025,
+      "tfr": 0.71,
+      "tfr_permille": 710,
+      "quality_flag": "",
+      "source_yearbook": "114年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_114.pdf"
+    },
+    {
+      "county": "連江縣",
+      "year": 2015,
+      "tfr": 1.79,
+      "tfr_permille": 1790,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "連江縣",
+      "year": 2016,
+      "tfr": 1.845,
+      "tfr_permille": 1845,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "連江縣",
+      "year": 2017,
+      "tfr": 1.575,
+      "tfr_permille": 1575,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "連江縣",
+      "year": 2018,
+      "tfr": 1.53,
+      "tfr_permille": 1530,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "連江縣",
+      "year": 2019,
+      "tfr": 1.625,
+      "tfr_permille": 1625,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "連江縣",
+      "year": 2020,
+      "tfr": 1.26,
+      "tfr_permille": 1260,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "連江縣",
+      "year": 2021,
+      "tfr": 1.29,
+      "tfr_permille": 1290,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "連江縣",
+      "year": 2022,
+      "tfr": 1.125,
+      "tfr_permille": 1125,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "連江縣",
+      "year": 2023,
+      "tfr": 1.015,
+      "tfr_permille": 1015,
+      "quality_flag": "",
+      "source_yearbook": "112年內政統計年報",
+      "source_table": "表2-8",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEy5bm05YWn5pS%2F57Wx6KiI5bm05aCx6Zu75a2Q5pu4LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8yMTIwNy81ZjE1M2VhZS04MjY5LTQwMzMtYTE2OC1lNjExM2YwN2ZkYmEucGRm"
+    },
+    {
+      "county": "連江縣",
+      "year": 2024,
+      "tfr": 1.14,
+      "tfr_permille": 1140,
+      "quality_flag": "",
+      "source_yearbook": "113年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_113.pdf"
+    },
+    {
+      "county": "連江縣",
+      "year": 2025,
+      "tfr": 0.68,
+      "tfr_permille": 680,
+      "quality_flag": "年際變動 -40.4%：建議回查原表與分母；此標記不代表資料錯誤",
+      "source_yearbook": "114年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_114.pdf"
+    },
+    {
+      "county": "金門縣",
+      "year": 2015,
+      "tfr": 1.335,
+      "tfr_permille": 1335,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "金門縣",
+      "year": 2016,
+      "tfr": 1.27,
+      "tfr_permille": 1270,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "金門縣",
+      "year": 2017,
+      "tfr": 1.22,
+      "tfr_permille": 1220,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "金門縣",
+      "year": 2018,
+      "tfr": 1.17,
+      "tfr_permille": 1170,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "金門縣",
+      "year": 2019,
+      "tfr": 1.12,
+      "tfr_permille": 1120,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "金門縣",
+      "year": 2020,
+      "tfr": 0.96,
+      "tfr_permille": 960,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "金門縣",
+      "year": 2021,
+      "tfr": 0.995,
+      "tfr_permille": 995,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "金門縣",
+      "year": 2022,
+      "tfr": 0.775,
+      "tfr_permille": 775,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "金門縣",
+      "year": 2023,
+      "tfr": 0.665,
+      "tfr_permille": 665,
+      "quality_flag": "",
+      "source_yearbook": "112年內政統計年報",
+      "source_table": "表2-8",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEy5bm05YWn5pS%2F57Wx6KiI5bm05aCx6Zu75a2Q5pu4LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8yMTIwNy81ZjE1M2VhZS04MjY5LTQwMzMtYTE2OC1lNjExM2YwN2ZkYmEucGRm"
+    },
+    {
+      "county": "金門縣",
+      "year": 2024,
+      "tfr": 0.685,
+      "tfr_permille": 685,
+      "quality_flag": "",
+      "source_yearbook": "113年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_113.pdf"
+    },
+    {
+      "county": "金門縣",
+      "year": 2025,
+      "tfr": 0.52,
+      "tfr_permille": 520,
+      "quality_flag": "",
+      "source_yearbook": "114年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_114.pdf"
+    },
+    {
+      "county": "雲林縣",
+      "year": 2015,
+      "tfr": 1.04,
+      "tfr_permille": 1040,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "雲林縣",
+      "year": 2016,
+      "tfr": 1.015,
+      "tfr_permille": 1015,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "雲林縣",
+      "year": 2017,
+      "tfr": 0.995,
+      "tfr_permille": 995,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "雲林縣",
+      "year": 2018,
+      "tfr": 0.915,
+      "tfr_permille": 915,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "雲林縣",
+      "year": 2019,
+      "tfr": 0.965,
+      "tfr_permille": 965,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "雲林縣",
+      "year": 2020,
+      "tfr": 0.925,
+      "tfr_permille": 925,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "雲林縣",
+      "year": 2021,
+      "tfr": 0.94,
+      "tfr_permille": 940,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "雲林縣",
+      "year": 2022,
+      "tfr": 0.81,
+      "tfr_permille": 810,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "雲林縣",
+      "year": 2023,
+      "tfr": 0.79,
+      "tfr_permille": 790,
+      "quality_flag": "",
+      "source_yearbook": "112年內政統計年報",
+      "source_table": "表2-8",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEy5bm05YWn5pS%2F57Wx6KiI5bm05aCx6Zu75a2Q5pu4LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8yMTIwNy81ZjE1M2VhZS04MjY5LTQwMzMtYTE2OC1lNjExM2YwN2ZkYmEucGRm"
+    },
+    {
+      "county": "雲林縣",
+      "year": 2024,
+      "tfr": 1.76,
+      "tfr_permille": 1760,
+      "quality_flag": "年增減幅達50%以上：出題前回查原表與口徑",
+      "source_yearbook": "113年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_113.pdf"
+    },
+    {
+      "county": "雲林縣",
+      "year": 2025,
+      "tfr": 1.14,
+      "tfr_permille": 1140,
+      "quality_flag": "年際變動 -35.2%：建議回查原表與分母；此標記不代表資料錯誤",
+      "source_yearbook": "114年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_114.pdf"
+    },
+    {
+      "county": "高雄市",
+      "year": 2015,
+      "tfr": 1.065,
+      "tfr_permille": 1065,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "高雄市",
+      "year": 2016,
+      "tfr": 1.04,
+      "tfr_permille": 1040,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "高雄市",
+      "year": 2017,
+      "tfr": 1.005,
+      "tfr_permille": 1005,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "高雄市",
+      "year": 2018,
+      "tfr": 1.005,
+      "tfr_permille": 1005,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "高雄市",
+      "year": 2019,
+      "tfr": 0.99,
+      "tfr_permille": 990,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "高雄市",
+      "year": 2020,
+      "tfr": 0.98,
+      "tfr_permille": 980,
+      "quality_flag": "",
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "county": "高雄市",
+      "year": 2021,
+      "tfr": 0.985,
+      "tfr_permille": 985,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "高雄市",
+      "year": 2022,
+      "tfr": 0.88,
+      "tfr_permille": 880,
+      "quality_flag": "",
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "county": "高雄市",
+      "year": 2023,
+      "tfr": 0.875,
+      "tfr_permille": 875,
+      "quality_flag": "",
+      "source_yearbook": "112年內政統計年報",
+      "source_table": "表2-8",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEy5bm05YWn5pS%2F57Wx6KiI5bm05aCx6Zu75a2Q5pu4LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8yMTIwNy81ZjE1M2VhZS04MjY5LTQwMzMtYTE2OC1lNjExM2YwN2ZkYmEucGRm"
+    },
+    {
+      "county": "高雄市",
+      "year": 2024,
+      "tfr": 0.88,
+      "tfr_permille": 880,
+      "quality_flag": "",
+      "source_yearbook": "113年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_113.pdf"
+    },
+    {
+      "county": "高雄市",
+      "year": 2025,
+      "tfr": 0.705,
+      "tfr_permille": 705,
+      "quality_flag": "",
+      "source_yearbook": "114年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_114.pdf"
+    }
+  ],
+  "national": [
+    {
+      "year": 2015,
+      "tfr": 1.175,
+      "tfr_permille": 1175,
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "year": 2016,
+      "tfr": 1.17,
+      "tfr_permille": 1170,
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "year": 2017,
+      "tfr": 1.125,
+      "tfr_permille": 1125,
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "year": 2018,
+      "tfr": 1.06,
+      "tfr_permille": 1060,
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "year": 2019,
+      "tfr": 1.05,
+      "tfr_permille": 1050,
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75；並與111年表核對",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "year": 2020,
+      "tfr": 0.99,
+      "tfr_permille": 990,
+      "source_yearbook": "109年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "year": 2021,
+      "tfr": 0.975,
+      "tfr_permille": 975,
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "year": 2022,
+      "tfr": 0.87,
+      "tfr_permille": 870,
+      "source_yearbook": "111年各縣市內政統計指標",
+      "source_table": "表1.75",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "year": 2023,
+      "tfr": 0.865,
+      "tfr_permille": 865,
+      "source_yearbook": "112年內政統計年報",
+      "source_table": "表2-8",
+      "source_url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEy5bm05YWn5pS%2F57Wx6KiI5bm05aCx6Zu75a2Q5pu4LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8yMTIwNy81ZjE1M2VhZS04MjY5LTQwMzMtYTE2OC1lNjExM2YwN2ZkYmEucGRm"
+    },
+    {
+      "year": 2024,
+      "tfr": 0.885,
+      "tfr_permille": 885,
+      "source_yearbook": "113年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_113.pdf"
+    },
+    {
+      "year": 2025,
+      "tfr": 0.695,
+      "tfr_permille": 695,
+      "source_yearbook": "114年人口統計年刊",
+      "source_table": "表20",
+      "source_url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_114.pdf"
+    }
+  ],
+  "sources": [
+    {
+      "years": "2015–2020",
+      "title": "內政部《109年各縣市內政統計指標》",
+      "table": "表1.75：育齡婦女總生育率（按發生日統計）",
+      "url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTA55bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDkxNy82ZTNhNTA3MC0xOWZkLTQ2NGQtYjdhNi1iODRjNDkzMjRiOGEucGRm"
+    },
+    {
+      "years": "2021–2022",
+      "title": "內政部《111年各縣市內政統計指標》",
+      "table": "表1.75：育齡婦女總生育率（按發生日統計）",
+      "url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEx5bm05ZCE57ij5biC5YWn5pS%2F57Wx6KiI5oyH5qiZLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xOTA1Ny84MDFkYmZkOC1jOTM4LTRmMzctOGRmYi1hNTUxMTc5OTg1NzEucGRm"
+    },
+    {
+      "years": "2023",
+      "title": "內政部《112年內政統計年報》",
+      "table": "表2-8：育齡婦女生育率",
+      "url": "https://ws.moi.gov.tw/Download.ashx?icon=.pdf&n=MTEy5bm05YWn5pS%2F57Wx6KiI5bm05aCx6Zu75a2Q5pu4LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8yMTIwNy81ZjE1M2VhZS04MjY5LTQwMzMtYTE2OC1lNjExM2YwN2ZkYmEucGRm"
+    },
+    {
+      "years": "2024",
+      "title": "內政部戶政司《113年人口統計年刊》",
+      "table": "表20：各縣市鄉鎮市區人口粗出生率、育齡婦女一般生育率、年齡別生育率及總生育率",
+      "url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_113.pdf"
+    },
+    {
+      "years": "2025",
+      "title": "內政部戶政司《114年人口統計年刊》",
+      "table": "表20：各縣市鄉鎮市區人口粗出生率、育齡婦女一般生育率、年齡別生育率及總生育率",
+      "url": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_114.pdf"
+    }
+  ],
+  "qualityNotes": [
+    "雲林縣 2024 年 TFR 為 1.760，2025 年為 1.140；官方表列值照錄。2024 年相較 2023 年變動幅度特別大，建議回查原表及年齡別生育率後再作研究解釋。",
+    "連江縣 2025 年亦有較大年度變動，已加註檢核提示。檢核提示只表示應回查，不代表官方數值錯誤。",
+    "本資料為縣市層級 TFR，不含 ASFR 原始分子、分母；不能據此推算鄉鎮層級 TFR，也不能將縣市 TFR 直接平均作為全臺值。"
+  ],
+  "links": {
+    "openData": "https://data.gov.tw/dataset/173962",
+    "yearbook2024": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_113.pdf",
+    "yearbook2025": "https://www.ris.gov.tw/documents/data/5/2/Demographic_Fact_Book_114.pdf"
+  }
+}
