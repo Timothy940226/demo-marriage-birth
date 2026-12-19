@@ -12,3 +12,30 @@ footer{margin-top:19px;padding:12px 0;font-size:11px;color:var(--muted);display:
 @media(max-width:850px){.shell{grid-template-columns:1fr}.sidebar{position:relative;height:auto;padding:10px 14px;flex-direction:row;align-items:center;gap:12px;overflow:auto}.brand{margin:0;flex-shrink:0}.brandmark{width:36px;height:36px;font-size:20px}.brand small,.side-bottom,.nav-label{display:none}.sidebar nav{display:flex;gap:4px;white-space:nowrap}.nav{font-size:12px;padding:9px 10px;margin:0}.nav span{display:none}.topbar{padding:0 17px;height:54px}.overview-grid{grid-template-columns:1fr 1fr}.game-hero{padding:20px}.game-modes{gap:7px}.mode-card{padding:9px}.mode-card small{font-size:10px}}
 @media(max-width:680px){.workspace{padding:16px 11px}.heading{align-items:start;flex-direction:column;gap:9px}.heading h1{font-size:27px}.topbar{padding:0 12px}.top-actions{gap:7px}.data-chip{display:none}.secondary{padding:8px 10px;font-size:12px}.controls{grid-template-columns:1fr 1fr;padding:13px;gap:11px}.year-play{grid-column:span 2}.overview-grid{grid-template-columns:1fr}.kpis{gap:7px}.kpi{padding:10px 9px}.kpi>span{font-size:11px}.kpi-value{font-size:23px}.kpi>div:last-child{font-size:10px}.maparea{min-height:300px}.padded{padding:15px}.padded .cardhead{flex-direction:column}.padded .cardhead select{width:100%}footer{flex-direction:column}.game-hero{grid-template-columns:1fr;padding:18px;gap:12px}.hero-copy h2{font-size:29px}.passport{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;padding:11px 13px}.passport-top{grid-row:span 2;margin:0}.passport-row{margin:0}.passport-button{grid-column:span 2;margin-top:3px}.xp-track{margin:1px 0 5px}.game-modes{grid-template-columns:1fr 1fr;gap:7px}.mode-card{padding:9px;min-height:60px}.mode-card small{font-size:11px}.play-area{grid-template-columns:1fr}.mission-panel{order:0;padding:17px}.game-map-panel{order:1;border-right:0;border-top:1px solid #ffffff20;min-height:0}.game-map-panel svg{max-height:290px;min-height:240px}.game-top{gap:8px;padding:10px}.round-stat{min-width:55px;padding-left:8px}.round-stat strong{font-size:16px}.game-top .game-outline{font-size:11px;padding:7px}.round-pips i{width:14px}.mission-panel h3{font-size:22px}.passport-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.source-item{grid-template-columns:1fr;gap:4px}.end-stats{gap:18px}.game-footer{align-items:flex-start}.game-footer button{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* v0.6 dual-metric CMR additions */
+.data-chip{white-space:nowrap}
+.game-modes{grid-template-columns:repeat(5,minmax(0,1fr))}
+.play-area.cmr-mode{grid-template-columns:minmax(0,1fr)}
+.play-area.cmr-mode .mission-panel{max-width:980px;width:100%;margin:0 auto}
+.game-map-panel[hidden]{display:none!important}
+.cmr-head{margin-bottom:18px}
+.cmr-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:18px;margin-bottom:16px}
+.cmr-controls label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.cmr-controls select{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff;color:var(--ink);font:inherit}
+.cmr-kpis{margin-bottom:16px}
+.cmr-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.cmr-grid .card{min-width:0}
+.cmr-grid .big-chart{min-height:250px}
+.cmr-ranking{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.cmr-rank-row{display:grid;grid-template-columns:32px minmax(70px,.65fr) minmax(70px,1fr) 62px;align-items:center;gap:8px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--ink);min-width:0}
+.cmr-rank-row:hover,.cmr-rank-row.active{border-color:#8eb49c;background:#f0f6f1}
+.cmr-rank-no{font:700 11px "DM Mono",monospace;color:#87978d}
+.cmr-rank-name{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmr-rank-row .bar-track{height:7px;background:#edf1ed;border-radius:5px;overflow:hidden}
+.cmr-rank-row .bar-fill{display:block;height:100%;border-radius:5px}
+.cmr-rank-row .rank-value{font:700 11px "DM Mono",monospace;text-align:right}
+#cmrMonthTable td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:1000px){.game-modes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.cmr-grid{grid-template-columns:1fr}.cmr-controls{grid-template-columns:1fr}.cmr-ranking{grid-template-columns:1fr}.game-modes{grid-template-columns:repeat(2,minmax(0,1fr))}}
