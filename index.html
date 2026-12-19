@@ -23,7 +23,7 @@
     </nav>
     <div class="side-bottom">
       <div class="side-note">臺灣婚育研究<br><small>Marriage &amp; Fertility Geography</small></div>
-      <span class="version">雙指標真實資料版 · v0.6</span>
+      <span class="version">雙指標真實資料版 · v0.6.1</span>
     </div>
   </aside>
 
@@ -109,14 +109,16 @@
       <!-- SPATIAL OVERVIEW -->
       <section id="overview" class="tab" hidden>
         <div class="controls card">
+          <div><label for="overviewMetric">觀察指標</label><select id="overviewMetric"><option value="tfr">總生育率 TFR（縣市／年）</option><option value="cmr">粗結婚率 CMR（鄉鎮／月）</option></select></div>
           <div><label for="overviewYear">觀測年份</label><select id="overviewYear"></select></div>
           <div><label for="countySelect">選擇縣市</label><select id="countySelect"></select></div>
+          <div id="overviewCmrTownControl" hidden><label for="overviewCmrTownSelect">選擇鄉鎮市區</label><select id="overviewCmrTownSelect"></select></div>
           <div class="year-play"><label>時間播放</label><button id="playYears" class="play-button">▶ 播放年度變化</button></div>
         </div>
         <div class="kpis">
-          <div class="card kpi"><span>縣市總生育率</span><div class="kpi-value" id="kpiTfr">—</div><div id="kpiCounty">—</div></div>
-          <div class="card kpi"><span>相較 2019 年變化</span><div class="kpi-value" id="kpiChange">—</div><div>同一縣市的相對變化</div></div>
-          <div class="card kpi"><span>全臺總生育率</span><div class="kpi-value" id="kpiNational">—</div><div id="kpiGap">—</div></div>
+          <div class="card kpi"><span id="kpiMetricTitle">縣市總生育率</span><div class="kpi-value" id="kpiTfr">—</div><div id="kpiCounty">—</div></div>
+          <div class="card kpi"><span id="kpiChangeTitle">相較 2019 年變化</span><div class="kpi-value" id="kpiChange">—</div><div id="kpiChangeNote">同一縣市的相對變化</div></div>
+          <div class="card kpi"><span id="kpiThirdTitle">全臺總生育率</span><div class="kpi-value" id="kpiNational">—</div><div id="kpiGap">—</div></div>
         </div>
         <div class="overview-grid">
           <article class="card map-card">
@@ -129,8 +131,26 @@
             <article class="card rank-card"><div class="cardhead"><div><h2>縣市排名</h2><p id="rankingSubtitle">依當年度總生育率由高至低排列</p></div></div><div id="rankList" class="rank-list"></div></article>
           </div>
         </div>
-      </section>
 
+        <section id="cmrOverviewPanel" class="card padded" hidden>
+          <div class="cardhead"><div><h2 id="overviewCmrTitle">鄉鎮粗結婚率空間差異</h2><p>依選取縣市呈現鄉鎮年度平均月粗結婚率；不將鄉鎮率簡單平均成縣市率。</p></div><span class="tag">CMR 2016–2025</span></div>
+          <div class="cmr-grid overview-cmr-grid">
+            <article class="card padded">
+              <div class="cardhead"><div><h2 id="overviewCmrTrendTitle">鄉鎮長期變化</h2><p>2016–2025 年各年度 12 個月月率的算術平均。</p></div></div>
+              <div id="overviewCmrTrendChart" class="big-chart"></div>
+            </article>
+            <article class="card padded">
+              <div class="cardhead"><div><h2 id="overviewCmrMonthTitle">年度月變化</h2><p>所選鄉鎮 1–12 月粗結婚率。</p></div></div>
+              <div id="overviewCmrMonthChart" class="big-chart"></div>
+            </article>
+          </div>
+          <article class="card padded">
+            <div class="cardhead"><div><h2 id="overviewCmrRankingTitle">縣內鄉鎮比較</h2><p>依年度平均月粗結婚率排序；點選可切換鄉鎮。</p></div></div>
+            <div id="overviewCmrRanking" class="cmr-ranking"></div>
+          </article>
+          <div class="notice">CMR 此處呈現鄉鎮層級原始月粗結婚率及其年度月率平均，不推算縣市整體粗結婚率。若要計算縣市年度 CMR，仍須有全年結婚對數與相同期間人口分母。</div>
+        </section>
+      </section>
 
       <!-- TOWNSHIP MONTHLY CRUDE MARRIAGE RATE -->
       <section id="cmr" class="tab" hidden>
@@ -177,28 +197,34 @@
       <!-- COMPARISON -->
       <section id="compare" class="tab" hidden>
         <article class="card padded">
-          <div class="cardhead"><div><h2>縣市時間軌跡比較</h2><p>選擇最多四個縣市，觀察總生育率的時間變化。</p></div><select id="compareYear" aria-label="比較表年份"></select></div>
+          <div class="cardhead"><div><h2 id="compareHeading">地區時間軌跡比較</h2><p id="compareDescription">選擇最多四個地區，觀察人口指標的時間變化。</p></div></div>
+          <div class="compare-controls">
+            <div><label for="compareMetric">比較指標</label><select id="compareMetric"><option value="tfr">總生育率 TFR（縣市／年）</option><option value="cmr">粗結婚率 CMR（鄉鎮／年平均月率）</option></select></div>
+            <div id="compareCmrCountyControl" hidden><label for="compareCmrCounty">CMR 縣市範圍</label><select id="compareCmrCounty"></select></div>
+            <div><label for="compareYear">明細年份</label><select id="compareYear" aria-label="比較表年份"></select></div>
+          </div>
           <div id="countyChecks" class="checkset"></div>
+          <div id="townChecks" class="checkset" hidden></div>
           <div id="compareChart" class="big-chart"></div>
           <div id="compareLegend" class="compare-legend"></div>
         </article>
         <article class="card padded">
-          <div class="cardhead"><div><h2 id="compareTableTitle">年度縣市明細</h2><p>可點選縣市名稱，回到空間總覽。</p></div></div>
-          <div class="tablewrap"><table><thead><tr><th>排名</th><th>縣市</th><th>總生育率</th><th>較前一年變化</th></tr></thead><tbody id="compareTable"></tbody></table></div>
+          <div class="cardhead"><div><h2 id="compareTableTitle">年度地區明細</h2><p id="compareTableDescription">可點選地區名稱，查看其時間變化。</p></div></div>
+          <div class="tablewrap"><table><thead id="compareTableHead"><tr><th>排名</th><th>縣市</th><th>總生育率</th><th>較前一年變化</th></tr></thead><tbody id="compareTable"></tbody></table></div>
         </article>
       </section>
 
       <!-- PERIOD DIFFERENCE -->
       <section id="impact" class="tab" hidden>
         <article class="card padded">
-          <div class="cardhead"><div><h2>疫情前後的總生育率差異</h2><p>比較各縣市 2015–2019 與 2020–2025 年的期間平均。</p></div></div>
+          <div class="cardhead"><div><h2 id="impactHeading">疫情前後的婚育指標差異</h2><p id="impactDescription">切換 TFR 或 CMR，比較疫情前後的描述性期間平均差異。</p></div><select id="impactMetric" aria-label="疫情前後比較指標"><option value="tfr">總生育率 TFR（縣市）</option><option value="cmr">粗結婚率 CMR（鄉鎮）</option></select></div>
           <div class="notice">這裡呈現的是描述性期間差異。2020 年後的變化不能直接視為 COVID-19 的因果效果，仍可能同時受到長期趨勢、人口組成、婚育時程及其他社會經濟因素影響。</div>
           <div id="impactPlot" class="big-chart"></div>
           <p class="muted small">每個點代表一個縣市。點位高於對角線代表疫情後期間平均高於疫情前期間平均；低於對角線則相反。點選可查看該縣市。</p>
         </article>
         <article class="card padded">
-          <div class="cardhead"><div><h2>各縣市期間平均差異</h2><p>後期平均減去前期平均，單位為名子女／婦女。</p></div></div>
-          <div class="tablewrap"><table><thead><tr><th>縣市</th><th>2015–2019 平均</th><th>2020–2025 平均</th><th>差值</th></tr></thead><tbody id="impactTable"></tbody></table></div>
+          <div class="cardhead"><div><h2 id="impactTableTitle">各縣市期間平均差異</h2><p id="impactTableDescription">後期平均減去前期平均。</p></div></div>
+          <div class="tablewrap"><table><thead id="impactTableHead"><tr><th>縣市</th><th>2015–2019 平均</th><th>2020–2025 平均</th><th>差值</th></tr></thead><tbody id="impactTable"></tbody></table></div>
         </article>
       </section>
 
@@ -226,7 +252,7 @@
         </article>
       </section>
 
-      <footer><span>WENLAB Marriage &amp; Birth · 人口地理研究互動平台</span><span>雙指標真實資料版 v0.6 · TFR 2015–2025 / CMR 2016–2025</span></footer>
+      <footer><span>WENLAB Marriage &amp; Birth · 人口地理研究互動平台</span><span>雙指標真實資料版 v0.6.1 · TFR 2015–2025 / CMR 2016–2025</span></footer>
     </div>
   </main>
 </div>
