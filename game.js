@@ -24,7 +24,7 @@
  function makeMapQuestion(){
   let entries=[];for(const y of yearList){for(const m of ["tfr","marriage_rate","shock"]){const rows=shuffle(names.map(c=>({county:c,value:val(rec(c,y),m)})).filter(x=>finite(x.value)));let seen=new Set(),distinct=rows.filter(x=>{const k=x.value.toFixed(2);if(seen.has(k))return false;seen.add(k);return true});if(distinct.length>=2)entries.push({year:y,metric:m,candidates:distinct.slice(0,4)})}}
   if(!entries.length)return null;
-  let item=pick(entries),correct=[...item.candidates].sort((a,b)=>b.value-a.value)[0],low=[...item.candidates].sort((a,b)=>a.value-b.value)[0];return {type:"map",...item,correct:correct.county,low:low.county,hint:low.county+"的"+metadata[item.metric].name+"為 "+displayValue(low.value,item.metric)+"，不是最高的選項。",key:"map-"+item.year+"-"+item.metric+"-"+item.candidates.map(x=>x.county).sort().join("|")};
+  let item=pick(entries),correct=[...item.candidates].sort((a,b)=>b.value-a.value)[0],low=[...item.candidates].sort((a,b)=>a.value-b.value)[0];return {type:"map",...item,correct:correct.county,low:low.county,hint:"已排除 "+low.county+"。"+item.year+" 年"+metadata[item.metric].name+"為 "+displayValue(low.value,item.metric)+"。",key:"map-"+item.year+"-"+item.metric+"-"+item.candidates.map(x=>x.county).sort().join("|")};
  }
  function makeDuelQuestion(){
   if(yearList.length<2)return null;
@@ -35,7 +35,7 @@
    const m=pick(["tfr","marriage_rate"]),rows=shuffle(both).map(c=>{const start=val(rec(c,y0),m),end=val(rec(c,y1),m);return {county:c,start,end,value:end-start}}).filter(x=>finite(x.start)&&finite(x.end));
    if(rows.length<2)continue;const a=rows[0],b=rows.slice(1).find(r=>Math.abs(r.value).toFixed(2)!==Math.abs(a.value).toFixed(2));if(!b)continue;
    const candidates=shuffle([a,b]),correct=candidates.reduce((w,r)=>Math.abs(w.value)>Math.abs(r.value)?w:r);
-   return {type:"duel",metric:m,year:y1,y0,y1,candidates,correct:correct.county,hint:candidates.map(r=>r.county+"："+displayValue(r.start,m)+" → "+displayValue(r.end,m)).join("；")+"。比較前後差值的絕對值。",key:"duel-"+y0+"-"+y1+"-"+m+"-"+candidates.map(x=>x.county).sort().join("|")};
+   return {type:"duel",metric:m,year:y1,y0,y1,candidates,correct:correct.county,hint:"已顯示兩個縣市的趨勢線（相同縱軸尺度）。比較前後差值的絕對值。",key:"duel-"+y0+"-"+y1+"-"+m+"-"+candidates.map(x=>x.county).sort().join("|")};
   }return null;
  }
  function makeForecastQuestion(){
@@ -67,7 +67,7 @@
   if(!q){setText("missionType","缺少可用資料");setText("missionWorth","");setText("missionQuestion","目前無法產生讀圖任務");setText("missionDescription","此資料集未滿足所選任務的資料需求。試試其他任務模式，或匯入包含更多縣市與年份的 CSV 資料。");$("hintBtn").hidden=true;drawGameMap();return}
   setText("missionType",modeNames[q.type]);setText("missionWorth",game.hint?"+80 XP 起":"+100 XP 起");
   if(q.type==="map"){setText("missionQuestion",q.year+" 年，哪個縣市的"+metadata[q.metric].name+"最高？");setText("missionDescription","觀察任務地圖的色階，在標示的候選縣市中選出最高者。");renderChoices(q)}
-  if(q.type==="duel"){setText("missionQuestion",q.y0+"–"+q.y1+" 年，哪個縣市的"+metadata[q.metric].name+"變動幅度更大？");setText("missionDescription","比較兩條相同尺度的趨勢線，選出前後差值的絕對值較大者。");renderDuel(q);renderChoices(q)}
+  if(q.type==="duel"){setText("missionQuestion",q.y0+"–"+q.y1+" 年，哪個縣市的"+metadata[q.metric].name+"變動幅度更大？");setText("missionDescription",game.hint||game.locked?"比較兩條相同尺度的趨勢線，選出前後差值的絕對值較大者。":"先憑判斷選擇縣市；按下提示才會顯示趨勢線。");if(game.hint||game.locked)renderDuel(q);renderChoices(q)}
   if(q.type==="forecast"){setText("missionQuestion","你能猜中 "+q.county+" "+q.year+" 年的總生育率嗎？");setText("missionDescription","觀察已知年份的趨勢，再用滑桿推測隱藏年份；相對誤差不超過 10% 就算答對。");renderForecast(q)}
   if(game.hint){$("hintPanel").hidden=false;setText("hintPanel",q.hint);$("hintBtn").disabled=true}
   if(game.locked)showResult(q);
@@ -76,13 +76,14 @@
  function renderChoices(q){
   const box=$("answerOptions");
   q.candidates.forEach((c,i)=>{
+   if(q.type==="map"&&game.hint&&!game.locked&&c.county===q.low)return;
    const b=document.createElement("button"),l=document.createElement("span"),n=document.createElement("span"),v=document.createElement("span");b.className="answer-btn";l.className="answer-letter";l.textContent=letters[i];n.className="answer-name";n.textContent=c.county;v.className="answer-value";
    if(game.locked){b.disabled=true;l.textContent=c.county===q.correct?"✓":c.county===game.choice?"×":letters[i];if(c.county===q.correct)b.classList.add("right");else if(c.county===game.choice)b.classList.add("incorrect");v.textContent=q.type==="duel"?changeValue(c.value,q.metric):displayValue(c.value,q.metric)}
    else b.onclick=()=>submitChoice(c.county);
    b.append(l,n,v);box.append(b);
   });
  }
- function submitChoice(c){if(game.locked||!game.q||game.q.type==="forecast"||!game.q.candidates.some(x=>x.county===c))return;game.choice=c;game.resultCounty=game.q.correct;finishQuestion(c===game.q.correct)}
+ function submitChoice(c){if(game.locked||!game.q||game.q.type==="forecast"||(game.q.type==="map"&&game.hint&&game.q.low===c)||!game.q.candidates.some(x=>x.county===c))return;game.choice=c;game.resultCounty=game.q.correct;finishQuestion(c===game.q.correct)}
  function submitForecast(){if(game.locked||game.q?.type!=="forecast")return;game.resultCounty=game.q.county;let error=relativeError(game.guess,game.q.actual);finishQuestion(error<=game.q.tolerance+1e-8)}
  function finishQuestion(correct){game.locked=true;game.correct=correct;game.history.push(correct);game.streak=correct?game.streak+1:0;game.bestStreak=Math.max(game.streak,game.bestStreak);game.earned=correct?100-(game.hint?20:0)+Math.min(40,(game.streak-1)*10):0;game.score+=game.earned;passport.xp+=game.earned;if(correct)unlock(game.resultCounty);savePassport();renderGame();}
  function showResult(q){
@@ -93,9 +94,9 @@
   let b=document.createElement("strong");b.textContent=game.correct?"答對了！ +"+game.earned+" XP":"再接再厲！";if(game.correct&&game.streak>1)b.textContent+=" · "+game.streak+" 連勝";res.replaceChildren(b,document.createTextNode(message));$("hintBtn").hidden=true;$("nextRound").hidden=false;setText("nextRound",game.round===totalRounds-1?"查看任務成果":"下一回合");$("inspectResult").hidden=false;
  }
  function renderDuel(q){
-  const box=document.createElement("div");box.className="duel-visual";let vals=q.candidates.flatMap(c=>[c.start,c.end]),lo=Math.min(...vals),hi=Math.max(...vals),pad=(hi-lo||.1)*.2;lo-=pad;hi+=pad;const py=v=>18+(hi-v)/(hi-lo)*65;
+  const box=document.createElement("div");box.className="duel-visual";const histories=q.candidates.map(c=>yearList.filter(y=>y>=q.y0&&y<=q.y1).map(year=>({year,value:val(rec(c.county,year),q.metric)})));let vals=histories.flatMap(h=>h.map(r=>r.value)).filter(finite),lo=Math.min(...vals),hi=Math.max(...vals),pad=(hi-lo||.1)*.2;lo-=pad;hi+=pad;const py=v=>18+(hi-v)/(hi-lo)*65;
   q.candidates.forEach((c,i)=>{const cell=document.createElement("div");cell.className="duel-cell";let label=document.createElement("b");label.textContent=letters[i]+" · "+c.county;cell.append(label);const svg=svgEl("svg",{viewBox:"0 0 150 113",role:"img","aria-label":c.county+" 前後變化趨勢"});for(let t=0;t<=3;t++){let y=18+t*65/3;add(svg,"line",{x1:13,x2:137,y1:y,y2:y,class:"mini-grid"})}
-   add(svg,"line",{x1:23,x2:127,y1:py(c.start),y2:py(c.end),class:"mini-line"});for(const [x,v,yr] of [[23,c.start,q.y0],[127,c.end,q.y1]]){add(svg,"circle",{cx:x,cy:py(v),r:4,class:"mini-point"});add(svg,"text",{x,y:104,"text-anchor":"middle",class:"mini-text"},yr);if(game.locked||game.hint)add(svg,"text",{x,y:py(v)-8,"text-anchor":"middle",class:"mini-text"},v.toFixed(2));}cell.append(svg);box.append(cell)})
+   let d="",prior=false;for(const r of histories[i]){if(!finite(r.value)){prior=false;continue}const px=23+(r.year-q.y0)/(q.y1-q.y0)*104;d+=(prior?"L":"M")+px+" "+py(r.value)+" ";prior=true}add(svg,"path",{d,class:"mini-line",fill:"none"});for(const [x,v,yr] of [[23,c.start,q.y0],[127,c.end,q.y1]]){add(svg,"circle",{cx:x,cy:py(v),r:4,class:"mini-point"});add(svg,"text",{x,y:104,"text-anchor":"middle",class:"mini-text"},yr);if(game.locked)add(svg,"text",{x,y:py(v)-8,"text-anchor":"middle",class:"mini-text"},v.toFixed(2));}cell.append(svg);box.append(cell)})
   $("missionVisual").append(box);
  }
  function renderForecast(q){
@@ -113,7 +114,7 @@
   for(const [x,y,w,h,l] of [[12,203,145,105,"連江"],[12,310,145,110,"澎湖"],[12,422,145,95,"金門"]]){add(ins,"rect",{x,y,width:w,height:h,rx:7,class:"game-inset"});add(ins,"text",{x:x+7,y:y+h-8,class:"game-inset-label"},l+"分圖")}
   if(!q){setText("gameMapTitle","待載入資料");setText("gameMapYear","—");setText("gameMapLegend","請匯入資料後開始探索。");return}
   setText("gameMapYear",q.type==="duel"?q.y0+"–"+q.y1:q.year);setText("gameMapTitle",q.type==="map"?metadata[q.metric].name+"地圖":q.type==="duel"?"對決區域":"預測區域");
-  const selected=new Map(q.candidates.map((c,i)=>[c.county,{...c,i}]));
+  const selected=new Map(q.candidates.map((c,i)=>[c.county,{...c,i}]).filter(([c])=>!(q.type==="map"&&game.hint&&!game.locked&&c===q.low)));
   for(const f of geography){let candidate=selected.get(f.name);let cls="game-region"+(candidate?" candidate":"");if(game.locked&&q.type!=="forecast"){if(f.name===q.correct)cls+=" correct-region";else if(f.name===game.choice)cls+=" wrong-region";}
    const path=add(regions,"path",{d:f.path,class:cls,"data-county":f.name});
    if(candidate){path.style.fill=q.type==="map"?color(candidate.value,q.metric):q.type==="duel"?(candidate.i===0?"#84a96e":"#daac70"):"#86cda1";if(!game.locked&&q.type!=="forecast"){path.setAttribute("tabindex","0");path.setAttribute("role","button");path.setAttribute("aria-label",f.name);path.onclick=()=>submitChoice(f.name);path.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();submitChoice(f.name)}}}}
