@@ -209,14 +209,14 @@ function researchQuestion(mode,metric){
 }
 function pGameVisual(q){
  if(q.type==="change"){
-  $("missionType").textContent="婚姻變遷";$("missionQuestion").textContent=P_PERIODS[q.period]+"，哪個鄉鎮的"+q.metricLabel+"最低？";$("missionDescription").textContent=q.metric==="change_gap"?"比較 FMR 變化率減 CMR 變化率，負值代表初婚率變化相對較低。":"找出相對變化率最低的鄉鎮，負值代表下降。";
+  $("missionType").textContent="婚姻變遷";$("missionQuestion").textContent=P_PERIODS[q.period]+"，哪個鄉鎮的"+q.metricLabel+"最低？";$("missionDescription").textContent=q.metric==="change_gap"?"比較 FMR 變化率減 CMR 變化率，負值代表初婚率變化相對較低。按提示可查看數值線索。":"找出相對變化率最低的鄉鎮，負值代表下降。按提示可查看數值線索。";
  }else if(q.type==="density"){
-  $("missionType").textContent="城鄉對決";$("missionQuestion").textContent=P_PERIODS[q.period]+"，哪組的"+q.metricLabel+"平均值最低？";$("missionDescription").textContent="比較研究中低、中、高三種人口密度組別的鄉鎮平均。";
+  $("missionType").textContent="城鄉對決";$("missionQuestion").textContent=P_PERIODS[q.period]+"，哪組的"+q.metricLabel+"平均值最低？";$("missionDescription").textContent="比較研究中低、中、高三種人口密度組別的鄉鎮平均。按提示可查看比較圖表。";
  }else{
   $("missionType").textContent="空間偵探";$("missionQuestion").textContent=q.question;$("missionDescription").textContent=q.description;
   if(q.key==="spatial-hh"){const grid=document.createElement("div");grid.className="spatial-demo";for(let i=0;i<9;i++){const cell=document.createElement("span");cell.textContent=i===4?"本地：高":"高";if(i===4)cell.className="focus";grid.append(cell)}$("missionVisual").append(grid)}
  }
- if(!game.locked&&q.type==="change"){
+ if(!game.locked&&game.hint&&q.type==="change"){
   const yearsByPeriod={Pre:[2016,2017,2018,2019],During:[2020,2021,2022],Post:[2023,2024,2025]};
   const parts=q.period.split("–"),grid=document.createElement("div");grid.className="mission-reveal";
   for(const c of q.candidates){const t=pTownsByCode.get(c.id),cell=document.createElement("div"),title=document.createElement("b"),values=document.createElement("span");title.textContent=c.label;
@@ -225,7 +225,7 @@ function pGameVisual(q){
    cell.append(title,values);grid.append(cell)
   }$("missionVisual").append(grid);
   const clue=document.createElement("p");clue.className="forecast-slider-note";clue.textContent=q.metric==="change_gap"?"請將 FMR 變化率減去 CMR 變化率。":"變化率 =（後一期平均 − 前一期平均）÷ 前一期平均 × 100%。";$("missionVisual").append(clue);
- }else if(!game.locked&&q.type==="density"){pBarChart($("missionVisual"),[...q.candidates].sort((a,b)=>["Low","Medium","High"].indexOf(a.id)-["Low","Medium","High"].indexOf(b.id)).map(c=>({label:c.label,value:c.value})),q.unit)}
+ }else if(!game.locked&&game.hint&&q.type==="density"){pBarChart($("missionVisual"),[...q.candidates].sort((a,b)=>["Low","Medium","High"].indexOf(a.id)-["Low","Medium","High"].indexOf(b.id)).map(c=>({label:c.label,value:c.value})),q.unit)}
  if(game.locked&&q.type!=="spatial"){
   const grid=document.createElement("div");grid.className="mission-reveal";[...q.candidates].sort((a,b)=>a.value-b.value).forEach(c=>{const row=document.createElement("div");row.textContent=c.label+"："+signed(c.value,2)+" "+q.unit;if(c.id===q.correct)row.className="answer-mark";grid.append(row)});$("missionVisual").append(grid)
  }
