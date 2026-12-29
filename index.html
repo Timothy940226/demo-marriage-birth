@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="以臺灣總生育率與鄉鎮月粗結婚率真實資料探索婚育變遷。">
+  <meta name="description" content="以臺灣人口資料與年度婚姻研究結果探索婚育變遷。">
   <meta name="theme-color" content="#173b32">
   <title>臺灣婚育地理觀測站｜WENLAB</title>
   <link rel="stylesheet" href="./style.css">
@@ -11,10 +11,11 @@
 <body>
 <div class="shell">
   <aside class="sidebar">
-    <a class="brand" href="#adventure" id="brandHome"><span class="brandmark">W</span><span><b>WENLAB</b><small>人口地理研究</small></span></a>
+    <a class="brand" href="#research" id="brandHome"><span class="brandmark">W</span><span><b>WENLAB</b><small>人口地理研究</small></span></a>
     <div class="nav-label">研究探索</div>
     <nav aria-label="主要導覽">
-      <button class="nav active" data-tab="adventure"><span>✦</span>探索任務</button>
+      <button class="nav active" data-tab="research"><span>◈</span>婚姻研究成果</button>
+      <button class="nav" data-tab="adventure"><span>✦</span>探索任務</button>
       <button class="nav" data-tab="overview"><span>◫</span>空間總覽</button>
       <button class="nav" data-tab="compare"><span>⌁</span>地區比較</button>
       <button class="nav" data-tab="impact"><span>◉</span>疫情前後</button>
@@ -22,27 +23,98 @@
     </nav>
     <div class="side-bottom">
       <div class="side-note">臺灣婚育研究<br><small>Marriage &amp; Fertility Geography</small></div>
-      <span class="version">雙指標整合版 · v0.7.1</span>
+      <span class="version">婚姻研究版 · v0.8.0</span>
     </div>
   </aside>
 
   <main>
     <header class="topbar">
-      <div class="crumb">WENLAB / <span id="crumb">探索任務</span></div>
+      <div class="crumb">WENLAB / <span id="crumb">婚姻研究成果</span></div>
       <div class="top-actions">
-        <span class="data-chip"><i></i>官方統計資料</span>
-        <button id="downloadCsv" class="secondary">下載 TFR CSV</button>
+        <span class="data-chip"><i></i>官方資料・研究分析</span>
+        <button id="downloadCsv" class="secondary" hidden>下載 TFR CSV</button><a id="researchDownload" class="secondary" href="./data/research/Marriage_Rate_Wide_Recalculated_2016_2025.csv" download style="text-decoration:none">下載婚姻率 CSV</a>
       </div>
     </header>
 
     <div class="workspace">
       <div class="heading">
-        <div><p class="eyebrow">TAIWAN DEMOGRAPHIC OBSERVATORY</p><h1>臺灣婚育地理觀測站</h1><p class="subtitle">結合總生育率與粗結婚率，從時間與空間理解臺灣婚育變遷。</p></div>
+        <div><p class="eyebrow">TAIWAN DEMOGRAPHIC OBSERVATORY</p><h1>臺灣婚育地理觀測站</h1><p class="subtitle">結合生育率、粗結婚率與初婚率，從時間與空間理解臺灣婚育變遷。</p></div>
         <span id="dataStatus" class="status">載入官方資料中…</span>
       </div>
 
+            <!-- Research results: annual township rates and pandemic comparisons -->
+      <section id="research" class="tab">
+        <div class="research-hero">
+          <div><p class="mission-eyebrow">WENLAB / MARRIAGE GEOGRAPHY</p><h2>疫情下，臺灣各地的婚姻變遷</h2><p>由年度粗結婚率與初婚率出發，檢視不同鄉鎮的變化幅度、空間格局與人口密度差異。</p></div>
+          <div class="research-meta"><strong>368</strong><span>鄉鎮市區</span><strong>2016–2025</strong><span>年度研究資料</span></div>
+        </div>
+        <div class="research-periods"><div><b>疫情前</b><span>2016–2019</span></div><div class="pandemic"><b>疫情中</b><span>2020–2022</span></div><div><b>疫情後</b><span>2023–2025</span></div></div>
+        <div class="research-tabs" role="tablist" aria-label="婚姻研究結果">
+          <button class="research-sub active" data-research="change" role="tab" aria-selected="true">期間變化</button>
+          <button class="research-sub" data-research="annual" role="tab" aria-selected="false">鄉鎮年度趨勢</button>
+          <button class="research-sub" data-research="spatial" role="tab" aria-selected="false">空間自相關</button>
+          <button class="research-sub" data-research="density" role="tab" aria-selected="false">人口密度差異</button>
+          <button class="research-sub" data-research="methods" role="tab" aria-selected="false">研究方法與資料</button>
+        </div>
+        <p id="researchStatus" class="notice" role="status">載入研究資料中…</p>
+        <div class="research-panel" data-panel="change">
+          <article class="card padded">
+            <div class="cardhead"><div><h2>初婚率下降是否更明顯？</h2><p>368 個鄉鎮期間相對變化率的未加權平均；FMR − CMR 為變化率的百分點差。</p></div></div>
+            <div class="rcontrols"><div><label for="rPeriod">比較期間</label><select id="rPeriod"><option value="During–Pre">疫情中 vs. 疫情前</option><option value="Post–During">疫情後 vs. 疫情中</option><option value="Post–Pre" selected>疫情後 vs. 疫情前</option></select></div></div>
+            <div id="rPairedKpis" class="research-kpis"></div>
+            <div id="rPairedNote" class="r-callout"></div>
+            <div class="tablewrap"><table><thead><tr><th>比較期間</th><th>CMR (%)</th><th>FMR (%)</th><th>差 (pp)</th><th>95% CI (pp)</th><th>t</th><th>p</th><th>d<sub>z</sub></th></tr></thead><tbody id="rPairedTable"></tbody></table></div>
+            <p class="small muted">配對差異使用縣市叢集穩健標準誤；資料來自 2026/12/29 的研究成果表。差異不能視為疫情的因果效果。</p>
+          </article>
+          <div class="rgrid">
+            <article class="card padded">
+              <div class="cardhead"><div><h2>各鄉鎮的變化幅度</h2><p>每個點代表一個鄉鎮。對角線下方代表 FMR 變化低於 CMR；點選查看鄉鎮。</p></div></div>
+              <div class="rcontrols two"><div><label for="rCounty">縣市篩選</label><select id="rCounty"></select></div><div><label for="rGroup">密度組別</label><select id="rGroup"><option value="">全部</option><option value="Low">低密度</option><option value="Medium">中密度</option><option value="High">高密度</option></select></div></div>
+              <div id="rScatter" class="rchart"></div><div class="rlegend"><span><i style="background:#3b82a2"></i>低密度</span><span><i style="background:#bd9a57"></i>中密度</span><span><i style="background:#28765e"></i>高密度</span></div>
+              <div id="rSelectedTown" class="r-callout" aria-live="polite"></div>
+              <button class="secondary" id="rGoAnnual">查看此鄉鎮年度趨勢</button>
+            </article>
+            <article class="card padded">
+              <div class="cardhead"><div><h2>鄉鎮排序</h2><p>與散點圖同步，可依不同變化率排序。</p></div></div>
+              <div class="rcontrols"><div><label for="rSort">排序方式（由低到高）</label><select id="rSort"><option value="FMR_CMR_Gap">FMR − CMR (pp)</option><option value="CMR">CMR (%)</option><option value="Total_FMR">FMR (%)</option></select></div></div>
+              <div class="r-tablescroll"><table><thead><tr><th>鄉鎮</th><th>CMR %</th><th>FMR %</th><th>差 pp</th></tr></thead><tbody id="rTownRows"></tbody></table></div>
+              <p class="small muted" id="rCount"></p>
+            </article>
+          </div>
+          <article class="card padded"><div class="cardhead"><div><h2>變遷的空間分布</h2><p>原始研究地圖：三組期間比較 × CMR、FMR 與兩者差值。紅色為負向變化，藍色為正向變化；差值的單位為 pp。</p></div></div><a class="rfigure" href="./data/research/difference.webp" target="_blank" rel="noopener"><img src="./data/research/difference.webp" alt="CMR、FMR 和差值的三期空間比較矩陣" loading="lazy"></a><p class="small muted">點擊圖面可在新分頁檢視原始研究圖。此處保留正式圖件，不以縣市地圖冒充鄉鎮邊界。</p></article>
+        </div>
+        <div class="research-panel" data-panel="annual" hidden>
+          <article class="card padded"><div class="cardhead"><div><h2>鄉鎮年度婚姻率</h2><p>使用重新計算後的年度資料（非舊版月粗結婚率的算術平均）。</p></div></div>
+          <div class="rcontrols three"><div><label for="rAnnualCounty">縣市</label><select id="rAnnualCounty"></select></div><div><label for="rAnnualTown">鄉鎮</label><select id="rAnnualTown"></select></div><div><label for="rAnnualMetric">觀察指標</label><select id="rAnnualMetric"><option value="CMR">年度 CMR</option><option value="Total_FMR" selected>總 FMR</option><option value="Male_FMR">男性 FMR</option><option value="Female_FMR">女性 FMR</option></select></div></div>
+          <div class="rcontrols rrange"><div><label for="rAnnualYear">觀測年份：<strong id="rYearLabel">2025</strong></label><input id="rAnnualYear" type="range" min="2016" max="2025" step="1" value="2025"></div></div>
+          <div id="rAnnualKpis" class="research-kpis"></div><div id="rAnnualPlot" class="rchart"></div><div class="rlegend"><span><i style="background:#28765e"></i>所選鄉鎮</span><span><i style="background:#9a7146"></i>368 鄉鎮未加權平均（非全臺官方率）</span></div><p id="rAnnualWarning" class="notice" hidden></p>
+          <div class="tablewrap"><table><thead><tr><th>年份</th><th>CMR (‰)</th><th>總 FMR (‰)</th><th>男性 FMR (‰)</th><th>女性 FMR (‰)</th></tr></thead><tbody id="rAnnualTable"></tbody></table></div>
+          </article>
+        </div>
+        <div class="research-panel" data-panel="spatial" hidden>
+          <article class="card padded"><div class="cardhead"><div><h2>Global Moran’s I｜空間相似性</h2><p>年度婚姻率在鄰近鄉鎮間的空間自相關。正值代表相近地區的數值較相似，不代表所有地方變化相同。</p></div><span class="tag">357 鄉鎮</span></div><a class="rfigure" href="./data/research/moran.webp" target="_blank" rel="noopener"><img src="./data/research/moran.webp" alt="Global Moran's I 趨勢圖，Queen 與 KNN k=6" loading="lazy"></a><p>Queen 鄰接與 KNN（k = 6）權重均有正向空間自相關；四個指標的時序不完全一致。原始圖採 99,999 次排列、列標準化權重及 Holm 校正。</p><div class="actions"><a class="secondary" href="./data/research/queen.webp" target="_blank" rel="noopener">Queen 統計表</a><a class="secondary" href="./data/research/knn.webp" target="_blank" rel="noopener">KNN 統計表</a></div></article>
+          <article class="card padded"><div class="cardhead"><div><h2>LISA｜區辨兩種空間問題</h2><p>婚姻率水準的聚落與 CMR/FMR 變化差的聚落，使用的是不同觀測量，不可混為一談。</p></div></div>
+          <div class="rcontrols"><div><label for="rSpatialFig">圖件切換</label><select id="rSpatialFig"><option value="lisaGap">變化差 FMR − CMR：校正前／後</option><option value="lisaRate">婚姻率水準：前、中、後三期</option><option value="lisaDistribution">三期 LISA 類型分布</option><option value="transition">三期聚落轉移矩陣</option><option value="rank">區域排名持續性</option></select></div></div>
+          <div id="rSpatialSummary"></div><a id="rSpatialLink" class="rfigure" href="./data/research/lisaGap.webp" target="_blank" rel="noopener"><img id="rSpatialImage" src="./data/research/lisaGap.webp" alt="LISA 變化差比較" loading="lazy"></a><p class="small muted">使用研究原圖，點擊可檢視完整解析度。</p></article>
+        </div>
+        <div class="research-panel" data-panel="density" hidden>
+          <article class="card padded"><div class="cardhead"><div><h2>人口密度與婚姻變化</h2><p>沿用研究輸出中的低、中、高密度分組（123／122／123 個鄉鎮）；未以網站自行重新分類。</p></div></div>
+          <div class="rcontrols two"><div><label for="rDensityPeriod">比較期間</label><select id="rDensityPeriod"><option value="During–Pre">疫情中 vs. 疫情前</option><option value="Post–During">疫情後 vs. 疫情中</option><option value="Post–Pre" selected>疫情後 vs. 疫情前</option></select></div><div><label for="rDensityMetric">觀察指標</label><select id="rDensityMetric"><option value="CMR">CMR 變化率 (%)</option><option value="Total_FMR">總 FMR 變化率 (%)</option><option value="Male_FMR">男性 FMR 變化率 (%)</option><option value="Female_FMR">女性 FMR 變化率 (%)</option><option value="FMR_CMR_Gap">FMR − CMR (pp)</option></select></div></div>
+          <div id="rDensityPlot" class="rchart"></div><div id="rDensityKpis" class="research-kpis"></div><div id="rDensityNote" class="r-callout"></div>
+          <p class="small muted">圖中為各組平均；高密度相對低密度的原始 95% CI、p 與校正 p 依輸出 CSV 呈現。這不是因果推論。</p>
+          <div class="tablewrap"><table><thead><tr><th>比較</th><th>指標</th><th>低</th><th>中</th><th>高</th><th>高−低</th><th>95% CI</th><th>原始 p</th><th>校正 p</th><th>整體校正 p</th></tr></thead><tbody id="rDensityTable"></tbody></table></div>
+          </article>
+        </div>
+        <div class="research-panel" data-panel="methods" hidden>
+          <article class="card padded"><div class="cardhead"><div><h2>指標、觀測值與研究尺度</h2></div></div>
+          <div class="r-method-list"><div><h3>CMR｜年度粗結婚率</h3><p>年度結婚對數 ÷ 年中人口 × 1,000。本專區以重新計算的年度 CMR 呈現，不同於舊探索功能的月率摘要。</p></div><div><h3>FMR｜初婚率</h3><p>按研究資料所使用的未婚人口分母整理總初婚率及男女初婚率，以千分率表示；沿用原資料，不由 CMR 推估。</p></div><div><h3>三期變化率與差值</h3><p>期間平均的相對變化率 = (後一期平均 − 前一期平均) ÷ 前一期平均 × 100%。FMR 與 CMR 變化率相減，結果單位為百分點（pp）。</p></div><div><h3>全球／局部空間自相關</h3><p>Global Moran's I 檢視整體空間相依；LISA 檢視單一位置及鄰地的高低聚落或空間離群。年度 Moran 使用 Queen 與 KNN (k=6)；局部研究圖使用 Queen 和 BH-FDR。最新研究圖採 99,999 次排列。年度及期間婚姻率空間檢定採 357 鄉鎮；整體期間比較採 368 鄉鎮。</p></div></div>
+          <div class="notice">研究進度版：描述性、配對差異及空間檢定不能直接視為疫情因果效果。人口密度分組的精確門檻需回查原分析設定；迴歸與因果推論尚未納入本版。年度資料中的零值照原檔顯示，是否為零事件或資料編碼仍需核對。</div>
+          <h3>研究資料下載</h3><div class="actions"><a class="secondary" href="./data/research/Marriage_Rate_Wide_Recalculated_2016_2025.csv" download>鄉鎮年度 CMR / FMR</a><a class="secondary" href="./data/research/Township_Density_Regression_Data.csv" download>鄉鎮期間變化及密度組別</a><a class="secondary" href="./data/research/Population_Density_Statistical_Tests.csv" download>人口密度統計檢定</a><a class="secondary" href="./data/research/paired.webp" target="_blank" rel="noopener">配對差異原始結果表</a></div><p class="small muted">研究資料與圖件來自 WENLAB 2026/12/29 已提供之研究輸出。既有空間總覽與遊戲保留原統計口徑。</p></article>
+        </div>
+      </section>
+
       <!-- EXPLORATION GAME -->
-      <section id="adventure" class="tab adventure">
+      <section id="adventure" class="tab adventure" hidden>
         <div class="game-hero">
           <div class="hero-copy">
             <div class="mission-eyebrow"><span class="signal"></span> WENLAB / FIELD EXPLORER</div>
@@ -208,7 +280,7 @@
         </article>
       </section>
 
-      <footer><span>WENLAB Marriage &amp; Birth · 人口地理研究互動平台</span><span>互動地圖與滑桿版 v0.7.1 · TFR 2015–2025 / CMR 2016–2025</span></footer>
+      <footer><span>WENLAB Marriage &amp; Birth · 人口地理研究互動平台</span><span>婚姻研究版 v0.8.0 · TFR / CMR / FMR</span></footer>
     </div>
   </main>
 </div>
@@ -221,5 +293,6 @@
 </dialog>
 <div id="gameToast" role="status" class="game-toast" hidden></div>
 <script src="./app.js"></script>
+<script src="./research.js"></script>
 </body>
 </html>

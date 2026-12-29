@@ -43,7 +43,7 @@ let COUNTIES = [];
 let YEARS = [];
 let RECORDS = new Map();
 let NATIONAL = new Map();
-let selectedTab = "adventure";
+let selectedTab = "research";
 let selectedCounty = "臺北市";
 let selectedYear = 2025;
 let compareCounties = new Set(["臺北市","新竹市","雲林縣","臺東縣"]);
@@ -252,14 +252,16 @@ function fillSelect(select,values,selected){
 }
 function setupNavigation(){
   document.querySelectorAll(".nav[data-tab]").forEach(button=>button.addEventListener("click",()=>switchTab(button.dataset.tab)));
-  $("brandHome").addEventListener("click",e=>{e.preventDefault();switchTab("adventure");});
-  $("gotoResearch").addEventListener("click",()=>switchTab("overview"));
+  $("brandHome").addEventListener("click",e=>{e.preventDefault();switchTab("research");});
+  $("gotoResearch").addEventListener("click",()=>switchTab("research"));
   $("openData").addEventListener("click",()=>switchTab("data"));
   $("moreCompare")?.addEventListener("click",()=>switchTab("compare"));
 }
 function switchTab(tab){
   stopYearPlayback();
   selectedTab=tab;
+  $("downloadCsv").hidden=tab==="research";
+  $("researchDownload").hidden=tab!=="research";
   document.querySelectorAll(".tab").forEach(section=>section.hidden=section.id!==tab);
   document.querySelectorAll(".nav[data-tab]").forEach(button=>{
     button.classList.toggle("active",button.dataset.tab===tab);
@@ -1267,4 +1269,4 @@ function renderGameEnd(){
 }
 
 // Start the interactive site only after the real data and map have loaded.
-init().then(()=>{if(DATA)setupGameEventsOnce();});
+init().then(()=>{if(DATA){setupGameEventsOnce();switchTab("research");}});
